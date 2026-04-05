@@ -15,7 +15,7 @@ const AboutSection = () => (
         <p className="text-foreground leading-relaxed mb-4">
           <strong className="text-halu-blue-dark">Halü</strong> proviene del Reiki y simboliza la armonía, el bienestar y la conexión entre las personas y su entorno. La Fundación Halü nació con el propósito de generar impacto social positivo a través de programas de educación, salud y desarrollo comunitario.
         </p>
-        <p className="text-muted-foreground leading-relaxed mb-6">
+        <p className="leading-relaxed mb-6 text-secondary-foreground">
           Creemos que cada persona merece oportunidades para alcanzar su máximo potencial. Trabajamos con comunidades vulnerables para construir un futuro más justo e inclusivo.
         </p>
         <a
