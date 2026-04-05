@@ -16,7 +16,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contacto" className="py-20 bg-muted">
+    <section id="contacto" className="py-20 bg-halu-blue-dark text-primary-foreground">
       <div className="container grid md:grid-cols-2 gap-12">
         <div>
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">Contáctanos</h2>
