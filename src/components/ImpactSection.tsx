@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Users, Heart, Globe, CalendarDays, FolderOpen } from "lucide-react";
+import { Users, Heart, Globe, MapPin, FolderOpen } from "lucide-react";
 
 const stats = [
   { icon: Users, value: 138452, suffix: "", label: "Beneficiarios", color: "text-yellow-400" },
