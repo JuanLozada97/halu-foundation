@@ -1,61 +1,29 @@
 
+# Rediseño — Sección "Nuestros Programas"
 
-# Rediseño Visual — Home Fundación Halü
+Actualizar de 3 programas con iconos a 5 programas con imágenes fotográficas, mejorando la apariencia visual.
 
-Modernización de la paleta, tipografía y espaciado para lograr un diseño más limpio, profesional y accesible.
+## Los 5 programas
 
-## Archivos a modificar
+1. **Respuesta Rápida a Emergencias**
+2. **Culturas, Desarrollo y Paz**
+3. **Envejecimiento Digno**
+4. **Gestión del Conocimiento**
+5. **Respuesta Localizada de la Ayuda Humanitaria**
 
-### 1. `src/index.css` — Nueva paleta de colores CSS
-Reemplazar las variables CSS con los nuevos valores:
-- `--primary`: azul #1E3A8A (menos saturado)
-- `--foreground`: gris oscuro #334155
-- `--secondary`: amarillo suave #FACC15
-- `--accent`: beige/gris claro #F5F5F4 (en vez de naranja fuerte)
-- `--muted-foreground`: gris medio #64748B
-- `--halu-blue-dark`: #0F2A5A
-- `--halu-orange`: #F97316 (más suave)
-- `--halu-gray-light`: #F8FAFC
-- Fondo general: #FFFFFF
+## Cambios en `src/components/ProgramsSection.tsx`
 
-### 2. `src/components/HeroSection.tsx`
-- Overlay con el nuevo azul `#0F2A5A` a ~70% opacidad
-- Botón CTA: fondo `#1E3A8A`, texto blanco
-- Aumentar padding vertical (py-24 o más)
+- Reemplazar los 3 programas actuales (con iconos Lucide) por los 5 nuevos programas
+- Cada tarjeta tendrá una **imagen fotográfica** en la parte superior (aspect-ratio 16/9, rounded-t-2xl) seguida del título y descripción
+- Layout: grid de 3 columnas en desktop, 2 en tablet, 1 en móvil — la fila inferior con 2 tarjetas centradas
+- Estilo de tarjetas: fondo blanco, sombra suave, bordes redondeados, hover con elevación sutil
+- Descripciones breves y representativas de cada programa
+- Se copiarán las 5 imágenes subidas a `src/assets/programs/`
 
-### 3. `src/components/AboutSection.tsx`
-- Fondo blanco o `#F8FAFC`
-- Título en `#0F2A5A`, texto en `#334155`, subtexto `#64748B`
-- Botón: borde azul, fondo transparente, hover suave
-- Aumentar padding (py-24)
+## Assets necesarios
 
-### 4. `src/components/ImpactSection.tsx`
-- Fondo: `#0F2A5A` (azul profundo pero no agresivo)
-- Números: blanco `#FFFFFF` en vez de amarillo
-- Iconos: blanco o azul claro `#8DBAED`
-- Aumentar padding (py-24)
-
-### 5. `src/components/ProgramsSection.tsx`
-- Fondo: `#F8FAFC` (gris muy claro) en vez de naranja
-- Texto de títulos: `#0F2A5A`
-- Cards: fondo blanco, sombra suave, bordes redondeados (rounded-2xl)
-- Iconos: fondo azul claro suave, icono en azul `#1E3A8A`
-
-### 6. `src/components/ContactSection.tsx`
-- Fondo: `#0F2A5A` (coherente con impacto)
-- Título: amarillo suave `#FACC15`
-- Botón envío: `#1E3A8A` con texto blanco
-- Aumentar padding (py-24)
-
-### 7. `src/components/Navbar.tsx`
-- Sin cambios estructurales, solo heredará los nuevos colores vía variables CSS
-
-### 8. `src/components/Footer.tsx`
-- Sin cambios estructurales, heredará nuevos colores
-
-### 9. `tailwind.config.ts`
-- Actualizar valores de `halu` colors para coincidir con la nueva paleta
+El usuario subirá 5 imágenes, una por programa. Se guardarán en `src/assets/programs/` con nombres descriptivos.
 
 ## Resultado esperado
-Transición de un diseño con colores saturados y contrastes fuertes a un diseño limpio estilo ONG/SaaS profesional, con jerarquía visual clara y cumplimiento WCAG AA.
 
+Sección visualmente más rica y representativa, con fotografías reales que comunican el impacto de cada programa.
