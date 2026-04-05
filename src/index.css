@@ -7,45 +7,45 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 20 4% 16%;
+    --foreground: 215 28% 27%;
 
     --card: 0 0% 100%;
-    --card-foreground: 20 4% 16%;
+    --card-foreground: 215 28% 27%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 20 4% 16%;
+    --popover-foreground: 215 28% 27%;
 
-    --primary: 222 100% 30%;
+    --primary: 224 76% 33%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 51 100% 50%;
-    --secondary-foreground: 20 4% 16%;
+    --secondary: 48 96% 53%;
+    --secondary-foreground: 215 28% 27%;
 
-    --muted: 260 4% 90%;
-    --muted-foreground: 240 1% 37%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
 
-    --accent: 27 82% 49%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 60 5% 96%;
+    --accent-foreground: 215 28% 27%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 260 4% 90%;
-    --input: 260 4% 90%;
-    --ring: 222 100% 30%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 224 76% 33%;
 
     --radius: 0.5rem;
 
     /* Halü brand extended */
-    --halu-blue: 222 100% 30%;
-    --halu-yellow: 51 100% 50%;
-    --halu-orange: 27 82% 49%;
-    --halu-blue-dark: 222 100% 18%;
-    --halu-blue-mid: 214 72% 59%;
+    --halu-blue: 224 76% 33%;
+    --halu-yellow: 48 96% 53%;
+    --halu-orange: 25 95% 53%;
+    --halu-blue-dark: 220 73% 21%;
+    --halu-blue-mid: 217 69% 59%;
     --halu-blue-light: 214 72% 74%;
-    --halu-gray-dark: 20 4% 16%;
-    --halu-gray-mid: 240 1% 37%;
-    --halu-gray-light: 260 4% 90%;
+    --halu-gray-dark: 215 28% 27%;
+    --halu-gray-mid: 215 16% 47%;
+    --halu-gray-light: 210 40% 98%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
