@@ -16,24 +16,24 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contacto" className="py-20 bg-muted">
+    <section id="contacto" className="py-20 bg-halu-blue-dark text-primary-foreground">
       <div className="container grid md:grid-cols-2 gap-12">
         <div>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">Contáctanos</h2>
-          <p className="text-muted-foreground mb-8">
+           <h2 className="font-heading text-3xl md:text-4xl font-bold text-secondary mb-4">Contáctanos</h2>
+          <p className="text-primary-foreground/80 mb-8">
             ¿Quieres ser parte del cambio? Escríbenos y te responderemos lo antes posible.
           </p>
           <div className="space-y-4">
-            <div className="flex items-center gap-3 text-foreground">
-              <MapPin size={20} className="text-primary shrink-0" />
+            <div className="flex items-center gap-3 text-primary-foreground">
+              <MapPin size={20} className="text-secondary shrink-0" />
               <span>Bogotá, Colombia</span>
             </div>
-            <div className="flex items-center gap-3 text-foreground">
-              <Phone size={20} className="text-primary shrink-0" />
+            <div className="flex items-center gap-3 text-primary-foreground">
+              <Phone size={20} className="text-secondary shrink-0" />
               <span>+57 (1) 234 5678</span>
             </div>
-            <div className="flex items-center gap-3 text-foreground">
-              <Mail size={20} className="text-primary shrink-0" />
+            <div className="flex items-center gap-3 text-primary-foreground">
+              <Mail size={20} className="text-secondary shrink-0" />
               <span>contacto@fundacionhalu.org</span>
             </div>
           </div>
@@ -59,7 +59,7 @@ const ContactSection = () => {
             rows={5}
             required
           />
-          <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold">
+          <Button type="submit" className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 font-semibold">
             Enviar mensaje
           </Button>
         </form>
