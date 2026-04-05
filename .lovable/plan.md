@@ -1,54 +1,61 @@
 
-# Fundación Halü — Rediseño del Home
 
-## Paleta de colores
-- **Azul principal**: #003399 | **Amarillo**: #FFE000
-- **Naranja**: #E57317 | **Azul oscuro**: #00205B | **Azul intermedio**: #307FE2 | **Azul claro**: #8DBAED
-- **Gris oscuro**: #2D2A29 | **Gris intermedio**: #5F5F60 | **Gris claro**: #E5E1E6
+# Rediseño Visual — Home Fundación Halü
 
-## Estructura de la página
+Modernización de la paleta, tipografía y espaciado para lograr un diseño más limpio, profesional y accesible.
 
-### 1. Navbar superior
-- Logo de Halü a la izquierda (usar imagen subida `banner_home_02.jpg`)
-- Links: Inicio, Nosotros, ¿Qué Hacemos?, Cooperantes, Historias, Contacto
-- Fondo blanco con texto azul principal, sticky al hacer scroll
-- Menú hamburguesa en móvil
+## Archivos a modificar
 
-### 2. Hero Section
-- Imagen grande de fondo (usar `Banner_007.jpg` — niños jugando)
-- Overlay azul semitransparente con texto blanco
-- Título: "Fundación Halü Bienestar Humano"
-- Subtítulo breve sobre la misión
-- Botón CTA "Conoce más" en amarillo
+### 1. `src/index.css` — Nueva paleta de colores CSS
+Reemplazar las variables CSS con los nuevos valores:
+- `--primary`: azul #1E3A8A (menos saturado)
+- `--foreground`: gris oscuro #334155
+- `--secondary`: amarillo suave #FACC15
+- `--accent`: beige/gris claro #F5F5F4 (en vez de naranja fuerte)
+- `--muted-foreground`: gris medio #64748B
+- `--halu-blue-dark`: #0F2A5A
+- `--halu-orange`: #F97316 (más suave)
+- `--halu-gray-light`: #F8FAFC
+- Fondo general: #FFFFFF
 
-### 3. Sección "¿Por qué Halü?"
-- Dos columnas: logo circular a la izquierda, texto descriptivo a la derecha
-- Explicación del significado del símbolo Halü (Reiki, bienestar, armonía)
-- Botón "Leer más"
+### 2. `src/components/HeroSection.tsx`
+- Overlay con el nuevo azul `#0F2A5A` a ~70% opacidad
+- Botón CTA: fondo `#1E3A8A`, texto blanco
+- Aumentar padding vertical (py-24 o más)
 
-### 4. Logros / Impacto
-- 3-4 tarjetas con números animados (contadores)
-- Ejemplos: Comunidades impactadas, Familias beneficiadas, Voluntarios, Años de servicio
-- Fondo azul oscuro con texto blanco y acentos amarillos
+### 3. `src/components/AboutSection.tsx`
+- Fondo blanco o `#F8FAFC`
+- Título en `#0F2A5A`, texto en `#334155`, subtexto `#64748B`
+- Botón: borde azul, fondo transparente, hover suave
+- Aumentar padding (py-24)
 
-### 5. Nuestros Programas
-- Sección con fondo naranja (#E57317)
-- 3 cards con iconos representando áreas de trabajo
-- Diseño limpio con hover effects
+### 4. `src/components/ImpactSection.tsx`
+- Fondo: `#0F2A5A` (azul profundo pero no agresivo)
+- Números: blanco `#FFFFFF` en vez de amarillo
+- Iconos: blanco o azul claro `#8DBAED`
+- Aumentar padding (py-24)
 
-### 6. Sección de Contacto
-- Formulario sencillo (nombre, email, mensaje)
-- Información de contacto: dirección, teléfono, email
-- Mapa o ubicación referencial
+### 5. `src/components/ProgramsSection.tsx`
+- Fondo: `#F8FAFC` (gris muy claro) en vez de naranja
+- Texto de títulos: `#0F2A5A`
+- Cards: fondo blanco, sombra suave, bordes redondeados (rounded-2xl)
+- Iconos: fondo azul claro suave, icono en azul `#1E3A8A`
 
-### 7. Footer
-- Fondo azul oscuro (#00205B)
-- Logo, links de navegación, redes sociales (iconos)
-- Copyright y links legales
+### 6. `src/components/ContactSection.tsx`
+- Fondo: `#0F2A5A` (coherente con impacto)
+- Título: amarillo suave `#FACC15`
+- Botón envío: `#1E3A8A` con texto blanco
+- Aumentar padding (py-24)
 
-## Assets
-- Se copiarán las imágenes subidas (logo, banner, fotos) al proyecto
-- Tipografía moderna (sistema o Google Fonts como Inter/Montserrat)
+### 7. `src/components/Navbar.tsx`
+- Sin cambios estructurales, solo heredará los nuevos colores vía variables CSS
 
-## Diseño responsivo
-- Mobile-first, adaptado a todos los tamaños de pantalla
+### 8. `src/components/Footer.tsx`
+- Sin cambios estructurales, heredará nuevos colores
+
+### 9. `tailwind.config.ts`
+- Actualizar valores de `halu` colors para coincidir con la nueva paleta
+
+## Resultado esperado
+Transición de un diseño con colores saturados y contrastes fuertes a un diseño limpio estilo ONG/SaaS profesional, con jerarquía visual clara y cumplimiento WCAG AA.
+
