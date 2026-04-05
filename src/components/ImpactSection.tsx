@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Users, Heart, Globe, CalendarDays } from "lucide-react";
+import { Users, Heart, Globe, CalendarDays, FolderOpen } from "lucide-react";
 
 const stats = [
-  { icon: Globe, value: 25, suffix: "+", label: "Comunidades impactadas" },
-  { icon: Users, value: 3500, suffix: "+", label: "Familias beneficiadas" },
-  { icon: Heart, value: 200, suffix: "+", label: "Voluntarios activos" },
-  { icon: CalendarDays, value: 10, suffix: "", label: "Años de servicio" },
+  { icon: Users, value: 138452, suffix: "", label: "Beneficiarios", color: "text-yellow-400" },
+  { icon: Heart, value: 34613, suffix: "", label: "Familias atendidas", color: "text-rose-400" },
+  { icon: Globe, value: 4918, suffix: "", label: "Comunidades alcanzadas", color: "text-sky-400" },
+  { icon: CalendarDays, value: 17, suffix: "", label: "Departamentos", color: "text-emerald-400" },
+  { icon: FolderOpen, value: 1763, suffix: "", label: "Proyectos realizados", color: "text-orange-400" },
 ];
 
 function Counter({ target, suffix }: { target: number; suffix: string }) {
@@ -20,45 +21,61 @@ function Counter({ target, suffix }: { target: number; suffix: string }) {
       ([entry]) => {
         if (entry.isIntersecting && !started.current) {
           started.current = true;
-          const duration = 1500;
-          const step = Math.max(1, Math.floor(target / (duration / 16)));
+          const duration = 2000;
+          const steps = 60;
+          const stepTime = duration / steps;
           let current = 0;
+          let step = 0;
           const timer = setInterval(() => {
-            current += step;
-            if (current >= target) {
+            step++;
+            const progress = step / steps;
+            const eased = 1 - Math.pow(1 - progress, 3);
+            current = Math.round(eased * target);
+            if (step >= steps) {
               current = target;
               clearInterval(timer);
             }
             setCount(current);
-          }, 16);
+          }, stepTime);
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.2 }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, [target]);
 
   return (
-    <span ref={ref} className="text-4xl md:text-5xl font-heading font-extrabold text-primary-foreground">
-      {count.toLocaleString()}{suffix}
+    <span ref={ref} className="text-4xl md:text-5xl font-heading font-extrabold text-white tabular-nums">
+      {count.toLocaleString("es-CO")}{suffix}
     </span>
   );
 }
 
 const ImpactSection = () => (
-  <section id="impacto" className="py-24 bg-halu-blue-dark text-primary-foreground">
+  <section id="impacto" className="py-28 md:py-36 bg-gradient-to-br from-[hsl(var(--halu-blue-dark))] via-[#0a1e4a] to-[hsl(var(--halu-blue))]">
     <div className="container text-center">
-      <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">Nuestro Impacto</h2>
-      <p className="max-w-xl mx-auto mb-14 opacity-80">
-        Cada número refleja historias reales de transformación y esperanza.
+      <span className="inline-block text-sm font-semibold tracking-widest uppercase text-sky-300 mb-3">
+        Cifras y resultados
+      </span>
+      <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white">
+        Nuestro Impacto
+      </h2>
+      <p className="max-w-2xl mx-auto mb-16 text-white/70 text-lg">
+        Cada número refleja historias reales de transformación y esperanza en las comunidades que servimos.
       </p>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 md:gap-6">
         {stats.map((s) => (
-          <div key={s.label} className="flex flex-col items-center gap-3">
-            <s.icon size={36} className="text-halu-blue-light" />
+          <div
+            key={s.label}
+            className="group relative flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-all duration-300"
+          >
+            <div className={`p-3 rounded-xl bg-white/10 ${s.color} mb-1`}>
+              <s.icon size={28} />
+            </div>
             <Counter target={s.value} suffix={s.suffix} />
-            <span className="text-sm opacity-80">{s.label}</span>
+            <span className="text-sm text-white/60 font-medium">{s.label}</span>
           </div>
         ))}
       </div>
