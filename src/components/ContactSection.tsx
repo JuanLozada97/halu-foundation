@@ -1,68 +1,54 @@
-import { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
 
 const ContactSection = () => {
-  const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({ title: "¡Mensaje enviado!", description: "Nos pondremos en contacto contigo pronto." });
-    setForm({ name: "", email: "", message: "" });
-  };
-
   return (
-    <section id="contacto" className="py-24 bg-halu-blue-dark text-primary-foreground">
-      <div className="container grid md:grid-cols-2 gap-12">
-        <div>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-secondary mb-4">Contáctanos</h2>
-          <p className="text-primary-foreground/80 mb-8">
-            ¿Quieres ser parte del cambio? Escríbenos y te responderemos lo antes posible.
-          </p>
-          <div className="space-y-4">
-            <div className="flex items-center gap-3 text-primary-foreground">
-              <MapPin size={20} className="text-halu-blue-light shrink-0" />
-              <span>Bogotá, Colombia</span>
+    <section id="contacto" className="py-28 bg-muted/50">
+      <div className="container max-w-4xl text-center">
+        <h2 className="font-heading text-3xl md:text-5xl font-bold text-foreground mb-6">
+          Hablemos
+        </h2>
+        <p className="text-muted-foreground text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-12">
+          Si quieres hacer parte del cambio o conocer más sobre nuestro trabajo, estamos aquí para escucharte. Acércate, conversemos.
+        </p>
+
+        <div className="grid sm:grid-cols-3 gap-8 mb-12">
+          <a
+            href="https://maps.google.com/?q=Bogotá,Colombia"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-background shadow-sm hover:shadow-md transition-shadow group"
+          >
+            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+              <MapPin size={22} className="text-primary" />
             </div>
-            <div className="flex items-center gap-3 text-primary-foreground">
-              <Phone size={20} className="text-halu-blue-light shrink-0" />
-              <span>+57 (1) 234 5678</span>
+            <span className="font-heading font-semibold text-foreground">Bogotá, Colombia</span>
+          </a>
+
+          <a
+            href="tel:+5712345678"
+            className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-background shadow-sm hover:shadow-md transition-shadow group"
+          >
+            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+              <Phone size={22} className="text-primary" />
             </div>
-            <div className="flex items-center gap-3 text-primary-foreground">
-              <Mail size={20} className="text-halu-blue-light shrink-0" />
-              <span>contacto@fundacionhalu.org</span>
+            <span className="font-heading font-semibold text-foreground">+57 (1) 234 5678</span>
+          </a>
+
+          <a
+            href="mailto:contacto@fundacionhalu.org"
+            className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-background shadow-sm hover:shadow-md transition-shadow group"
+          >
+            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+              <Mail size={22} className="text-primary" />
             </div>
-          </div>
+            <span className="font-heading font-semibold text-foreground">contacto@fundacionhalu.org</span>
+          </a>
         </div>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Input
-            placeholder="Tu nombre"
-            value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-            required
-          />
-          <Input
-            type="email"
-            placeholder="Tu correo electrónico"
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            required
-          />
-          <Textarea
-            placeholder="Escribe tu mensaje..."
-            value={form.message}
-            onChange={(e) => setForm({ ...form, message: e.target.value })}
-            rows={5}
-            required
-          />
-          <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold">
-            Enviar mensaje
-          </Button>
-        </form>
+
+        <Button size="lg" className="rounded-full px-10 text-base font-semibold" asChild>
+          <a href="mailto:contacto@fundacionhalu.org">Escríbenos</a>
+        </Button>
       </div>
     </section>
   );
