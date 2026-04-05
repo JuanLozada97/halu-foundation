@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Users, Heart, Globe, CalendarDays, FolderOpen } from "lucide-react";
+import { Users, Heart, Globe, MapPin, FolderOpen } from "lucide-react";
 
 const stats = [
   { icon: Users, value: 138452, suffix: "", label: "Beneficiarios", color: "text-yellow-400" },
   { icon: Heart, value: 34613, suffix: "", label: "Familias atendidas", color: "text-rose-400" },
   { icon: Globe, value: 4918, suffix: "", label: "Comunidades alcanzadas", color: "text-sky-400" },
-  { icon: CalendarDays, value: 17, suffix: "", label: "Departamentos", color: "text-emerald-400" },
+  { icon: MapPin, value: 17, suffix: "", label: "Departamentos", color: "text-emerald-400" },
   { icon: FolderOpen, value: 1763, suffix: "", label: "Proyectos realizados", color: "text-orange-400" },
 ];
 
