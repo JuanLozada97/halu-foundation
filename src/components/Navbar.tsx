@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-navbar.png";
 
 const navLinks = [
   { label: "Inicio", href: "#inicio" },
@@ -15,12 +15,9 @@ const Navbar = () => {
 
   return (
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border shadow-sm">
-      <div className="container flex h-16 items-center justify-between">
-        <a href="#inicio" className="flex items-center gap-2">
-          <img src={logo} alt="Fundación Halü" className="h-10 w-auto" />
-          <span className="hidden sm:inline font-heading font-bold text-lg text-primary">
-            Fundación Halü
-          </span>
+      <div className="container flex h-20 items-center justify-between">
+        <a href="#inicio" className="flex items-center">
+          <img src={logo} alt="Fundación Halü Bienestar Humano" className="h-14 w-auto" />
         </a>
 
         {/* Desktop */}
