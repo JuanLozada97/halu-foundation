@@ -59,7 +59,7 @@ const ContactSection = () => {
             rows={5}
             required
           />
-          <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold">
+          <Button type="submit" className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 font-semibold">
             Enviar mensaje
           </Button>
         </form>
