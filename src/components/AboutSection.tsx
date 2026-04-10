@@ -14,7 +14,7 @@ const blocks = [
   {
     title: "Transformamos realidades juntos",
     text: "No llegamos con fórmulas predefinidas. Construimos con las personas modelos flexibles e inclusivos donde cada comunidad es protagonista de su propio cambio. Porque la transformación real nace del encuentro, la solidaridad y la acción colectiva.",
-    image: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&q=80",
+    image: "/f806c465-9013-4717-bda7-7f303208cb1f.jpg",
     alt: "Grupo de personas trabajando juntas por el cambio social",
   },
 ];
