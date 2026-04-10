@@ -10,7 +10,6 @@ const partners = [
   { name: "Red SaludPaz", logo: logoRedSaludPaz, href: "#cooperantes-red-salud-paz" },
   { name: "PAHNAL", logo: null, href: "#cooperantes-pahnal" },
   { name: "Observatorio", logo: null, href: "#cooperantes-observatorio" },
-  { name: "Comunidad de Práctica", logo: null, href: "#cooperantes-comunidad-practica" },
 ];
 
 const PartnersStrip = () => (
