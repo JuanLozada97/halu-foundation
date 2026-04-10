@@ -2,7 +2,7 @@ const blocks = [
   {
     title: "Acompañamos vidas y territorios",
     text: "Desde 2009 caminamos junto a comunidades en más de 20 departamentos de Colombia. Estamos donde más se necesita: en territorios rurales, zonas de frontera y regiones afectadas por el conflicto, acompañando a miles de personas en su camino hacia una vida digna.",
-    image: "/0cb866d7-4956-4276-956c-37b0224500cd.jpg",
+    image: "public/0cb866d7-4956-4276-956c-37b0224500cd.jpg",
     alt: "Comunidad reunida en territorio rural",
   },
   {
@@ -29,7 +29,9 @@ const AboutSection = () => (
         </h2>
         <div className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary" />
         <p className="mt-8 text-lg md:text-xl text-muted-foreground leading-relaxed">
-          Somos una fundación colombiana que acompaña a personas y territorios en su camino hacia una vida más justa. Trabajamos desde la cercanía, el respeto por los saberes locales y la convicción de que el cambio se construye en comunidad.
+          Somos una fundación colombiana que acompaña a personas y territorios en su camino hacia una vida más justa.
+          Trabajamos desde la cercanía, el respeto por los saberes locales y la convicción de que el cambio se construye
+          en comunidad.
         </p>
       </div>
     </div>
@@ -54,12 +56,8 @@ const AboutSection = () => (
 
           {/* Texto */}
           <div className="w-full md:w-1/2 space-y-4">
-            <h3 className="font-heading text-2xl md:text-3xl font-bold text-primary">
-              {block.title}
-            </h3>
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              {block.text}
-            </p>
+            <h3 className="font-heading text-2xl md:text-3xl font-bold text-primary">{block.title}</h3>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">{block.text}</p>
           </div>
         </div>
       ))}
