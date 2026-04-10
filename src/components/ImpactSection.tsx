@@ -46,7 +46,7 @@ function Counter({ target, suffix }: { target: number; suffix: string }) {
   }, [target]);
 
   return (
-    <span ref={ref} className="text-4xl md:text-5xl font-heading font-extrabold text-white tabular-nums">
+    <span ref={ref} className="text-2xl sm:text-4xl md:text-5xl font-heading font-extrabold text-white tabular-nums break-words">
       {count.toLocaleString("es-CO")}{suffix}
     </span>
   );
