@@ -1,28 +1,20 @@
 
 
-# Scroll to top en navegación + Botón "Volver arriba"
+# Agregar imágenes a la página Historia
+
+## Objetivo
+Intercalar las 3 fotos subidas entre los párrafos de texto para dar vida visual a la página.
 
 ## Cambios
 
-### 1. Componente `ScrollToTop` (nuevo: `src/components/ScrollToTop.tsx`)
-- Usa `useLocation` de react-router-dom para detectar cambios de ruta
-- En cada cambio ejecuta `window.scrollTo(0, 0)`
-- Se coloca dentro del `BrowserRouter` en `App.tsx`
+### 1. Copiar imágenes a `public/images/`
+- `Comunidad-Piedra-Tonina-en-Cazuarito-Vichada-e1752666044384-2.jpg`
+- `Mujer-y-Filtro-en-rancho--scaled.jpg`
+- `Filrtro-casa-Teresa-scaled.jpg`
 
-### 2. Componente `BackToTopButton` (nuevo: `src/components/BackToTopButton.tsx`)
-- Botón circular fijo en esquina inferior derecha (`fixed bottom-6 right-6`)
-- Icono `ChevronUp` de lucide-react
-- Aparece solo cuando el scroll supera ~300px (con transición suave de opacidad/escala)
-- Click ejecuta `window.scrollTo({ top: 0, behavior: 'smooth' })`
-- Estilo discreto: fondo `primary` semi-transparente, tamaño pequeño (~40px), sombra sutil, `rounded-full`
-
-### 3. `src/App.tsx`
-- Agregar `<ScrollToTop />` dentro del `BrowserRouter`
-
-### 4. Páginas (`Index.tsx`, `Historia.tsx`, `Transparencia.tsx`)
-- Agregar `<BackToTopButton />` en cada página (o alternativamente colocarlo una sola vez en `App.tsx` fuera de Routes)
-
-## Archivos
-- **Crear**: `src/components/ScrollToTop.tsx`, `src/components/BackToTopButton.tsx`
-- **Editar**: `src/App.tsx` (agregar ambos componentes)
+### 2. Editar `src/pages/Historia.tsx`
+- Después del primer párrafo: imagen de la comunidad (foto grupal del Día Mundial del Agua) a ancho completo con bordes redondeados
+- Después del segundo párrafo: dos imágenes lado a lado (mujer en hamaca + mujer cocinando) en grid de 2 columnas (1 en móvil)
+- Todas las imágenes con `rounded-xl`, `shadow-md`, `object-cover` y un alto fijo para consistencia
+- Ampliar `max-w` del contenedor de `3xl` a `4xl` para dar más espacio a las imágenes
 
