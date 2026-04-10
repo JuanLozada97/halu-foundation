@@ -1,12 +1,28 @@
 
 
-# Fix: Copiar imagen faltante al directorio público
+# Scroll to top en navegación + Botón "Volver arriba"
 
-## Problema
-La imagen `/0cb866d7-4956-4276-956c-37b0224500cd.jpg` del primer bloque ("Acompañamos vidas y territorios") no se muestra porque el archivo nunca fue copiado a la carpeta `public/`. En ediciones anteriores se cambió la referencia en el código pero no se guardó el archivo.
+## Cambios
 
-## Solución
-1. **Copiar la imagen** desde `user-uploads://0cb866d7-4956-4276-956c-37b0224500cd.jpg` a `public/0cb866d7-4956-4276-956c-37b0224500cd.jpg`
+### 1. Componente `ScrollToTop` (nuevo: `src/components/ScrollToTop.tsx`)
+- Usa `useLocation` de react-router-dom para detectar cambios de ruta
+- En cada cambio ejecuta `window.scrollTo(0, 0)`
+- Se coloca dentro del `BrowserRouter` en `App.tsx`
 
-No se necesitan cambios en el código — la ruta ya apunta correctamente a ese archivo.
+### 2. Componente `BackToTopButton` (nuevo: `src/components/BackToTopButton.tsx`)
+- Botón circular fijo en esquina inferior derecha (`fixed bottom-6 right-6`)
+- Icono `ChevronUp` de lucide-react
+- Aparece solo cuando el scroll supera ~300px (con transición suave de opacidad/escala)
+- Click ejecuta `window.scrollTo({ top: 0, behavior: 'smooth' })`
+- Estilo discreto: fondo `primary` semi-transparente, tamaño pequeño (~40px), sombra sutil, `rounded-full`
+
+### 3. `src/App.tsx`
+- Agregar `<ScrollToTop />` dentro del `BrowserRouter`
+
+### 4. Páginas (`Index.tsx`, `Historia.tsx`, `Transparencia.tsx`)
+- Agregar `<BackToTopButton />` en cada página (o alternativamente colocarlo una sola vez en `App.tsx` fuera de Routes)
+
+## Archivos
+- **Crear**: `src/components/ScrollToTop.tsx`, `src/components/BackToTopButton.tsx`
+- **Editar**: `src/App.tsx` (agregar ambos componentes)
 
