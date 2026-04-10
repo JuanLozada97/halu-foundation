@@ -16,9 +16,6 @@ const partners = [
 const PartnersStrip = () => (
   <section className="bg-background border-b border-border py-6">
     <div className="container px-4">
-      <p className="text-center text-sm font-heading font-semibold text-muted-foreground mb-4 uppercase tracking-wider">
-        Redes y plataformas
-      </p>
       <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
         {partners.map((p) => (
           <a
@@ -28,11 +25,7 @@ const PartnersStrip = () => (
             className="flex items-center justify-center grayscale hover:grayscale-0 opacity-80 hover:opacity-100 transition-all duration-300"
           >
             {p.logo ? (
-              <img
-                src={p.logo}
-                alt={p.name}
-                className="h-10 md:h-14 w-auto object-contain"
-              />
+              <img src={p.logo} alt={p.name} className="h-10 md:h-14 w-auto object-contain" />
             ) : (
               <span className="font-heading font-bold text-sm md:text-base text-muted-foreground hover:text-primary transition-colors px-3 py-2 border border-border rounded-md">
                 {p.name}
