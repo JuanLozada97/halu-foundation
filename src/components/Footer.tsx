@@ -1,5 +1,5 @@
 import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
-import logoFull from "@/assets/logo-full-white.jpg";
+import logoFull from "@/assets/logo-full-white.png";
 
 const Footer = () => (
   <footer className="bg-halu-blue-dark text-primary-foreground py-12">
