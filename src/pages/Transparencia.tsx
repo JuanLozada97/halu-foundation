@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { FileText, ExternalLink } from "lucide-react";
 import {
   Accordion,
@@ -6,8 +5,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import logo from "@/assets/logo-navbar.png";
 
 const docLink = (label: string, href = "#") => (
   <a
@@ -32,14 +31,7 @@ const yearBlock = (year: string, docs: string[]) => (
 const Transparencia = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      {/* Navbar simplificado */}
-      <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border shadow-sm">
-        <div className="container flex h-20 items-center">
-          <Link to="/" className="flex items-center">
-            <img src={logo} alt="Fundación Halü Bienestar Humano" className="h-16 w-auto" />
-          </Link>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Contenido */}
       <main className="flex-1 container py-12 md:py-16 max-w-3xl">
