@@ -1,29 +1,32 @@
 
-# Rediseño — Sección "Nuestros Programas"
 
-Actualizar de 3 programas con iconos a 5 programas con imágenes fotográficas, mejorando la apariencia visual.
+# Crear Página /transparencia
 
-## Los 5 programas
+## Resumen
 
-1. **Respuesta Rápida a Emergencias**
-2. **Culturas, Desarrollo y Paz**
-3. **Envejecimiento Digno**
-4. **Gestión del Conocimiento**
-5. **Respuesta Localizada de la Ayuda Humanitaria**
+Crear una nueva página de "Acciones de Transparencia" con navegación simplificada (solo logo), título principal y secciones colapsables con los documentos públicos organizados por categoría y año.
 
-## Cambios en `src/components/ProgramsSection.tsx`
+## Archivos a crear/modificar
 
-- Reemplazar los 3 programas actuales (con iconos Lucide) por los 5 nuevos programas
-- Cada tarjeta tendrá una **imagen fotográfica** en la parte superior (aspect-ratio 16/9, rounded-t-2xl) seguida del título y descripción
-- Layout: grid de 3 columnas en desktop, 2 en tablet, 1 en móvil — la fila inferior con 2 tarjetas centradas
-- Estilo de tarjetas: fondo blanco, sombra suave, bordes redondeados, hover con elevación sutil
-- Descripciones breves y representativas de cada programa
-- Se copiarán las 5 imágenes subidas a `src/assets/programs/`
+### 1. Crear `src/pages/Transparencia.tsx`
+- Navbar simplificado: solo el logo (enlazando a `/`) sin links de navegación
+- Título "Acciones de Transparencia" destacado
+- Secciones de documentos usando Accordion (ya existe en el proyecto):
+  - **Actas** — Acta de Constitución
+  - **Documentos Legales** — RUT, Cámara de Comercio
+  - **Informes Anuales** — placeholder por año
+  - **Estados Financieros** — placeholder por año
+  - **Dictámenes** — placeholder por año
+  - **Declaraciones de Renta** — placeholder por año
+  - **Certificaciones de Cumplimiento** — subsecciones por año (2024, 2023, 2022, 2017) con sus documentos listados como hipervínculos
+- Footer reutilizado del componente existente
 
-## Assets necesarios
+### 2. Modificar `src/App.tsx`
+- Agregar ruta `/transparencia` apuntando al nuevo componente
 
-El usuario subirá 5 imágenes, una por programa. Se guardarán en `src/assets/programs/` con nombres descriptivos.
+## Diseño visual
+- Fondo limpio, tipografía Montserrat para encabezados
+- Cada categoría como un Accordion desplegable con estilo coherente con el resto del sitio
+- Los documentos se muestran como enlaces (por ahora con `href="#"` hasta que se suban los PDFs)
+- Colores primarios de la marca Halü para acentos
 
-## Resultado esperado
-
-Sección visualmente más rica y representativa, con fotografías reales que comunican el impacto de cada programa.
