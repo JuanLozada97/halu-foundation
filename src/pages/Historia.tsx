@@ -54,8 +54,12 @@ const Historia = () => {
 
         {/* Recuadro HQAI */}
         <div className="rounded-xl border-2 border-secondary bg-secondary/10 p-6 md:p-8 mt-10">
-          <div className="flex items-start gap-4">
-            <Award size={36} className="text-secondary shrink-0 mt-1" />
+          <div className="flex flex-col md:flex-row items-start gap-6">
+            <img
+              src="/images/logo-hqai-full.png"
+              alt="HQAI – Humanitarian Quality Assurance Initiative"
+              className="w-32 md:w-40 shrink-0 object-contain"
+            />
             <div>
               <h2 className="font-heading text-xl font-bold text-primary mb-2">
                 Certificación HQAI 2025
