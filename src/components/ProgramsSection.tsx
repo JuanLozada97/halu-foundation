@@ -33,7 +33,7 @@ const programs = [
 ];
 
 const ProgramsSection = () => (
-  <section id="programas" className="py-24 bg-background">
+  <section id="programas" className="py-24 bg-muted">
     <div className="container text-center">
       <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4 text-halu-blue-dark">
         Nuestros Programas
