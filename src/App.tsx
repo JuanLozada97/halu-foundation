@@ -7,6 +7,8 @@ import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Transparencia from "./pages/Transparencia.tsx";
 import Historia from "./pages/Historia.tsx";
+import ScrollToTop from "./components/ScrollToTop";
+import BackToTopButton from "./components/BackToTopButton";
 
 const queryClient = new QueryClient();
 
