@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import PartnersStrip from "@/components/PartnersStrip";
 import AboutSection from "@/components/AboutSection";
 import ImpactSection from "@/components/ImpactSection";
 import ProgramsSection from "@/components/ProgramsSection";
@@ -11,6 +12,7 @@ const Index = () => (
     <Navbar />
     <main className="flex-1">
       <HeroSection />
+      <PartnersStrip />
       <AboutSection />
       <ImpactSection />
       <ProgramsSection />
