@@ -2,7 +2,7 @@ const blocks = [
   {
     title: "Acompañamos vidas y territorios",
     text: "Desde 2009 caminamos junto a comunidades en más de 20 departamentos de Colombia. Estamos donde más se necesita: en territorios rurales, zonas de frontera y regiones afectadas por el conflicto, acompañando a miles de personas en su camino hacia una vida digna.",
-    image: "public/0cb866d7-4956-4276-956c-37b0224500cd.jpg",
+    image: "/0cb866d7-4956-4276-956c-37b0224500cd.jpg",
     alt: "Comunidad reunida en territorio rural",
   },
   {
