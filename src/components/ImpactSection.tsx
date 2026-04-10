@@ -46,7 +46,7 @@ function Counter({ target, suffix }: { target: number; suffix: string }) {
   }, [target]);
 
   return (
-    <span ref={ref} className="text-4xl md:text-5xl font-heading font-extrabold text-white tabular-nums">
+    <span ref={ref} className="text-2xl sm:text-4xl md:text-5xl font-heading font-extrabold text-white tabular-nums break-words">
       {count.toLocaleString("es-CO")}{suffix}
     </span>
   );
@@ -69,7 +69,7 @@ const ImpactSection = () => (
         {stats.map((s) => (
           <div
             key={s.label}
-            className="group relative flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-all duration-300"
+            className="group relative flex flex-col items-center gap-2 sm:gap-3 p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-all duration-300 min-w-0 overflow-hidden"
           >
             <div className={`p-3 rounded-xl bg-white/10 ${s.color} mb-1`}>
               <s.icon size={28} />
