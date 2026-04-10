@@ -69,7 +69,7 @@ const ImpactSection = () => (
         {stats.map((s) => (
           <div
             key={s.label}
-            className="group relative flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-all duration-300"
+            className="group relative flex flex-col items-center gap-2 sm:gap-3 p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-all duration-300 min-w-0 overflow-hidden"
           >
             <div className={`p-3 rounded-xl bg-white/10 ${s.color} mb-1`}>
               <s.icon size={28} />
