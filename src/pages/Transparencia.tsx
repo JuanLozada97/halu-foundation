@@ -49,7 +49,7 @@ const Transparencia = () => {
               Actas
             </AccordionTrigger>
             <AccordionContent>
-              {docLink("Acta de Constitución")}
+              {docLink("Acta de Constitución", "/docs/Acta_de_Constitucion.pdf")}
             </AccordionContent>
           </AccordionItem>
 
