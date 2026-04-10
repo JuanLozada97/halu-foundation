@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import logo from "@/assets/logo-navbar.png";
 
 const navLinks = [
-  { label: "Inicio", href: "#inicio" },
+  { label: "Inicio", href: "/#inicio" },
   {
     label: "Nosotros",
     dropdown: [
