@@ -20,14 +20,33 @@ const Historia = () => {
       </section>
 
       {/* Contenido */}
-      <main className="flex-1 container py-12 md:py-16 max-w-3xl space-y-6 text-foreground leading-relaxed">
+      <main className="flex-1 container py-12 md:py-16 max-w-4xl space-y-8 text-foreground leading-relaxed">
         <p>
           La <strong>Fundación Halü Bienestar Humano</strong> es una organización colombiana, sin ánimo de lucro, que nace en el año <strong>2009</strong>, inspirada por las vidas de seres humanos comprometidos con la justicia social, la vida digna y la convivencia armónica entre todas las especies de la tierra. Con presencia en más de <strong>20 departamentos</strong>, Halü ha acompañado a miles de personas y comunidades en contextos de crisis, emergencias y desigualdades sociales.
         </p>
 
+        <img
+          src="/images/comunidad-piedra-tonina.jpg"
+          alt="Comunidad Piedra Tonina en Cazuarito, Vichada"
+          className="w-full h-64 md:h-80 object-cover rounded-xl shadow-md"
+        />
+
         <p>
           Como organización, nuestra apuesta está situada en el desarrollo de capacidades individuales y colectivas, en la transformación de realidades sociales, la inclusión de los saberes, la construcción de conocimientos, la preservación de las culturas en su diversidad étnica y el cuidado de la biodiversidad.
         </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <img
+            src="/images/mujer-filtro-rancho.jpg"
+            alt="Mujer junto a filtro de agua en rancho"
+            className="w-full h-64 object-cover rounded-xl shadow-md"
+          />
+          <img
+            src="/images/filtro-casa-teresa.jpg"
+            alt="Filtro de agua en casa de Teresa"
+            className="w-full h-64 object-cover rounded-xl shadow-md"
+          />
+        </div>
 
         <p>
           Desde su creación, la Fundación ha transitado por distintos lugares y contextos del país, lo que nos ha permitido, además de comprender la complejidad del país, las grandes brechas del desarrollo, las capacidades y saberes locales, los desafíos que implican responder a estándares de la cooperación desde estas realidades del sur global, consolidarnos como una organización con capacidad técnica, organizacional y operativa, con modelos flexibles, técnicos, administrativos y pedagógicos que promueven y vinculan a las comunidades en sus propios procesos de desarrollo.
