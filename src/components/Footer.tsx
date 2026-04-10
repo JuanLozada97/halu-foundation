@@ -30,7 +30,7 @@ const Footer = () => (
         </div>
       </div>
     </div>
-    <div className="container mt-8 pt-6 border-t border-halu-gray-mid/30 text-center text-xs opacity-60">
+    <div className="container mt-8 pt-6 border-t border-white/20 text-center text-xs opacity-60">
       © {new Date().getFullYear()} Fundación Halü. Todos los derechos reservados.
     </div>
   </footer>
