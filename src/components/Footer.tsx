@@ -11,17 +11,17 @@ const Footer = () => (
         </p>
       </div>
       <div>
-        <h4 className="font-heading font-bold mb-3 text-primary">Enlaces</h4>
+        <h4 className="font-heading font-bold mb-3 text-secondary">Enlaces</h4>
         <ul className="space-y-2 text-sm opacity-80">
-          <li><a href="#inicio" className="hover:text-primary transition-colors">Inicio</a></li>
-          <li><a href="#nosotros" className="hover:text-primary transition-colors">Nosotros</a></li>
-          <li><a href="#impacto" className="hover:text-primary transition-colors">Impacto</a></li>
-          <li><a href="#programas" className="hover:text-primary transition-colors">Programas</a></li>
-          <li><a href="#contacto" className="hover:text-primary transition-colors">Contacto</a></li>
+          <li><a href="#inicio" className="hover:text-secondary transition-colors">Inicio</a></li>
+          <li><a href="#nosotros" className="hover:text-secondary transition-colors">Nosotros</a></li>
+          <li><a href="#impacto" className="hover:text-secondary transition-colors">Impacto</a></li>
+          <li><a href="#programas" className="hover:text-secondary transition-colors">Programas</a></li>
+          <li><a href="#contacto" className="hover:text-secondary transition-colors">Contacto</a></li>
         </ul>
       </div>
       <div>
-        <h4 className="font-heading font-bold mb-3 text-primary">Síguenos</h4>
+        <h4 className="font-heading font-bold mb-3 text-secondary">Síguenos</h4>
         <div className="flex gap-4">
           <a href="#" aria-label="Facebook" className="hover:text-primary transition-colors"><Facebook size={22} /></a>
           <a href="#" aria-label="Instagram" className="hover:text-primary transition-colors"><Instagram size={22} /></a>
