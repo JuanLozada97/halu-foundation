@@ -53,7 +53,7 @@ const HeroSection = () => {
           tenga acceso a educación, salud y oportunidades.
         </p>
         <a
-          href="#nosotros"
+          href="/historia"
           className="inline-block bg-primary text-primary-foreground font-heading font-bold px-8 py-3 rounded-lg text-lg hover:bg-primary/90 transition animate-fade-in-up"
           style={{ animationDelay: "0.3s" }}
         >
