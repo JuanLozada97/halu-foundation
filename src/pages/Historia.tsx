@@ -1,0 +1,57 @@
+import { Award } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+const Historia = () => {
+  return (
+    <div className="min-h-screen flex flex-col bg-background">
+      <Navbar />
+
+      {/* Hero */}
+      <section className="bg-halu-blue-dark text-primary-foreground py-16 md:py-24">
+        <div className="container text-center max-w-3xl">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">
+            Nuestra Historia
+          </h1>
+          <p className="text-lg opacity-80">
+            Más de 15 años construyendo bienestar humano en Colombia.
+          </p>
+        </div>
+      </section>
+
+      {/* Contenido */}
+      <main className="flex-1 container py-12 md:py-16 max-w-3xl space-y-6 text-foreground leading-relaxed">
+        <p>
+          La <strong>Fundación Halü Bienestar Humano</strong> es una organización colombiana, sin ánimo de lucro, que nace en el año <strong>2009</strong>, inspirada por las vidas de seres humanos comprometidos con la justicia social, la vida digna y la convivencia armónica entre todas las especies de la tierra. Con presencia en más de <strong>20 departamentos</strong>, Halü ha acompañado a miles de personas y comunidades en contextos de crisis, emergencias y desigualdades sociales.
+        </p>
+
+        <p>
+          Como organización, nuestra apuesta está situada en el desarrollo de capacidades individuales y colectivas, en la transformación de realidades sociales, la inclusión de los saberes, la construcción de conocimientos, la preservación de las culturas en su diversidad étnica y el cuidado de la biodiversidad.
+        </p>
+
+        <p>
+          Desde su creación, la Fundación ha transitado por distintos lugares y contextos del país, lo que nos ha permitido, además de comprender la complejidad del país, las grandes brechas del desarrollo, las capacidades y saberes locales, los desafíos que implican responder a estándares de la cooperación desde estas realidades del sur global, consolidarnos como una organización con capacidad técnica, organizacional y operativa, con modelos flexibles, técnicos, administrativos y pedagógicos que promueven y vinculan a las comunidades en sus propios procesos de desarrollo.
+        </p>
+
+        {/* Recuadro HQAI */}
+        <div className="rounded-xl border-2 border-secondary bg-secondary/10 p-6 md:p-8 mt-10">
+          <div className="flex items-start gap-4">
+            <Award size={36} className="text-secondary shrink-0 mt-1" />
+            <div>
+              <h2 className="font-heading text-xl font-bold text-primary mb-2">
+                Certificación HQAI 2025
+              </h2>
+              <p className="text-foreground leading-relaxed">
+                En <strong>2025</strong> celebramos con agradecimiento y alegría la certificación emitida por <strong>HQAI</strong> (Iniciativa de Aseguramiento de Calidad Humanitaria) en la Norma Humanitaria y de Desarrollo, ubicando a la Fundación como una de las <strong>cuatro organizaciones humanitarias en Suramérica</strong> que por primera vez recibieron esta prestigiosa distinción.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Historia;
