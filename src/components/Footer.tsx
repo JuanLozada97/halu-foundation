@@ -23,10 +23,10 @@ const Footer = () => (
       <div>
         <h4 className="font-heading font-bold mb-3 text-secondary">Síguenos</h4>
         <div className="flex gap-4">
-          <a href="#" aria-label="Facebook" className="hover:text-primary transition-colors"><Facebook size={22} /></a>
-          <a href="#" aria-label="Instagram" className="hover:text-primary transition-colors"><Instagram size={22} /></a>
-          <a href="#" aria-label="Twitter" className="hover:text-primary transition-colors"><Twitter size={22} /></a>
-          <a href="#" aria-label="YouTube" className="hover:text-primary transition-colors"><Youtube size={22} /></a>
+          <a href="#" aria-label="Facebook" className="hover:text-secondary transition-colors"><Facebook size={22} /></a>
+          <a href="#" aria-label="Instagram" className="hover:text-secondary transition-colors"><Instagram size={22} /></a>
+          <a href="#" aria-label="Twitter" className="hover:text-secondary transition-colors"><Twitter size={22} /></a>
+          <a href="#" aria-label="YouTube" className="hover:text-secondary transition-colors"><Youtube size={22} /></a>
         </div>
       </div>
     </div>
