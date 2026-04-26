@@ -21,12 +21,16 @@ const PartnersStrip = () => (
             key={p.name}
             href={p.href}
             title={p.name}
-            className="flex items-center justify-center grayscale hover:grayscale-0 opacity-80 hover:opacity-100 transition-all duration-300"
+            className="group flex items-center justify-center transition-transform duration-300 ease-out hover:-translate-y-1 hover:scale-110"
           >
             {p.logo ? (
-              <img src={p.logo} alt={p.name} className="h-10 md:h-14 w-auto object-contain" />
+              <img
+                src={p.logo}
+                alt={p.name}
+                className="h-10 md:h-14 w-auto object-contain transition-all duration-300 group-hover:drop-shadow-[0_6px_12px_hsl(var(--halu-blue)/0.35)]"
+              />
             ) : (
-              <span className="font-heading font-bold text-sm md:text-base text-muted-foreground hover:text-primary transition-colors px-3 py-2 border border-border rounded-md">
+              <span className="font-heading font-bold text-sm md:text-base text-muted-foreground group-hover:text-primary transition-colors px-3 py-2 border border-border rounded-md group-hover:border-primary">
                 {p.name}
               </span>
             )}
