@@ -1,0 +1,11 @@
+# Fundación Halü
+
+> Fundación Halü trabaja por el bienestar humano a través de educación, salud y desarrollo comunitario en comunidades vulnerables de Colombia.
+
+Halü es una organización sin ánimo de lucro certificada por HQAI que implementa programas de acceso a agua segura, salud comunitaria, educación y fortalecimiento de capacidades en territorios rurales e indígenas.
+
+## Pages
+
+- [Inicio](/): Presentación de Fundación Halü, programas, aliados e impacto.
+- [Nuestra Historia](/historia): Origen de la fundación, línea de tiempo y certificación HQAI 2025.
+- [Transparencia](/transparencia): Documentos legales, certificados de cumplimiento e informes.
