@@ -210,17 +210,40 @@ const NuestrasAcciones = () => {
 
         {/* 04 — Líneas estratégicas */}
         <section id="lineas" className="py-20 md:py-24 bg-muted/40 scroll-mt-44">
-          <div className="container max-w-4xl">
-            <span className="text-sm font-bold tracking-widest text-halu-orange">04</span>
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
-              Líneas estratégicas de acción
-            </h2>
-            <div className="mt-6 rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center">
-              <p className="text-muted-foreground italic">
-                Contenido por completar. Aquí desarrollaremos las líneas estratégicas
-                que articulan nuestras áreas programáticas con los pilares de
-                participación, incidencia, organización y cooperación.
+          <div className="container max-w-6xl">
+            <header className="mb-10 max-w-2xl">
+              <span className="text-sm font-bold tracking-widest text-halu-orange">04</span>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
+                Líneas estratégicas de acción
+              </h2>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Las acciones concretas con las que materializamos nuestras áreas
+                programáticas en los territorios.
               </p>
+            </header>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {lineasEstrategicas.map((l) => (
+                <article
+                  key={l.titulo}
+                  className="relative rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
+                >
+                  <span
+                    className="absolute left-0 top-0 bottom-0 w-1.5"
+                    style={{ backgroundColor: l.color }}
+                    aria-hidden
+                  />
+                  <h3
+                    className="font-heading text-lg md:text-xl font-bold mb-3 uppercase tracking-wide pl-3"
+                    style={{ color: l.color }}
+                  >
+                    {l.titulo}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed text-sm md:text-base pl-3">
+                    {l.texto}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
