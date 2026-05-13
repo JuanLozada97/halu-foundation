@@ -39,6 +39,45 @@ const areasTextos = [
   },
 ];
 
+const lineasEstrategicas = [
+  {
+    titulo: "Agua, Saneamiento e Higiene",
+    texto:
+      "En esta línea se incluyen acciones en: acceso al agua segura de consumo humano; adecuaciones, construcción o mejoramiento de infraestructuras escolares y comunitarias con enfoque de género y de sostenibilidad; fomento de prácticas claves de higiene; manejo de residuos sólidos en los entornos familiar, escolar y comunitario; fortalecimiento de la organización, comités de agua y gestión comunitaria; educación ambiental.",
+    color: "hsl(220,75%,40%)",
+  },
+  {
+    titulo: "Salud",
+    texto:
+      "Esta línea incluye acciones que favorecen el acceso a servicios de salud; estrategias de salud materno-infantil; maternidad y paternidad segura; derechos y salud sexual y reproductiva; salud mental y psicosocial; gestión de riesgos en salud en los entornos familiar, escolar y comunitario; vigilancia en salud pública de base comunitaria; acciones de salud con enfoque intercultural.",
+    color: "hsl(280,60%,45%)",
+  },
+  {
+    titulo: "Protección",
+    texto:
+      "En protección se utilizan estrategias de divulgación de rutas de protección y mensajes claves que salvan vidas; promoción de masculinidades positivas; gestión de casos de Violencia Basada en Género; atención psicosocial y de salud mental a sobrevivientes de las violencias basadas en género; gestión y coordinación interinstitucional; acompañamiento en la identificación y puesta en marcha de rutas, protocolos y estrategias de protección comunitarias con enfoque étnico.",
+    color: "hsl(140,55%,40%)",
+  },
+  {
+    titulo: "Medios de Vida y Transferencias Monetarias",
+    texto:
+      "En esta línea se incluye: recuperación temprana de medios de subsistencia post-emergencias y desastres; acompañamiento a iniciativas de emprendimiento individual o colectivo; entrega de recursos para eliminar barreras de acceso a servicios esenciales y de protección; entrega de efectivo para mitigar los efectos de las crisis, emergencias o desastres; acciones formativas que contribuyen a la realización personal desde el enfoque de ocupación humana e inclusión social.",
+    color: "hsl(25,90%,50%)",
+  },
+  {
+    titulo: "Soberanía Alimentaria y Nutricional",
+    texto:
+      "Desde esta línea se trabaja: promoción y recuperación de las prácticas ancestrales del cultivo de alimentos y de las costumbres y hábitos alimentarios; experiencias de huerta en entornos escolares y comunitarios mediante procesos coordinados con la comunidad, la institucionalidad pública y la cooperación; fomento del diálogo intergeneracional en torno a la dieta, el consumo de alimentos y elaboración colectiva de recetarios tradicionales; acciones de monitoreo nutricional y entrega de micronutrientes a mujeres gestantes, lactantes, primera infancia y vejez; investigación, acción participativa en la productividad local.",
+    color: "hsl(0,72%,45%)",
+  },
+  {
+    titulo: "Respuestas Lideradas por la Comunidad",
+    texto:
+      "En esta línea se trabaja con: experiencias de micro-subvenciones para el desarrollo comunitario; procesos formativos y de asistencia técnica a la comunidad en el ciclo de los proyectos; experiencias de innovación social, autogestión e inclusión, de iniciativas con resultados sociales y ambientales; producción de guías metodológicas orientadas al acompañamiento técnico comunitario; iniciativas de respuesta a crisis humanitarias diseñadas e implementadas por la comunidad con apoyo técnico de la Fundación.",
+    color: "hsl(var(--halu-blue))",
+  },
+];
+
 const NuestrasAcciones = () => {
   useEffect(() => {
     // Smooth scroll para anclas internas
