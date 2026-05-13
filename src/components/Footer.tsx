@@ -1,11 +1,11 @@
 import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
-import logoFull from "@/assets/logo-full-white.png";
+import logoFull from "@/assets/logo-footer-white.webp";
 
 const Footer = () => (
-  <footer className="bg-halu-blue-dark text-primary-foreground py-12">
+  <footer className="bg-primary text-primary-foreground py-12">
     <div className="container grid md:grid-cols-3 gap-8">
       <div className="flex flex-col items-start gap-3">
-        <img src={logoFull} alt="Fundación Halü Bienestar Humano" className="h-16 w-auto" />
+        <img src={logoFull} alt="Fundación Halü Bienestar Humano" className="h-20 w-auto" />
         <p className="text-sm opacity-70 max-w-xs">
           Fundación Halü — Bienestar Humano. Trabajando por comunidades más fuertes y un futuro mejor.
         </p>
