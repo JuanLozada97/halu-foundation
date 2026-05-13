@@ -6,7 +6,7 @@ import logo from "@/assets/logo-navbar.png";
 const navLinks = [
   { label: "Inicio", href: "/#inicio" },
   {
-    label: "Nosotros",
+    label: "¿Quiénes somos?",
     dropdown: [
       { label: "Historia", href: "/historia" },
       { label: "Transparencia", href: "/transparencia" },
