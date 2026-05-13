@@ -78,6 +78,7 @@ const ImpactSection = () => {
     let centerX = 0;
     let centerY = 0;
     let outerRadius = 0;
+    let innerRadius = 0;
     let currentIndicator = 0;
     let targetIndicator = 0;
     let currentSpinner = 0;
@@ -86,14 +87,13 @@ const ImpactSection = () => {
     let lastTime = performance.now();
     let rafId = 0;
     let indicatorEl: SVGLineElement | null = null;
-    let isHover = false;
 
     const build = () => {
       if (svg) svg.remove();
       const rect = container.getBoundingClientRect();
       const viewportSize = Math.min(rect.width, rect.height);
       outerRadius = viewportSize * 0.45;
-      const innerRadius = viewportSize * 0.28;
+      innerRadius = viewportSize * 0.28;
       centerX = rect.width / 2;
       centerY = rect.height / 2;
 
@@ -217,7 +217,7 @@ const ImpactSection = () => {
       img.style.opacity = "0";
       img.style.filter = "saturate(0.7)";
       bgLayer.appendChild(img);
-      gsap.to(img, { opacity: 1, duration: 0.6, ease: "power2.out" });
+      gsap.to(img, { opacity: 0.55, duration: 0.6, ease: "power2.out" });
 
       const all = bgLayer.querySelectorAll("img");
       if (all.length > 3) {
@@ -269,22 +269,26 @@ const ImpactSection = () => {
     };
     rafId = requestAnimationFrame(tick);
 
+    const isOverRing = (e: MouseEvent | WheelEvent) => {
+      const rect = container.getBoundingClientRect();
+      const dx = e.clientX - (rect.left + centerX);
+      const dy = e.clientY - (rect.top + centerY);
+      const dist = Math.hypot(dx, dy);
+      return dist >= innerRadius && dist <= outerRadius;
+    };
+
     const onWheel = (e: WheelEvent) => {
-      if (!isHover) return;
+      if (!isOverRing(e)) return; // let page scroll naturally
       e.preventDefault();
       const delta = e.deltaY * 0.05;
       targetIndicator += delta;
       targetSpinner -= delta * 0.25;
     };
-    const onEnter = () => {
-      isHover = true;
-    };
-    const onLeave = () => {
-      isHover = false;
+    const onMove = (e: MouseEvent) => {
+      container.style.cursor = isOverRing(e) ? "grab" : "default";
     };
     container.addEventListener("wheel", onWheel, { passive: false });
-    container.addEventListener("mouseenter", onEnter);
-    container.addEventListener("mouseleave", onLeave);
+    container.addEventListener("mousemove", onMove);
 
     const onResize = () => build();
     window.addEventListener("resize", onResize);
@@ -292,8 +296,7 @@ const ImpactSection = () => {
     return () => {
       cancelAnimationFrame(rafId);
       container.removeEventListener("wheel", onWheel);
-      container.removeEventListener("mouseenter", onEnter);
-      container.removeEventListener("mouseleave", onLeave);
+      container.removeEventListener("mousemove", onMove);
       window.removeEventListener("resize", onResize);
       if (svg && svg.parentNode) svg.parentNode.removeChild(svg);
       if (bgLayer) {
@@ -312,10 +315,10 @@ const ImpactSection = () => {
       className="relative h-screen w-full overflow-hidden bg-[hsl(var(--halu-blue-dark))]"
     >
       {/* Dynamic background images layer */}
-      <div ref={bgLayerRef} className="absolute inset-0 z-0" />
+      <div ref={bgLayerRef} className="absolute inset-0 z-0 pointer-events-none" />
 
       {/* Dark overlay for contrast */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-br from-[hsl(var(--halu-blue-dark))]/85 via-[#0a1e4a]/80 to-[hsl(var(--halu-blue))]/85 backdrop-blur-sm" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-br from-[hsl(var(--halu-blue-dark))]/90 via-[#0a1e4a]/88 to-[hsl(var(--halu-blue))]/90 backdrop-blur-sm pointer-events-none" />
 
       {/* Header */}
       <div className="absolute top-0 left-0 right-0 z-20 pt-10 md:pt-14 text-center px-6 pointer-events-none">
@@ -327,11 +330,8 @@ const ImpactSection = () => {
         </h2>
       </div>
 
-      {/* SVG wheel container */}
-      <div
-        ref={containerRef}
-        className="absolute inset-0 z-10 cursor-grab active:cursor-grabbing"
-      />
+      {/* SVG wheel container — wheel hijack only when cursor is over the ring */}
+      <div ref={containerRef} className="absolute inset-0 z-10" />
 
       {/* Center info */}
       <div
