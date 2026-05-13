@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Users, Heart, Globe, MapPin, FolderOpen } from "lucide-react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import handsCircle from "@/assets/impact/hands-circle.webp";
 import communityMeeting from "@/assets/impact/community-meeting.webp";
@@ -13,8 +12,6 @@ import culturasImg from "@/assets/programs/culturas.webp";
 import envejecimientoImg from "@/assets/programs/envejecimiento.webp";
 import conocimientoImg from "@/assets/programs/conocimiento.webp";
 import ayudaImg from "@/assets/programs/ayuda-humanitaria.webp";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
   { icon: Users, value: 138452, label: "Beneficiarios" },
@@ -48,34 +45,35 @@ const createSVG = (type: string, attrs: Record<string, string | number> = {}) =>
 const ImpactSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const bgLayerRef = useRef<HTMLDivElement>(null);
+  const [activeStat, setActiveStat] = useState(0);
   const [count, setCount] = useState(stats[0].value);
 
-  // Animate counter when active stat changes
+  // Counter animation when active stat changes
   useEffect(() => {
-    const target = stats[activeIndex].value;
+    const target = stats[activeStat].value;
     const duration = 800;
     const steps = 40;
-    const start = 0;
     let step = 0;
     const id = setInterval(() => {
       step++;
       const p = step / steps;
       const eased = 1 - Math.pow(1 - p, 3);
-      setCount(Math.round(start + (target - start) * eased));
+      setCount(Math.round(target * eased));
       if (step >= steps) {
         setCount(target);
         clearInterval(id);
       }
     }, duration / steps);
     return () => clearInterval(id);
-  }, [activeIndex]);
+  }, [activeStat]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced || !containerRef.current || !sectionRef.current) return;
 
     const container = containerRef.current;
+    const bgLayer = bgLayerRef.current;
     let svg: SVGSVGElement | null = null;
     let centerX = 0;
     let centerY = 0;
@@ -88,6 +86,7 @@ const ImpactSection = () => {
     let lastTime = performance.now();
     let rafId = 0;
     let indicatorEl: SVGLineElement | null = null;
+    let isHover = false;
 
     const build = () => {
       if (svg) svg.remove();
@@ -151,7 +150,6 @@ const ImpactSection = () => {
         });
         g.appendChild(image);
 
-        // Tinted overlay for cohesion
         const overlay = createSVG("path", {
           d,
           fill: "hsl(217 79% 18%)",
@@ -162,14 +160,13 @@ const ImpactSection = () => {
         svg.appendChild(g);
       }
 
-      // Outer + inner ring strokes
       svg.appendChild(
         createSVG("circle", {
           cx: centerX,
           cy: centerY,
           r: outerRadius,
           fill: "none",
-          stroke: "hsl(0 0% 100% / 0.15)",
+          stroke: "hsl(0 0% 100% / 0.18)",
           "stroke-width": "1",
         })
       );
@@ -179,7 +176,7 @@ const ImpactSection = () => {
           cy: centerY,
           r: innerRadius,
           fill: "none",
-          stroke: "hsl(0 0% 100% / 0.15)",
+          stroke: "hsl(0 0% 100% / 0.18)",
           "stroke-width": "1",
         })
       );
@@ -196,7 +193,6 @@ const ImpactSection = () => {
       }) as SVGLineElement;
       svg.appendChild(indicatorEl);
 
-      // Indicator dot at tip
       svg.appendChild(
         createSVG("circle", {
           cx: centerX,
@@ -211,12 +207,33 @@ const ImpactSection = () => {
 
     build();
 
+    const swapBackground = (segIndex: number) => {
+      if (!bgLayer) return;
+      const img = document.createElement("img");
+      img.src = segmentImages[segIndex];
+      img.alt = "";
+      img.className =
+        "absolute inset-0 w-full h-full object-cover";
+      img.style.opacity = "0";
+      img.style.filter = "saturate(0.7)";
+      bgLayer.appendChild(img);
+      gsap.to(img, { opacity: 1, duration: 0.6, ease: "power2.out" });
+
+      const all = bgLayer.querySelectorAll("img");
+      if (all.length > 3) {
+        for (let i = 0; i < all.length - 3; i++) {
+          bgLayer.removeChild(all[i]);
+        }
+      }
+    };
+
     const updateActive = () => {
       const rel = (((currentIndicator - currentSpinner) % 360) + 360) % 360;
       const segIndex = Math.floor(rel / (360 / TOTAL_SEGMENTS)) % TOTAL_SEGMENTS;
       if (segIndex !== lastSegment) {
         lastSegment = segIndex;
-        setActiveIndex(segIndex % stats.length);
+        swapBackground(segIndex);
+        setActiveStat(segIndex % stats.length);
       }
     };
 
@@ -251,45 +268,51 @@ const ImpactSection = () => {
     };
     rafId = requestAnimationFrame(tick);
 
-    // ScrollTrigger drives extra rotation while pinned
-    let lastProgress = 0;
-    const trigger = ScrollTrigger.create({
-      trigger: sectionRef.current,
-      start: "top top",
-      end: "+=200%",
-      pin: true,
-      scrub: 1,
-      onUpdate: (self) => {
-        const delta = (self.progress - lastProgress) * 720; // up to 2 turns
-        lastProgress = self.progress;
-        targetIndicator += delta;
-        targetSpinner -= delta * 0.25;
-      },
-    });
-
-    const onResize = () => {
-      build();
-      ScrollTrigger.refresh();
+    const onWheel = (e: WheelEvent) => {
+      if (!isHover) return;
+      e.preventDefault();
+      const delta = e.deltaY * 0.05;
+      targetIndicator += delta;
+      targetSpinner -= delta * 0.25;
     };
+    const onEnter = () => {
+      isHover = true;
+    };
+    const onLeave = () => {
+      isHover = false;
+    };
+    container.addEventListener("wheel", onWheel, { passive: false });
+    container.addEventListener("mouseenter", onEnter);
+    container.addEventListener("mouseleave", onLeave);
+
+    const onResize = () => build();
     window.addEventListener("resize", onResize);
 
     return () => {
       cancelAnimationFrame(rafId);
-      trigger.kill();
+      container.removeEventListener("wheel", onWheel);
+      container.removeEventListener("mouseenter", onEnter);
+      container.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("resize", onResize);
       if (svg) svg.remove();
     };
   }, []);
 
-  const ActiveIcon = stats[activeIndex].icon;
+  const ActiveIcon = stats[activeStat].icon;
 
   return (
     <section
       ref={sectionRef}
       id="impacto"
       aria-label="Nuestro Impacto"
-      className="relative h-screen w-full overflow-hidden bg-gradient-to-br from-[hsl(var(--halu-blue-dark))] via-[#0a1e4a] to-[hsl(var(--halu-blue))]"
+      className="relative h-screen w-full overflow-hidden bg-[hsl(var(--halu-blue-dark))]"
     >
+      {/* Dynamic background images layer */}
+      <div ref={bgLayerRef} className="absolute inset-0 z-0" />
+
+      {/* Dark overlay for contrast */}
+      <div className="absolute inset-0 z-10 bg-gradient-to-br from-[hsl(var(--halu-blue-dark))]/85 via-[#0a1e4a]/80 to-[hsl(var(--halu-blue))]/85 backdrop-blur-sm" />
+
       {/* Header */}
       <div className="absolute top-0 left-0 right-0 z-20 pt-10 md:pt-14 text-center px-6 pointer-events-none">
         <span className="inline-block text-xs md:text-sm font-semibold tracking-widest uppercase text-sky-300 mb-2">
@@ -301,11 +324,14 @@ const ImpactSection = () => {
       </div>
 
       {/* SVG wheel container */}
-      <div ref={containerRef} className="absolute inset-0" />
+      <div
+        ref={containerRef}
+        className="absolute inset-0 z-10 cursor-grab active:cursor-grabbing"
+      />
 
       {/* Center info */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none"
         aria-live="polite"
       >
         <div className="flex flex-col items-center justify-center text-center px-6 py-6 md:px-10 md:py-8 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl w-[44vmin] h-[44vmin] max-w-[420px] max-h-[420px]">
@@ -316,10 +342,10 @@ const ImpactSection = () => {
             {count.toLocaleString("es-CO")}
           </span>
           <span className="mt-2 md:mt-3 text-xs md:text-sm uppercase tracking-widest text-white/80 max-w-[80%]">
-            {stats[activeIndex].label}
+            {stats[activeStat].label}
           </span>
           <span className="mt-3 md:mt-4 text-[10px] md:text-xs font-mono text-white/50">
-            0{activeIndex + 1} / 0{stats.length}
+            0{activeStat + 1} / 0{stats.length}
           </span>
         </div>
       </div>
@@ -327,7 +353,7 @@ const ImpactSection = () => {
       {/* Footer hint */}
       <div className="absolute bottom-6 md:bottom-8 left-0 right-0 z-20 text-center pointer-events-none">
         <span className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/50">
-          Desplázate para girar
+          Pasa el cursor sobre el círculo y desplázate para girar
         </span>
       </div>
     </section>
