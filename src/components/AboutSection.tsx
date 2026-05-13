@@ -269,26 +269,26 @@ const AboutSection = () => {
       <div className="relative w-full" style={{ height: "100vh" }}>
         <div
           ref={containerRef}
-          className="sticky top-0 w-full h-screen bg-background overflow-hidden grid grid-cols-1 md:grid-cols-2"
+          className="sticky top-0 w-full h-screen bg-background overflow-hidden"
         >
-          {/* Imágenes (izquierda) */}
-          <div
-            ref={sliderRef}
-            className="relative w-full h-[55vh] md:h-screen overflow-hidden"
-            style={{
-              perspective: "250px",
-              perspectiveOrigin: "50% 50%",
-            }}
-            aria-hidden="true"
-          />
+          <div className="h-full w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 lg:gap-20 px-6 md:px-10 lg:px-16">
+            {/* Pila de imágenes */}
+            <div
+              ref={sliderRef}
+              className="relative shrink-0 w-full md:w-[42%] max-w-[640px] h-[50vh] md:h-[70vh]"
+              style={{
+                perspective: "250px",
+                perspectiveOrigin: "50% 50%",
+              }}
+              aria-hidden="true"
+            />
 
-          {/* Texto (derecha) */}
-          <div className="relative flex items-center justify-center px-8 lg:px-12 py-10 md:py-0 h-[45vh] md:h-screen md:border-l md:border-border/40">
+            {/* Texto */}
             <div
               ref={textRef}
               key={activeIndex}
               aria-live="polite"
-              className="w-full max-w-md lg:max-w-lg space-y-5"
+              className="w-full md:flex-1 max-w-lg space-y-5"
             >
               <span className="inline-block font-mono text-sm tracking-widest text-halu-orange">
                 {String(activeIndex + 1).padStart(2, "0")} /{" "}
