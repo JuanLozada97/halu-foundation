@@ -295,7 +295,10 @@ const ImpactSection = () => {
       container.removeEventListener("mouseenter", onEnter);
       container.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("resize", onResize);
-      if (svg) svg.remove();
+      if (svg && svg.parentNode) svg.parentNode.removeChild(svg);
+      if (bgLayer) {
+        while (bgLayer.firstChild) bgLayer.removeChild(bgLayer.firstChild);
+      }
     };
   }, []);
 
