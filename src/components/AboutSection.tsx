@@ -45,7 +45,7 @@ const AboutSection = () => {
     const buildSlide = (data: (typeof blocks)[number]) => {
       const slide = document.createElement("div");
       slide.className =
-        "slide absolute top-1/2 left-1/2 w-[78%] aspect-[4/3] rounded-2xl overflow-hidden shadow-xl will-change-transform";
+        "slide absolute top-1/2 left-1/2 w-[88%] aspect-[5/4] rounded-2xl overflow-hidden shadow-xl will-change-transform";
       slide.style.transform = "translate3d(-50%, -50%, 0)";
       const img = document.createElement("img");
       img.src = data.image;
