@@ -12,7 +12,7 @@ const navLinks = [
       { label: "Misión y Visión", href: "/mision-vision" },
     ],
   },
-  { label: "Impacto", href: "#impacto" },
+  { label: "Nuestras Acciones", href: "/nuestras-acciones" },
   { label: "Programas", href: "#programas" },
   { label: "Transparencia", href: "/transparencia" },
   { label: "Contacto", href: "#contacto" },
