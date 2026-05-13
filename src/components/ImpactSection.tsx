@@ -222,7 +222,8 @@ const ImpactSection = () => {
       const all = bgLayer.querySelectorAll("img");
       if (all.length > 3) {
         for (let i = 0; i < all.length - 3; i++) {
-          bgLayer.removeChild(all[i]);
+          const node = all[i];
+          if (node.parentNode === bgLayer) bgLayer.removeChild(node);
         }
       }
     };
