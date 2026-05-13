@@ -30,7 +30,8 @@ const areasTextos = [
   },
   {
     titulo: "Gestión de Saberes y Conocimientos",
-    texto: "Contenido por completar.",
+    texto:
+      "El conocimiento que emerge desde las vivencias y experiencias colectivas, permite la comprensión de los contextos, la pertinencia de la acción y la apertura hacia otras formas de entender la vida en los territorios. En la Fundación Halü se reivindica el saber popular y se apuesta a la gestión de conocimientos situados en las realidades donde transcurre la vida de las personas y comunidades que hacen posible nuestra misión social. En esta área programática documentamos, intercambiamos y transformamos conocimientos construidos desde la experiencia y la diversidad, potenciamos procesos pedagógicos, investigativos y comunicativos que promuevan la innovación social, la comunicación para el cambio y la incidencia comunitaria.",
   },
   {
     titulo: "Voz y Medios de Vida",
