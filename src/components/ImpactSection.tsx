@@ -315,10 +315,10 @@ const ImpactSection = () => {
       className="relative h-screen w-full overflow-hidden bg-[hsl(var(--halu-blue-dark))]"
     >
       {/* Dynamic background images layer */}
-      <div ref={bgLayerRef} className="absolute inset-0 z-0" />
+      <div ref={bgLayerRef} className="absolute inset-0 z-0 pointer-events-none" />
 
       {/* Dark overlay for contrast */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-br from-[hsl(var(--halu-blue-dark))]/85 via-[#0a1e4a]/80 to-[hsl(var(--halu-blue))]/85 backdrop-blur-sm" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-br from-[hsl(var(--halu-blue-dark))]/90 via-[#0a1e4a]/88 to-[hsl(var(--halu-blue))]/90 backdrop-blur-sm pointer-events-none" />
 
       {/* Header */}
       <div className="absolute top-0 left-0 right-0 z-20 pt-10 md:pt-14 text-center px-6 pointer-events-none">
@@ -330,11 +330,8 @@ const ImpactSection = () => {
         </h2>
       </div>
 
-      {/* SVG wheel container */}
-      <div
-        ref={containerRef}
-        className="absolute inset-0 z-10 cursor-grab active:cursor-grabbing"
-      />
+      {/* SVG wheel container — wheel hijack only when cursor is over the ring */}
+      <div ref={containerRef} className="absolute inset-0 z-10" />
 
       {/* Center info */}
       <div
