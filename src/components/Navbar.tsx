@@ -35,9 +35,9 @@ const Navbar = () => {
 
   return (
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border shadow-sm">
-      <div className="container flex h-20 items-center justify-between">
+      <div className="container flex h-24 items-center justify-between">
         <a href="/#inicio" className="flex items-center">
-          <img src={logo} alt="Fundación Halü Bienestar Humano" className="h-16 w-auto" />
+          <img src={logo} alt="Fundación Halü Bienestar Humano" className="h-20 w-auto" />
         </a>
 
         {/* Desktop */}
