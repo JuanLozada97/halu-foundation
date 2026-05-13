@@ -154,7 +154,7 @@ const ProgramsSection = () => {
         {programs.map((p, i) => (
           <article
             key={p.id}
-            ref={(el) => {
+            ref={(el: HTMLDivElement | null) => {
               cardsRef.current[i] = el;
             }}
             className="absolute top-1/2 left-1/2 w-[88%] md:w-[70%] h-[78%] md:h-[68%] flex flex-col md:flex-row gap-4 md:gap-6 p-6 md:p-10 rounded-2xl md:rounded-3xl shadow-2xl"
