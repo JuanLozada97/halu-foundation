@@ -159,25 +159,29 @@ const AboutSection = () => {
       else handleScrollUp();
     };
 
-    // Only intercept wheel if the slider area is fully in view AND we have more
-    // slides to traverse before releasing scroll. To keep it simple and avoid
-    // trapping the user, we hijack only when the section center is near viewport
-    // center and we haven't reached the last slide in the chosen direction.
-    const onWheel = (e: WheelEvent) => {
-      if (animatingRef.current || isWheelActive) return;
+    let isHovering = false;
+    const onMouseEnter = () => {
+      isHovering = true;
+    };
+    const onMouseLeave = () => {
+      isHovering = false;
+    };
+
+    const isPinnedOrHover = () => {
+      if (isHovering) return true;
       const rect = container.getBoundingClientRect();
       const vh = window.innerHeight;
-      const inView =
-        rect.top <= vh * 0.15 && rect.bottom >= vh * 0.85; // roughly pinned
-      if (!inView) return;
+      return rect.top <= 1 && rect.bottom >= vh - 1;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (animatingRef.current || isWheelActive) return;
+      if (!isPinnedOrHover()) return;
 
       const direction: "down" | "up" = e.deltaY > 0 ? "down" : "up";
 
-      // Allow leaving the section once we cycled back to first slide
-      // going up, or completed all slides going down.
       const atEndDown =
-        direction === "down" &&
-        frontIndexRef.current === blocks.length - 1;
+        direction === "down" && frontIndexRef.current === blocks.length - 1;
       const atEndUp = direction === "up" && frontIndexRef.current === 0;
       if (atEndDown || atEndUp) return; // let page scroll naturally
 
@@ -205,10 +209,7 @@ const AboutSection = () => {
     };
     const onTouchEnd = (e: TouchEvent) => {
       if (animatingRef.current || isTouchActive) return;
-      const rect = container.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const inView = rect.top <= vh * 0.15 && rect.bottom >= vh * 0.85;
-      if (!inView) return;
+      if (!isPinnedOrHover()) return;
 
       const endY = e.changedTouches[0].clientY;
       const endX = e.changedTouches[0].clientX;
@@ -217,8 +218,7 @@ const AboutSection = () => {
       if (Math.abs(dY) > dX && Math.abs(dY) > touchThreshold) {
         const direction: "down" | "up" = dY > 0 ? "down" : "up";
         const atEndDown =
-          direction === "down" &&
-          frontIndexRef.current === blocks.length - 1;
+          direction === "down" && frontIndexRef.current === blocks.length - 1;
         const atEndUp = direction === "up" && frontIndexRef.current === 0;
         if (atEndDown || atEndUp) return;
         isTouchActive = true;
@@ -232,11 +232,15 @@ const AboutSection = () => {
     container.addEventListener("wheel", onWheel, { passive: false });
     container.addEventListener("touchstart", onTouchStart, { passive: true });
     container.addEventListener("touchend", onTouchEnd, { passive: true });
+    container.addEventListener("mouseenter", onMouseEnter);
+    container.addEventListener("mouseleave", onMouseLeave);
 
     return () => {
       container.removeEventListener("wheel", onWheel);
       container.removeEventListener("touchstart", onTouchStart);
       container.removeEventListener("touchend", onTouchEnd);
+      container.removeEventListener("mouseenter", onMouseEnter);
+      container.removeEventListener("mouseleave", onMouseLeave);
       slider.innerHTML = "";
     };
   }, []);
