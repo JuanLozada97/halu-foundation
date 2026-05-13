@@ -1,48 +1,46 @@
+# Hacer la página Misión-Visión más dinámica
 
+## Enfoque
+Implementamos **una opción a la vez** sobre `/mision-vision`. Tú la pruebas en preview y me dices "me gusta" o "siguiente". Así descartamos sin acumular código.
 
-# Rediseño editorial de la sección "Nuestros Programas"
+Toda la animación se hace con Tailwind + CSS + GSAP (ya instalado). No tocamos contenido ni estructura, solo capa visual.
 
-## Estructura visual
+## Opciones a probar (en orden)
 
-```text
-┌─────────────────────────────────────────────────────┐
-│  DESKTOP                                            │
-│  ┌──────────────┐  ┌──────────┬──────────┐          │
-│  │  Nuestros    │  │ 01       │ 02       │          │
-│  │  Programas   │  │ [img]    │ [img]    │          │
-│  │              │  │ Título   │ Título   │          │
-│  │  Texto de    │  │ Desc     │ Desc     │          │
-│  │  apoyo       │  ├──────────┼──────────┤          │
-│  │              │  │ 03       │ 04       │          │
-│  │  [img feat]  │  │ [img]    │ [img]    │          │
-│  │              │  │ Título   │ Título   │          │
-│  └──────────────┘  │ Desc     │ Desc     │          │
-│                    ├──────────┴──────────┤          │
-│                    │ 05  [img] Título    │          │
-│                    │ Desc (full width)   │          │
-│                    └────────────────────-┘          │
-└─────────────────────────────────────────────────────┘
-```
+### Opción A — Fondo con gradiente animado + blobs
+- Fondo del hero y del bloque Misión/Visión: gradiente azul que se desplaza lentamente (`background-position` animada).
+- Dos "blobs" suaves (círculos borrosos con `filter: blur(80px)`) en `--halu-blue` y `--halu-yellow`, flotando con `@keyframes` (translate + scale, 18-25s).
+- Tarjetas Misión/Visión: entrada con `fade-in` + leve `translateY` al hacer scroll (Intersection Observer o GSAP ScrollTrigger).
+- Collage: cada imagen aparece con stagger (50ms entre una y otra).
 
-## Cambios
+Sensación: calmada, institucional, con "respiración".
 
-### 1. Instalar GSAP
-- `npm install gsap` para las animaciones scroll-triggered
+### Opción B — Parallax + reveal por scroll
+- Imágenes del collage con efecto parallax sutil (se mueven 10-15% más lento que el scroll).
+- Tarjetas Misión y Visión entran desde lados opuestos (Misión desde la izquierda, Visión desde la derecha) con GSAP.
+- Línea decorativa amarilla bajo el título que se "dibuja" al entrar (scaleX de 0 a 1).
+- Hero con imagen de fondo (foto de territorio) con zoom muy lento (Ken Burns, 20s).
 
-### 2. Reescribir `src/components/ProgramsSection.tsx`
-- Layout de dos columnas (`lg:grid-cols-[1fr_2fr]`)
-- **Columna izquierda (sticky)**: título grande, párrafo de apoyo, imagen destacada pequeña del primer programa
-- **Columna derecha**: grid 2 columnas con las 5 tarjetas (4 en grid 2x2 + 1 a ancho completo)
-- Cada tarjeta: número (`01`-`05`), imagen con `aspect-[4/3]` y `object-cover`, título, descripción corta
-- Tarjetas con `rounded-xl`, `shadow-sm`, hover con `shadow-md` y ligero translate
-- Mantener las mismas imágenes reales de `@/assets/programs/`
-- GSAP ScrollTrigger: fade-in + translateY staggered en las tarjetas
-- Responsive: en mobile, columna izquierda arriba, grid 1 columna
+Sensación: editorial, cinematográfica.
 
-### 3. Sin cambios en otros archivos
-- No se toca el navbar, footer ni otras secciones
+### Opción C — Fondo SVG con ondas + microinteracciones
+- Fondo del hero con ondas SVG animadas (azul sobre azul oscuro) que se mueven horizontalmente.
+- Iconos de Misión (Target) y Visión (Eye) con animación al cargar (scale + rotate sutil) y pulso al hover.
+- Tarjetas con "tilt" al pasar el mouse (rotación 3D leve, 2-3 grados).
+- Collage: hover de cada foto revela el caption con `slide-up` desde abajo en franja semitransparente.
 
-## Archivos
-- **Instalar**: `gsap`
-- **Reescribir**: `src/components/ProgramsSection.tsx`
+Sensación: moderna, interactiva, más juvenil.
 
+## Detalles técnicos
+
+- **Sin librerías nuevas**: usamos GSAP + ScrollTrigger ya instalado, Tailwind keyframes existentes (`fade-in`, `scale-in`) y nuevos en `tailwind.config.ts` cuando haga falta.
+- **Performance**: `will-change: transform`, animaciones solo con `transform`/`opacity`, `prefers-reduced-motion` respetado.
+- **Reversibilidad**: cada opción se aplica solo a `src/pages/MisionVision.tsx` (más, si hace falta, un par de keyframes en `tailwind.config.ts` o `index.css`). Descartar = revertir ese archivo.
+- **Sin cambios** en navbar, footer, otras páginas, contenido o paleta.
+
+## Flujo
+
+1. Empezamos con **Opción A** (la más segura y acorde a la estética NGO).
+2. Si no convence → revertimos y probamos **B**.
+3. Si tampoco → **C**.
+4. También podemos mezclar (ej: fondo de A + parallax de B).
