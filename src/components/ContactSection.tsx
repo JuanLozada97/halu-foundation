@@ -6,10 +6,10 @@ const ContactSection = () => {
     <section id="contacto" className="py-28 bg-background">
       <div className="container max-w-4xl text-center">
         <h2 className="font-heading text-3xl md:text-5xl font-bold text-foreground mb-6">
-          Hablemos
+          ¿Hablamos?
         </h2>
         <p className="text-muted-foreground text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-12">
-          Si quieres hacer parte del cambio o conocer más sobre nuestro trabajo, estamos aquí para escucharte. Acércate, conversemos.
+          Nos encantaría conocerte. Si quieres sumarte, contarnos tu historia o saber más de lo que hacemos, escríbenos. Aquí estamos.
         </p>
 
         <div className="grid sm:grid-cols-3 gap-8 mb-12">
