@@ -78,6 +78,7 @@ const ImpactSection = () => {
     let centerX = 0;
     let centerY = 0;
     let outerRadius = 0;
+    let innerRadius = 0;
     let currentIndicator = 0;
     let targetIndicator = 0;
     let currentSpinner = 0;
@@ -86,14 +87,13 @@ const ImpactSection = () => {
     let lastTime = performance.now();
     let rafId = 0;
     let indicatorEl: SVGLineElement | null = null;
-    let isHover = false;
 
     const build = () => {
       if (svg) svg.remove();
       const rect = container.getBoundingClientRect();
       const viewportSize = Math.min(rect.width, rect.height);
       outerRadius = viewportSize * 0.45;
-      const innerRadius = viewportSize * 0.28;
+      innerRadius = viewportSize * 0.28;
       centerX = rect.width / 2;
       centerY = rect.height / 2;
 
