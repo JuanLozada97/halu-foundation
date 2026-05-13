@@ -1,0 +1,201 @@
+import { useEffect } from "react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import EnfoquesGraph from "@/components/nuestras-acciones/EnfoquesGraph";
+import AreasProgramaticasDiagram from "@/components/nuestras-acciones/AreasProgramaticasDiagram";
+
+const subSections = [
+  { id: "horizonte", n: "01", label: "Horizonte ético" },
+  { id: "pedagogico", n: "02", label: "Enfoque pedagógico" },
+  { id: "areas", n: "03", label: "Áreas programáticas" },
+  { id: "lineas", n: "04", label: "Líneas estratégicas" },
+  { id: "participacion", n: "05", label: "Participación e incidencia" },
+];
+
+const areasTextos = [
+  {
+    titulo: "Culturas, Desarrollo y Paz",
+    texto:
+      "La diversidad étnica y cultural que caracteriza a nuestro país constituye la base primordial de su desarrollo; la preservación de las culturas, los saberes y tradiciones en diálogo con los avances científicos y tecnológicos del mundo en un contexto global, exigen actuaciones cada vez más conscientes del potencial que representan las capacidades locales en la transformación de los vínculos, las relaciones sociales y las interacciones con los ecosistemas. Desde esta área programática, en la Fundación fortalecemos…",
+  },
+  {
+    titulo: "Respuesta Rápida a Emergencias",
+    texto:
+      "Todos los desastres que ocurren en el mundo han dejado grandes pérdidas de vidas humanas, desplazamiento y migración forzada; impactos en la economía y los medios de producción, daños ambientales y sobre los ecosistemas, daños en la infraestructura y también aprendizajes para su prevención y manejo. Desde esta área programática, en la Fundación diseñamos e implementamos respuestas humanitarias centradas en salvar vidas, generando la participación de la comunidad en la construcción de acciones efectivas y pertinentes, que reconozcan la dignidad humana y en coherencia con los principios humanitarios.",
+  },
+  {
+    titulo: "Vejez y Envejecimiento Digno",
+    texto:
+      "Envejecer es una condición inherente a la vida; envejecer con dignidad debería convertirse en un derecho fundamental, que brinde oportunidades para desarrollar el máximo potencial con que nace cada persona, que fomente entornos protectores y redes de cuidado mutuo con enfoque solidario y comunitario. Desde esta área programática, la Fundación apuesta por el reconocimiento de los saberes y las trayectorias vitales de las personas, por la promoción de su bienestar físico, emocional y mental; y por el fomento de relaciones intergeneracionales de calidad respaldadas en políticas sensibles a la vejez y el envejecimiento.",
+  },
+  {
+    titulo: "Gestión de Saberes y Conocimientos",
+    texto: "Contenido por completar.",
+  },
+  {
+    titulo: "Voz y Medios de Vida",
+    texto: "Contenido por completar.",
+  },
+];
+
+const NuestrasAcciones = () => {
+  useEffect(() => {
+    // Smooth scroll para anclas internas
+    document.documentElement.style.scrollBehavior = "smooth";
+    return () => {
+      document.documentElement.style.scrollBehavior = "";
+    };
+  }, []);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-background">
+      <Navbar />
+
+      <main className="flex-1">
+        {/* HERO */}
+        <section className="relative overflow-hidden py-20 md:py-28 text-center bg-gradient-to-b from-primary/5 via-background to-background">
+          <div className="container max-w-3xl">
+            <p className="text-sm font-semibold tracking-widest uppercase text-halu-orange mb-4">
+              Lo que hacemos
+            </p>
+            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight">
+              Nuestras Acciones
+            </h1>
+            <div className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary" />
+            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+              Cinco ejes que articulan la apuesta ética, pedagógica y programática
+              de la Fundación Halü en los territorios donde acompañamos.
+            </p>
+          </div>
+        </section>
+
+        {/* Tabs sticky */}
+        <nav className="sticky top-24 z-30 bg-background/95 backdrop-blur border-y border-border">
+          <div className="container">
+            <ul className="flex gap-2 md:gap-4 overflow-x-auto py-3 scrollbar-none">
+              {subSections.map((s) => (
+                <li key={s.id} className="shrink-0">
+                  <a
+                    href={`#${s.id}`}
+                    className="inline-flex items-center gap-2 px-3 md:px-4 py-2 rounded-full text-xs md:text-sm font-semibold text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors"
+                  >
+                    <span className="text-halu-orange">{s.n}</span>
+                    <span>{s.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+
+        {/* 01 — Horizonte ético */}
+        <section id="horizonte" className="py-20 md:py-24 scroll-mt-44">
+          <div className="container max-w-6xl">
+            <header className="mb-10 max-w-2xl">
+              <span className="text-sm font-bold tracking-widest text-halu-orange">01</span>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
+                Horizonte ético
+              </h2>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Los enfoques que orientan nuestra forma de pensar, decidir y actuar
+                en cada territorio. Pulsa cada uno para conocer su definición.
+              </p>
+            </header>
+            <EnfoquesGraph />
+          </div>
+        </section>
+
+        {/* 02 — Enfoque pedagógico */}
+        <section id="pedagogico" className="py-20 md:py-24 bg-muted/40 scroll-mt-44">
+          <div className="container max-w-4xl">
+            <span className="text-sm font-bold tracking-widest text-halu-orange">02</span>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
+              Enfoque pedagógico
+            </h2>
+            <div className="mt-6 rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center">
+              <p className="text-muted-foreground italic">
+                Contenido por completar. Próximamente compartiremos aquí los
+                principios pedagógicos que guían nuestras intervenciones formativas
+                con comunidades y equipos.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 03 — Áreas programáticas */}
+        <section id="areas" className="py-20 md:py-24 scroll-mt-44">
+          <div className="container max-w-6xl">
+            <header className="mb-10 max-w-2xl">
+              <span className="text-sm font-bold tracking-widest text-halu-orange">03</span>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
+                Áreas programáticas
+              </h2>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Las interrelaciones entre nuestras áreas, líneas estratégicas y
+                pilares transversales en una sola mirada.
+              </p>
+            </header>
+
+            <div className="rounded-3xl bg-card border border-border shadow-sm p-4 md:p-8 mb-12">
+              <AreasProgramaticasDiagram />
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {areasTextos.map((a) => (
+                <article
+                  key={a.titulo}
+                  className="rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow"
+                >
+                  <h3 className="font-heading text-xl font-bold text-primary mb-3 uppercase tracking-wide">
+                    {a.titulo}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                    {a.texto}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 04 — Líneas estratégicas */}
+        <section id="lineas" className="py-20 md:py-24 bg-muted/40 scroll-mt-44">
+          <div className="container max-w-4xl">
+            <span className="text-sm font-bold tracking-widest text-halu-orange">04</span>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
+              Líneas estratégicas de acción
+            </h2>
+            <div className="mt-6 rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center">
+              <p className="text-muted-foreground italic">
+                Contenido por completar. Aquí desarrollaremos las líneas estratégicas
+                que articulan nuestras áreas programáticas con los pilares de
+                participación, incidencia, organización y cooperación.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 05 — Participación e incidencia */}
+        <section id="participacion" className="py-20 md:py-24 scroll-mt-44">
+          <div className="container max-w-4xl">
+            <span className="text-sm font-bold tracking-widest text-halu-orange">05</span>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
+              Participación e incidencia
+            </h2>
+            <div className="mt-6 rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center">
+              <p className="text-muted-foreground italic">
+                Contenido por completar. Compartiremos pronto cómo promovemos la
+                voz de las comunidades en escenarios de decisión y la incidencia
+                en política pública.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default NuestrasAcciones;

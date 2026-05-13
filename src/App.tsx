@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound.tsx";
 import Transparencia from "./pages/Transparencia.tsx";
 import Historia from "./pages/Historia.tsx";
 import MisionVision from "./pages/MisionVision.tsx";
+import NuestrasAcciones from "./pages/NuestrasAcciones.tsx";
 import ScrollToTop from "./components/ScrollToTop";
 import BackToTopButton from "./components/BackToTopButton";
 
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/transparencia" element={<Transparencia />} />
           <Route path="/historia" element={<Historia />} />
           <Route path="/mision-vision" element={<MisionVision />} />
+          <Route path="/nuestras-acciones" element={<NuestrasAcciones />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
