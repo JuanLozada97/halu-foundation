@@ -1,46 +1,57 @@
-# Hacer la página Misión-Visión más dinámica
+# Nueva sección "Nuestras Acciones"
 
-## Enfoque
-Implementamos **una opción a la vez** sobre `/mision-vision`. Tú la pruebas en preview y me dices "me gusta" o "siguiente". Así descartamos sin acumular código.
+Renombramos la sección "Impacto" actual a **NUESTRAS ACCIONES** y la convertimos en una página/sección con **5 sub-secciones navegables**.
 
-Toda la animación se hace con Tailwind + CSS + GSAP (ya instalado). No tocamos contenido ni estructura, solo capa visual.
+## Decisión previa: ¿página o sección del home?
 
-## Opciones a probar (en orden)
+Propongo crear una **página dedicada `/nuestras-acciones`** (en el navbar) con las 5 sub-secciones como bloques anclados (tabs sticky o scroll-snap). Razón: el contenido es extenso (textos largos por enfoque, áreas, líneas) y abrumaría el home. La sección actual "Impacto" del home se mantiene como contador de cifras pero renombrada o se elimina — lo confirmamos contigo.
 
-### Opción A — Fondo con gradiente animado + blobs
-- Fondo del hero y del bloque Misión/Visión: gradiente azul que se desplaza lentamente (`background-position` animada).
-- Dos "blobs" suaves (círculos borrosos con `filter: blur(80px)`) en `--halu-blue` y `--halu-yellow`, flotando con `@keyframes` (translate + scale, 18-25s).
-- Tarjetas Misión/Visión: entrada con `fade-in` + leve `translateY` al hacer scroll (Intersection Observer o GSAP ScrollTrigger).
-- Collage: cada imagen aparece con stagger (50ms entre una y otra).
+> Si prefieres todo dentro del home, lo hacemos. Dímelo antes de implementar.
 
-Sensación: calmada, institucional, con "respiración".
+## Las 5 sub-secciones
 
-### Opción B — Parallax + reveal por scroll
-- Imágenes del collage con efecto parallax sutil (se mueven 10-15% más lento que el scroll).
-- Tarjetas Misión y Visión entran desde lados opuestos (Misión desde la izquierda, Visión desde la derecha) con GSAP.
-- Línea decorativa amarilla bajo el título que se "dibuja" al entrar (scaleX de 0 a 1).
-- Hero con imagen de fondo (foto de territorio) con zoom muy lento (Ken Burns, 20s).
+### 1. Horizonte ético (Enfoques)
+- Fondo en **marca de agua** (opacidad ~10–15%) con collage/imágenes de diversidad poblacional. Necesitamos imágenes — opciones:
+  - (a) Generar un collage con IA (gratis, rápido, control total).
+  - (b) Tú nos subes 4–6 fotos.
+- Sobre el fondo: gráfico central que dice **ENFOQUES**, con **7 botones radiales** conectados por líneas SVG.
+- Al pulsar un botón se **despliega** (acordeón / modal lateral) el contenido del enfoque.
+- 7 enfoques con los textos exactos que enviaste:
+  Derechos · Étnico-territorial · Género · Inclusión social · Acción sin daño · Ambiental · Ocupación humana.
 
-Sensación: editorial, cinematográfica.
+### 2. Enfoque pedagógico
+- *No nos enviaste contenido.* Dejamos un placeholder o nos lo pasas ahora.
 
-### Opción C — Fondo SVG con ondas + microinteracciones
-- Fondo del hero con ondas SVG animadas (azul sobre azul oscuro) que se mueven horizontalmente.
-- Iconos de Misión (Target) y Visión (Eye) con animación al cargar (scale + rotate sutil) y pulso al hover.
-- Tarjetas con "tilt" al pasar el mouse (rotación 3D leve, 2-3 grados).
-- Collage: hover de cada foto revela el caption con `slide-up` desde abajo en franja semitransparente.
+### 3. Áreas programáticas
+- Reproducimos la **gráfica que enviaste** (4 pétalos azules + etiquetas de colores alrededor: Agua/Saneamiento, Seguridad alimentaria, Salud, Protección, Medios de vida, Transferencias monetarias + Participación, Incidencia, Organización, Cooperación + barra Cooperación humanitaria ↔ desarrollo).
+- Construida en **SVG nativo** para que sea responsive y nítida (no usamos la imagen tal cual).
+- Debajo, los 3 bloques de texto que enviaste: Culturas/Desarrollo/Paz · Respuesta rápida a emergencias · Vejez y envejecimiento digno.
+- *Faltan los otros 2 (Gestión de saberes, otra)* — usamos placeholder o nos los pasas.
 
-Sensación: moderna, interactiva, más juvenil.
+### 4. Líneas estratégicas de acción
+- *No nos enviaste contenido.* Placeholder.
+
+### 5. Participación e incidencia
+- *No nos enviaste contenido.* Placeholder.
+
+## Navegación interna
+- Barra **sticky** debajo del hero con las 5 sub-secciones como tabs/anclas.
+- Scroll suave entre bloques. Cada bloque arranca con título grande + número (01–05).
+
+## Cambios en el sitio
+- **Navbar**: añadir entrada "Nuestras Acciones" → `/nuestras-acciones`.
+- **Home**: la `ImpactSection` actual (cifras) → renombrarla visualmente o quitarla (pendiente de tu decisión).
+- **Nueva ruta**: `/nuestras-acciones` registrada en `App.tsx`.
 
 ## Detalles técnicos
+- Página: `src/pages/NuestrasAcciones.tsx`.
+- Componentes nuevos: `EnfoquesGraph.tsx` (SVG con 7 botones radiales + acordeón), `AreasProgramaticasDiagram.tsx` (SVG del diagrama de pétalos).
+- Estilos con tokens existentes (`halu-blue`, `halu-yellow`, etc.). Sin colores hard-coded.
+- GSAP ya instalado para animaciones de entrada de cada sub-sección.
+- Responsive: en móvil, el gráfico radial de enfoques colapsa a lista vertical de botones; el diagrama de áreas se reordena a columna.
 
-- **Sin librerías nuevas**: usamos GSAP + ScrollTrigger ya instalado, Tailwind keyframes existentes (`fade-in`, `scale-in`) y nuevos en `tailwind.config.ts` cuando haga falta.
-- **Performance**: `will-change: transform`, animaciones solo con `transform`/`opacity`, `prefers-reduced-motion` respetado.
-- **Reversibilidad**: cada opción se aplica solo a `src/pages/MisionVision.tsx` (más, si hace falta, un par de keyframes en `tailwind.config.ts` o `index.css`). Descartar = revertir ese archivo.
-- **Sin cambios** en navbar, footer, otras páginas, contenido o paleta.
-
-## Flujo
-
-1. Empezamos con **Opción A** (la más segura y acorde a la estética NGO).
-2. Si no convence → revertimos y probamos **B**.
-3. Si tampoco → **C**.
-4. También podemos mezclar (ej: fondo de A + parallax de B).
+## Lo que necesitamos de ti antes de construir
+1. ¿**Página dedicada** `/nuestras-acciones` o todo dentro del home?
+2. ¿Mantenemos la sección de **cifras de impacto** actual del home, la quitamos, o la movemos dentro de la nueva página?
+3. **Imágenes de marca de agua** del Horizonte ético: ¿generamos con IA o subes tú?
+4. Texto de las sub-secciones faltantes: **Enfoque pedagógico**, **Líneas estratégicas**, **Participación e incidencia**, y los 2 textos restantes de Áreas programáticas (Gestión de saberes y la 5ª). ¿Los pasas ahora o construimos con placeholder y luego rellenamos?
