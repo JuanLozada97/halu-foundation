@@ -89,7 +89,7 @@ const ProgramsSection = () => {
     const trigger = ScrollTrigger.create({
       trigger: sectionRef.current,
       start: "top top",
-      end: `+=${window.innerHeight * (totalCards * 1.2)}`,
+      end: `+=${window.innerHeight * (totalCards * 0.9)}`,
       pin: true,
       pinSpacing: true,
       scrub: 1,
@@ -197,7 +197,7 @@ const ProgramsSection = () => {
       </div>
 
       {/* Outro */}
-      <div className="bg-muted py-20 md:py-24 text-center">
+      <div className="bg-muted py-10 md:py-14 text-center">
         <div className="container max-w-2xl">
           <h3 className="font-heading text-2xl md:text-3xl font-bold text-halu-blue-dark">
             Cinco frentes, una sola misión.
