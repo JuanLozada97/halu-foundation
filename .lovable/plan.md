@@ -1,39 +1,24 @@
-# Plan: Unificar slider e info en un solo contenedor
+# Plan: PartnersStrip auto-rotativo (3 visibles, fade in/out)
 
-## Problema
-Hoy el slider y el texto viven en columnas separadas de un `grid grid-cols-2`. Las imágenes están posicionadas con `left: 50%` **dentro de la columna izquierda** (que ya mide 50vw), entonces aparecen desplazadas hacia el centro de la pantalla y, con la perspectiva 3D, se desbordan visualmente. Además el espacio queda mal repartido porque cada columna se gestiona por separado.
+## Objetivo
+Mostrar siempre 3 logos a la vez en la franja de cooperantes y rotarlos automáticamente de derecha → izquierda. El que sale lo hace con fade-out, el que entra con fade-in.
 
-## Solución
-Pasar a **un único contenedor flex** que aloja ambos: la pila de slides y el bloque de texto, lado a lado dentro del mismo plano. Esto permite controlar el espacio con `gap`, `padding` y anchos relativos sin que la perspectiva 3D dependa del ancho de una columna grid.
+## Comportamiento
+- Convertir el componente en cliente (`useState` + `useEffect`).
+- Mantener el array `partners` de 6 elementos.
+- Estado `startIndex` que avanza +1 cada **3.5s** mediante `setInterval`. Pausa el intervalo en `mouseenter` del contenedor y lo reanuda en `mouseleave` (+ `prefers-reduced-motion` lo deshabilita).
+- Visibles = `[partners[i], partners[i+1], partners[i+2]]` con módulo sobre `partners.length`.
+- Cada slot mantiene `key` por nombre del cooperante y se anima con `AnimatePresence` de `framer-motion`:
+  - **enter**: `opacity 0 → 1`, `x: 24 → 0`, `duration 0.7`, `ease: easeOut`
+  - **exit**: `opacity 1 → 0`, `x: 0 → -24`, `duration 0.7`, `ease: easeIn`
+- Layout: contenedor `relative` con 3 columnas en desktop (`grid grid-cols-3`) o 1 en mobile (`grid-cols-1`). Cada slot mantiene altura fija (`h-16`) para evitar saltos durante la transición.
+- Conservar el estilo actual de cada item (logo `<img>` o pill con borde) y los hover effects.
 
-### Nueva estructura
-
-```
-<div ref=containerRef sticky top-0 h-screen overflow-hidden>
-  <div className="h-full w-full flex items-center justify-center gap-12 lg:gap-20 px-8 lg:px-16">
-    {/* Pila de imágenes (izquierda) */}
-    <div ref=sliderRef
-         className="relative shrink-0 w-[42%] max-w-[640px] h-[70vh]"
-         style={{ perspective: 250, perspectiveOrigin: '50% 50%' }} />
-
-    {/* Texto (derecha) */}
-    <div ref=textRef key={activeIndex}
-         className="flex-1 max-w-lg space-y-5">
-      …
-    </div>
-  </div>
-</div>
-```
-
-Cambios clave:
-- **Mismo div padre flex**: el `gap` y `px` controlan la separación; ya no hay grid de 50/50.
-- **Slider con ancho propio (~42% del viewport, máx 640px) y altura 70vh**: ya no ocupa toda la columna, así la pila 3D queda contenida y centrada.
-- **Slides**: mantener `absolute top-1/2 left-1/2 translate(-50%,-50%)`, pero ahora `left: 50%` se calcula respecto al sliderRef (que mide ~42vw), por lo que los slides quedan centrados dentro de su propio caja, no desplazados al centro de la pantalla.
-- Reducir el ancho del slide a `w-full` del sliderRef y `aspect-[5/4]`.
-- En mobile (<768px): cambiar a `flex-col` con slider arriba (50vh) y texto abajo, mismo gap reducido.
-
-### Lógica JS
-Sin cambios estructurales: `containerRef` sigue siendo el wrapper sticky, hover/wheel/touch handlers se mantienen igual. Solo cambia el JSX y el tamaño del slider.
+## Accesibilidad
+- `aria-live="polite"` en el contenedor de logos.
+- `prefers-reduced-motion`: omitir intervalo y mostrar los 3 primeros estáticos (sin animación).
+- Mantener los enlaces `<a href>` funcionales.
 
 ## Archivos
-- `src/components/AboutSection.tsx` — reemplazar el bloque grid por flex unificado y ajustar dimensiones del slider.
+- `src/components/PartnersStrip.tsx` — reescritura usando hooks + `framer-motion` (ya está en el proyecto si se usa en otros componentes; si no, instalarlo).
+- Verificar si `framer-motion` ya está instalado; si no, agregarlo con `bun add framer-motion`.
