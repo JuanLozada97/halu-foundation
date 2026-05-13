@@ -1,54 +1,46 @@
-# Plan: Sticky Cards animados para Nuestros Programas
+# Plan: Nuestro Impacto como rueda circular animada
 
-Reemplazar la actual `ProgramsSection` por una sección de tarjetas apiladas con efecto sticky-scroll usando GSAP ScrollTrigger (sin Lenis), manteniendo los 5 programas y la paleta Halü.
+Reemplazar `src/components/ImpactSection.tsx` por una sección de pantalla completa con una rueda SVG segmentada que rota, mostrando en el centro la cifra activa.
 
 ## Alcance
-
-- Solo `src/components/ProgramsSection.tsx` (reescritura completa).
-- Sin tocar `Index.tsx`, navbar, ni otras secciones.
-- Sin nuevas dependencias (gsap ya está instalado).
-- Sin nuevas fuentes.
+- Solo `src/components/ImpactSection.tsx` (reescritura completa).
+- Copiar las 5 imágenes subidas a `src/assets/impact/`.
+- Sin nuevas dependencias (GSAP ya instalado).
+- Mantener el id `#impacto` y el orden en `Index.tsx`.
 
 ## Estructura visual
+- Sección `h-screen` con fondo Halü dark (`--halu-blue-dark` → `--halu-blue` gradient).
+- SVG centrado con 10 segmentos en anillo (radio externo 40% del viewport, interno 25%).
+- Indicador (línea vertical) fijo arriba que apunta al segmento activo.
+- Centro del anillo: tarjeta glassmorphism con
+  - icono de la estadística activa
+  - número grande animado (counter al cambiar)
+  - label de la estadística
+  - micro-texto "0X / 05"
+- Encabezado superior: eyebrow "Cifras y resultados" + h2 "Nuestro Impacto".
+- Pie inferior: hint "Desplázate para girar".
 
-- Sección intro corta (encabezado "Lo que hacemos / Nuestros Programas" + bajada).
-- Bloque sticky-cards: 5 tarjetas apiladas centradas, cada una con:
-  - Columna izquierda: eyebrow corto (ej. "01 · Acción humanitaria") + título grande del programa + descripción breve.
-  - Columna derecha: imagen del programa (ya existentes en `src/assets/programs/`).
-- Salida (outro) sutil: una línea de cierre tipo "5 frentes, una sola misión" para que el unpinning se sienta natural.
+## Datos
+Reusar las 5 stats actuales (Beneficiarios, Familias, Comunidades, Departamentos, Proyectos). 10 segmentos = 5 stats × 2 imágenes cada una, alternando:
+- 5 imágenes nuevas: `alexander-grey`, `shelby-murphy`, `dang-truong`, `andrew-moca`, `hunt-han` (copiadas a `src/assets/impact/`).
+- 5 imágenes de relleno tomadas de `src/assets/programs/` ya existentes.
+Mapping segmento → stat = `i % 5`.
 
-## Animación (GSAP ScrollTrigger)
-
-- Pin sobre `.sticky-cards` con `end: +=window.innerHeight * (totalCards * 1.6)` para 5 tarjetas.
-- Cada tarjeta inicia apilada con `yPercent` incremental y `scale` decreciente (mismo modelo que el demo: offset 5, scaleStep 0.075).
-- Por segmento de progreso: la tarjeta activa sale hacia arriba con `rotationX: 35`, las traseras suben y escalan a 1.
-- `perspective: 1000px` en el contenedor sticky, `transform-origin: center bottom` en cada card, `will-change: transform`.
-- Cleanup de ScrollTriggers en el `useEffect` return.
-
-## Paleta Halü (5 tarjetas)
-
-Usando tokens existentes (HSL desde `index.css`):
-
-1. `--primary` (azul Halü #1E3A8A)
-2. `--halu-blue-dark` (#0F2A5A)
-3. `--halu-orange` (acción cálida)
-4. Variante con accent `--secondary` (#FACC15) sobre azul oscuro
-5. Mezcla azul + naranja (gradient suave) para cierre
-
-Texto siempre en blanco con buen contraste WCAG AA.
-
-## Responsive
-
-- ≥1000px: tarjeta 65% ancho × 60% alto, 2 columnas.
-- <1000px: tarjeta full-width con padding, columnas en stack vertical (texto arriba, imagen abajo). El pin se mantiene; reducir `end` proporcionalmente en mobile para evitar scroll excesivo.
+## Animación (GSAP + ScrollTrigger, sin hijack de wheel)
+- `ScrollTrigger` pinea la sección durante `+=200%` de scroll.
+- `progress` impulsa `targetIndicatorRotation` (1 vuelta completa) y `targetSpinnerRotation` (¼ de vuelta opuesta), igual que el demo.
+- `requestAnimationFrame` con lerp suave (0.1) para currentRotation.
+- Cuando no hay scroll, ligero auto-spin (18 deg/s) para sentir vida; se pausa fuera de viewport.
+- Al cambiar de segmento activo, animar opacidad/blur del centro y arrancar el counter (mismo enfoque actual con easing cúbico, duración 800ms).
+- `prefers-reduced-motion`: render estático con grid de 5 stats fallback.
 
 ## Detalles técnicos
-
-- Estilos: clases Tailwind + un bloque `<style>` scoped solo para reglas que Tailwind no expresa bien (perspective, transform-origin, posicionamiento absoluto centrado de las cards).
-- Datos: reusar el array `programs` actual (id, title, description, image) sin cambios.
-- Accesibilidad: `<section aria-label="Nuestros Programas">`, headings semánticos (h2 sección, h3 por tarjeta), `prefers-reduced-motion` → si está activo, render estático en grid (fallback simple).
-- No tocar `mem://features/programs` (ya menciona "GSAP animated cards" — sigue siendo válido).
+- SVG creado en `useEffect` con refs; cleanup en return (kill ScrollTrigger, cancel rAF, remove listeners).
+- Resize: recalcular radios y reconstruir SVG.
+- Color paleta Halü: stroke del indicador en `--halu-orange`, segmentos con leve filtro saturate(0.6) y overlay azul para cohesión visual.
+- Texto siempre blanco; centro con `bg-white/10 backdrop-blur-xl border border-white/20`.
+- Accesibilidad: `aria-live="polite"` en el bloque del centro para anunciar la cifra activa; `<section aria-label="Nuestro Impacto">`.
 
 ## Archivos
-
-- `src/components/ProgramsSection.tsx` — reescritura completa.
+- `src/components/ImpactSection.tsx` — reescritura completa.
+- `src/assets/impact/*.webp` — 5 imágenes nuevas (copia desde uploads).
