@@ -112,11 +112,21 @@ const NuestrasAcciones = () => {
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
               Enfoque pedagógico
             </h2>
-            <div className="mt-6 rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center">
-              <p className="text-muted-foreground italic">
-                Contenido por completar. Próximamente compartiremos aquí los
-                principios pedagógicos que guían nuestras intervenciones formativas
-                con comunidades y equipos.
+            <div className="mt-6 rounded-2xl bg-card border border-border p-6 md:p-10 shadow-sm">
+              <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
+                En la Fundación Halü, los procesos de formación están situados en el
+                desarrollo de capacidades que buscan integrar las formas del pensar,
+                sentir, actuar y comunicar, articulando la teoría y la práctica;
+                partimos de las experiencias vitales que traen las personas
+                participantes a los procesos en la Fundación. A partir de la
+                reflexión-acción-participación se generan aprendizajes significativos,
+                la construcción colectiva del conocimiento, el diálogo de saberes y
+                la transformación de realidades individuales y colectivas.
+              </p>
+            </div>
+            <div className="mt-6 rounded-2xl border border-dashed border-border bg-muted/30 p-8 text-center">
+              <p className="text-sm text-muted-foreground italic">
+                Mapa conceptual pendiente de cargar.
               </p>
             </div>
           </div>
