@@ -89,7 +89,7 @@ const ProgramsSection = () => {
     const trigger = ScrollTrigger.create({
       trigger: sectionRef.current,
       start: "top top",
-      end: `+=${window.innerHeight * (totalCards * 1.2)}`,
+      end: `+=${window.innerHeight * (totalCards * 0.9)}`,
       pin: true,
       pinSpacing: true,
       scrub: 1,
