@@ -7,7 +7,6 @@ import ninasTresAbril from "@/assets/ninas-tres-de-abril.jpg";
 import proyectos002 from "@/assets/proyectos_002.jpg";
 import banner007 from "@/assets/Banner_007-2.jpg";
 import bannerHero from "@/assets/banner-hero.jpg";
-import bannerHome from "@/assets/banner-home.jpg";
 import mujerFiltroGuajira from "@/assets/mujer-filtro-guajira.jpg";
 import yonnaGuajira from "@/assets/yonna-guajira.jpg";
 
@@ -18,7 +17,6 @@ const collage = [
   { src: proyectos002, alt: "Equipo de la Fundación en territorio" },
   { src: yonnaGuajira, alt: "Danza tradicional Yonna en La Guajira" },
   { src: bannerHero, alt: "Niños y niñas acompañados por la Fundación" },
-  { src: bannerHome, alt: "Paisajes donde trabaja la Fundación" },
 ];
 
 const MisionVision = () => (
