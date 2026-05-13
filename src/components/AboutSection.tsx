@@ -45,7 +45,7 @@ const AboutSection = () => {
     const buildSlide = (data: (typeof blocks)[number]) => {
       const slide = document.createElement("div");
       slide.className =
-        "slide absolute top-1/2 left-1/2 w-[78%] aspect-[4/3] rounded-2xl overflow-hidden shadow-xl will-change-transform";
+        "slide absolute top-1/2 left-1/2 w-[88%] aspect-[5/4] rounded-2xl overflow-hidden shadow-xl will-change-transform";
       slide.style.transform = "translate3d(-50%, -50%, 0)";
       const img = document.createElement("img");
       img.src = data.image;
@@ -159,25 +159,29 @@ const AboutSection = () => {
       else handleScrollUp();
     };
 
-    // Only intercept wheel if the slider area is fully in view AND we have more
-    // slides to traverse before releasing scroll. To keep it simple and avoid
-    // trapping the user, we hijack only when the section center is near viewport
-    // center and we haven't reached the last slide in the chosen direction.
-    const onWheel = (e: WheelEvent) => {
-      if (animatingRef.current || isWheelActive) return;
+    let isHovering = false;
+    const onMouseEnter = () => {
+      isHovering = true;
+    };
+    const onMouseLeave = () => {
+      isHovering = false;
+    };
+
+    const isPinnedOrHover = () => {
+      if (isHovering) return true;
       const rect = container.getBoundingClientRect();
       const vh = window.innerHeight;
-      const inView =
-        rect.top <= vh * 0.15 && rect.bottom >= vh * 0.85; // roughly pinned
-      if (!inView) return;
+      return rect.top <= 1 && rect.bottom >= vh - 1;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (animatingRef.current || isWheelActive) return;
+      if (!isPinnedOrHover()) return;
 
       const direction: "down" | "up" = e.deltaY > 0 ? "down" : "up";
 
-      // Allow leaving the section once we cycled back to first slide
-      // going up, or completed all slides going down.
       const atEndDown =
-        direction === "down" &&
-        frontIndexRef.current === blocks.length - 1;
+        direction === "down" && frontIndexRef.current === blocks.length - 1;
       const atEndUp = direction === "up" && frontIndexRef.current === 0;
       if (atEndDown || atEndUp) return; // let page scroll naturally
 
@@ -205,10 +209,7 @@ const AboutSection = () => {
     };
     const onTouchEnd = (e: TouchEvent) => {
       if (animatingRef.current || isTouchActive) return;
-      const rect = container.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const inView = rect.top <= vh * 0.15 && rect.bottom >= vh * 0.85;
-      if (!inView) return;
+      if (!isPinnedOrHover()) return;
 
       const endY = e.changedTouches[0].clientY;
       const endX = e.changedTouches[0].clientX;
@@ -217,8 +218,7 @@ const AboutSection = () => {
       if (Math.abs(dY) > dX && Math.abs(dY) > touchThreshold) {
         const direction: "down" | "up" = dY > 0 ? "down" : "up";
         const atEndDown =
-          direction === "down" &&
-          frontIndexRef.current === blocks.length - 1;
+          direction === "down" && frontIndexRef.current === blocks.length - 1;
         const atEndUp = direction === "up" && frontIndexRef.current === 0;
         if (atEndDown || atEndUp) return;
         isTouchActive = true;
@@ -232,11 +232,15 @@ const AboutSection = () => {
     container.addEventListener("wheel", onWheel, { passive: false });
     container.addEventListener("touchstart", onTouchStart, { passive: true });
     container.addEventListener("touchend", onTouchEnd, { passive: true });
+    container.addEventListener("mouseenter", onMouseEnter);
+    container.addEventListener("mouseleave", onMouseLeave);
 
     return () => {
       container.removeEventListener("wheel", onWheel);
       container.removeEventListener("touchstart", onTouchStart);
       container.removeEventListener("touchend", onTouchEnd);
+      container.removeEventListener("mouseenter", onMouseEnter);
+      container.removeEventListener("mouseleave", onMouseLeave);
       slider.innerHTML = "";
     };
   }, []);
@@ -261,51 +265,53 @@ const AboutSection = () => {
         </div>
       </div>
 
-      {/* Slider 3D + texto sincronizado */}
-      <div
-        ref={containerRef}
-        className="relative w-full min-h-screen bg-background overflow-hidden grid grid-cols-1 md:grid-cols-2"
-      >
-        {/* Imágenes (izquierda) */}
+      {/* Slider 3D + texto sincronizado (sticky pin) */}
+      <div className="relative w-full" style={{ height: "100vh" }}>
         <div
-          ref={sliderRef}
-          className="relative w-full h-[60vh] md:h-screen overflow-hidden"
-          style={{
-            perspective: "250px",
-            perspectiveOrigin: "50% 100%",
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Texto (derecha) */}
-        <div className="relative flex items-center px-8 md:px-16 py-12 md:py-0 h-[40vh] md:h-screen">
+          ref={containerRef}
+          className="sticky top-0 w-full h-screen bg-background overflow-hidden grid grid-cols-1 md:grid-cols-2"
+        >
+          {/* Imágenes (izquierda) */}
           <div
-            ref={textRef}
-            key={activeIndex}
-            aria-live="polite"
-            className="max-w-xl space-y-5"
-          >
-            <span className="inline-block font-mono text-sm tracking-widest text-halu-orange">
-              {String(activeIndex + 1).padStart(2, "0")} /{" "}
-              {String(blocks.length).padStart(2, "0")}
-            </span>
-            <h3 className="font-heading text-3xl md:text-4xl font-bold text-primary leading-tight">
-              {active.title}
-            </h3>
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              {active.text}
-            </p>
-            <div className="flex gap-2 pt-2">
-              {blocks.map((_, i) => (
-                <span
-                  key={i}
-                  className={`h-1.5 rounded-full transition-all duration-500 ${
-                    i === activeIndex
-                      ? "w-8 bg-halu-orange"
-                      : "w-3 bg-muted-foreground/30"
-                  }`}
-                />
-              ))}
+            ref={sliderRef}
+            className="relative w-full h-[55vh] md:h-screen overflow-hidden"
+            style={{
+              perspective: "250px",
+              perspectiveOrigin: "50% 50%",
+            }}
+            aria-hidden="true"
+          />
+
+          {/* Texto (derecha) */}
+          <div className="relative flex items-center justify-center px-8 lg:px-12 py-10 md:py-0 h-[45vh] md:h-screen md:border-l md:border-border/40">
+            <div
+              ref={textRef}
+              key={activeIndex}
+              aria-live="polite"
+              className="w-full max-w-md lg:max-w-lg space-y-5"
+            >
+              <span className="inline-block font-mono text-sm tracking-widest text-halu-orange">
+                {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {String(blocks.length).padStart(2, "0")}
+              </span>
+              <h3 className="font-heading text-3xl md:text-4xl font-bold text-primary leading-tight">
+                {active.title}
+              </h3>
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                {active.text}
+              </p>
+              <div className="flex gap-2 pt-2">
+                {blocks.map((_, i) => (
+                  <span
+                    key={i}
+                    className={`h-1.5 rounded-full transition-all duration-500 ${
+                      i === activeIndex
+                        ? "w-8 bg-halu-orange"
+                        : "w-3 bg-muted-foreground/30"
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>

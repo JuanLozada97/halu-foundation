@@ -1,56 +1,42 @@
-# Plan: Reemplazar AboutSection (Nosotros) por slider 3D con texto sincronizado
+# Plan: Arreglar slider Nosotros (pin + sincronía + hover scroll)
 
-Reemplazar el contenido actual de `#nosotros` por una sección a pantalla completa con un slider 3D apilado (estilo Codegrid), pero con dos columnas:
-- **Izquierda (50%)**: el slider de imágenes apiladas en perspectiva 3D.
-- **Derecha (50%)**: bloque de texto (título + párrafo) que cambia en sincronía con la imagen activa.
+## Problemas
+1. **El texto no cambia con la imagen**: la sección no está pinneada, así que el chequeo `inView` casi nunca pasa y el wheel no se hijackea.
+2. **Layout desfasado**: imágenes se ven cortadas/por fuera (perspectiva tira hacia abajo) y la columna derecha tiene mucho aire.
+3. **Falta**: avanzar también cuando el mouse está encima del slider y se hace scroll, sin necesidad de tener la sección pinneada.
 
-Conservar el encabezado emocional ("Creemos en el poder de las comunidades") arriba como intro tradicional, y debajo poner el slider full-height.
+## Solución
 
-## Alcance
-- `src/components/AboutSection.tsx` — reescritura.
-- Sin nuevas dependencias. **No usar SplitText** (es plugin premium de GSAP no disponible). Animar título/párrafo con fade + slide simple.
-- Sin tocar `Index.tsx`.
+### 1. Pin con `sticky`
+Envolver el grid en un wrapper de `100vh` con un hijo `sticky top-0 h-screen overflow-hidden`. Así la sección queda fija mientras se navegan los slides y el `wheel` se intercepta de forma confiable.
 
-## Datos
-Reusar los 3 `blocks` actuales (title, text, image, alt) — no aumentar a 5; el demo solo usa stack visual.
-
-## Estructura
 ```
 <section id="nosotros">
-  <div intro py-24 md:py-32 text-center>… encabezado emocional actual …</div>
-
-  <div container ref=containerRef relative h-screen overflow-hidden bg-background grid md:grid-cols-2>
-    <div sliderRef relative w-full h-full perspective-[250px]>
-      <!-- slides apilados con transform 3D, manipulados imperativamente -->
-    </div>
-
-    <div textRef flex items-center px-8 md:px-16>
-      <div key={frontIndex} eyebrow + h3 + p (fade-in al cambiar)>…</div>
+  <intro/>
+  <div className="relative h-screen">
+    <div ref=containerRef className="sticky top-0 h-screen grid md:grid-cols-2 overflow-hidden">
+      <slider izquierda />
+      <texto derecha />
     </div>
   </div>
 </section>
 ```
 
-## Animación slider (GSAP, sin SplitText)
-- Mantener la lógica del demo: stack 3D con `y = -15 + 15*i %`, `z = 15*i`, `opacity` 0/1.
-- Wheel / touch handlers idénticos al demo (`wheelThreshold = 100`, `touchThreshold = 50`, lockout 1200ms), pero sólo `e.preventDefault()` cuando el evento ocurre dentro del `containerRef`. Fuera (encabezado intro, secciones siguientes) → scroll normal.
-- En `handleScrollDown` / `handleScrollUp`, después de mover slides, actualizar el state `activeIndex` (React) → la columna derecha re-renderiza con `key={activeIndex}` y aplica una animación CSS `animate-fade-in` (definida en tailwind.config) o un `gsap.from(textRef, {opacity:0, y:20, duration:0.6})`.
-- Cleanup de listeners y nodos en el `useEffect` return.
+### 2. Hover-driven scroll (nuevo)
+Añadir un flag `isHoveringRef` (mouseenter/mouseleave en `containerRef`). En `onWheel`:
+- Hijackear si `isHoveringRef.current === true` **o** si la sección está pinneada (rect.top ≤ 1 && rect.bottom ≥ vh − 1).
+- Mantener la liberación al alcanzar primer/último slide para que el scroll continúe a la siguiente sección.
 
-## Layout responsive
-- ≥768px: dos columnas 50/50, slider izquierda, texto derecha.
-- <768px: una columna; slider arriba (60vh), texto abajo (40vh).
+### 3. Layout
+- `perspectiveOrigin: "50% 50%"` (no `100%`) para centrar el stack 3D verticalmente.
+- Slides: `width 88%` del contenedor, `aspect-[5/4]` (mejor encuadre).
+- Columna derecha: `flex items-center justify-center`, contenido en `max-w-md lg:max-w-lg`, padding `px-8 lg:px-12`. Divisor sutil `border-l border-border/40` en `md+`.
 
-## Estilo visual (paleta Halü, no copiar la del demo)
-- Fondo del slider: `bg-background` (no negro).
-- Slides: `rounded-2xl`, sombra suave, ratio 4/3, ancho 70% del slider container (no del viewport).
-- Tipografía: `font-heading` para títulos (no Inter especial); el título de la imagen NO se pinta sobre la imagen — el texto vive en la columna derecha. La imagen queda limpia.
-- Eyebrow pequeño "0X / 0Y" en mono, color `text-halu-orange`.
+### 4. Texto sincronizado
+Ya está cableado vía `setActiveIndex` + `key={activeIndex}` con fade-in. Con el pin arreglado y el hover scroll, se actualizará en cada paso.
 
-## Accesibilidad
-- `aria-live="polite"` en la columna de texto para anunciar el cambio.
-- Botones invisibles de avance opcionales en una segunda iteración (ahora solo wheel/touch).
-- `prefers-reduced-motion` → render estático en grid (3 bloques uno tras otro como ahora).
+### 5. Mobile (<768px)
+Una columna; sticker se mantiene con slider 55vh y texto 45vh. Touch handlers ya cubren el caso.
 
 ## Archivos
-- `src/components/AboutSection.tsx` — reescritura completa.
+- `src/components/AboutSection.tsx` — wrapper sticky, hover handlers, ajustes de perspectiva/layout.
