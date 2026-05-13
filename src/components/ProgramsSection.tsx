@@ -197,7 +197,7 @@ const ProgramsSection = () => {
       </div>
 
       {/* Outro */}
-      <div className="bg-muted py-20 md:py-24 text-center">
+      <div className="bg-muted py-10 md:py-14 text-center">
         <div className="container max-w-2xl">
           <h3 className="font-heading text-2xl md:text-3xl font-bold text-halu-blue-dark">
             Cinco frentes, una sola misión.
