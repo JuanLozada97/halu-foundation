@@ -1,46 +1,40 @@
-# Plan: Nuestro Impacto como rueda circular animada
+# Plan: Fondo dinámico + scroll local en la rueda de Impacto
 
-Reemplazar `src/components/ImpactSection.tsx` por una sección de pantalla completa con una rueda SVG segmentada que rota, mostrando en el centro la cifra activa.
+Ajustar `src/components/ImpactSection.tsx` para que:
+1. El fondo de la sección muestre la imagen del segmento por el que pasa el indicador naranja (con fade suave, estilo demo).
+2. El scroll de la página no se pinee ni se vea afectado por la sección. La rueda solo gira cuando el cursor está sobre el círculo (wheel local) o por auto-spin sutil.
 
-## Alcance
-- Solo `src/components/ImpactSection.tsx` (reescritura completa).
-- Copiar las 5 imágenes subidas a `src/assets/impact/`.
-- Sin nuevas dependencias (GSAP ya instalado).
-- Mantener el id `#impacto` y el orden en `Index.tsx`.
+## Cambios
 
-## Estructura visual
-- Sección `h-screen` con fondo Halü dark (`--halu-blue-dark` → `--halu-blue` gradient).
-- SVG centrado con 10 segmentos en anillo (radio externo 40% del viewport, interno 25%).
-- Indicador (línea vertical) fijo arriba que apunta al segmento activo.
-- Centro del anillo: tarjeta glassmorphism con
-  - icono de la estadística activa
-  - número grande animado (counter al cambiar)
-  - label de la estadística
-  - micro-texto "0X / 05"
-- Encabezado superior: eyebrow "Cifras y resultados" + h2 "Nuestro Impacto".
-- Pie inferior: hint "Desplázate para girar".
+### 1. Fondo dinámico
+- Añadir un contenedor absoluto `bg-image-layer` detrás del SVG con las imágenes apiladas.
+- Al cambiar `activeIndex` del segmento (no solo de stat), inyectar un `<img>` correspondiente con `opacity: 0` y animar a `1` con GSAP (~0.4s ease-out).
+- Mantener un máximo de 3 imágenes apiladas (eliminar las viejas), igual que el demo.
+- Aplicar overlay oscuro encima (`bg-gradient-to-br from-[hsl(var(--halu-blue-dark))]/85 via-[#0a1e4a]/80 to-[hsl(var(--halu-blue))]/85` + `backdrop-blur-sm`) para preservar contraste WCAG AA con texto blanco y la tarjeta central glassmorphism.
+- Las imágenes de fondo: `object-cover w-full h-full filter saturate-[0.7]`.
+- Tracking: usar el índice de segmento actual (0..9), no `% stats.length`, para que cada uno de los 10 segmentos cambie la imagen de fondo.
 
-## Datos
-Reusar las 5 stats actuales (Beneficiarios, Familias, Comunidades, Departamentos, Proyectos). 10 segmentos = 5 stats × 2 imágenes cada una, alternando:
-- 5 imágenes nuevas: `alexander-grey`, `shelby-murphy`, `dang-truong`, `andrew-moca`, `hunt-han` (copiadas a `src/assets/impact/`).
-- 5 imágenes de relleno tomadas de `src/assets/programs/` ya existentes.
-Mapping segmento → stat = `i % 5`.
+### 2. Scroll local en lugar de ScrollTrigger pin
+- Eliminar el `ScrollTrigger.create({ pin: true, ... })`. La sección vuelve a tener altura natural (`h-screen` se mantiene) y no afecta el scroll de la página.
+- Añadir listener `wheel` en el contenedor del SVG (`containerRef`) con `{ passive: false }`:
+  - Solo activo cuando el cursor está dentro (flag `isHover`).
+  - `e.preventDefault()` solo si `isHover` es true → la página no hace scroll mientras se gira la rueda.
+  - `targetIndicator += e.deltaY * 0.05`, `targetSpinner -= e.deltaY * 0.05 * 0.25`.
+- Mantener el auto-spin lento como antes (12 deg/s) para que se sienta vivo cuando no hay interacción.
+- Cursor: `cursor-grab` en hover del círculo para señalizar interactividad.
+- Mobile: como no hay wheel, mantener auto-spin; añadir gesto opcional touch (drag vertical) en una segunda iteración si el usuario lo pide.
 
-## Animación (GSAP + ScrollTrigger, sin hijack de wheel)
-- `ScrollTrigger` pinea la sección durante `+=200%` de scroll.
-- `progress` impulsa `targetIndicatorRotation` (1 vuelta completa) y `targetSpinnerRotation` (¼ de vuelta opuesta), igual que el demo.
-- `requestAnimationFrame` con lerp suave (0.1) para currentRotation.
-- Cuando no hay scroll, ligero auto-spin (18 deg/s) para sentir vida; se pausa fuera de viewport.
-- Al cambiar de segmento activo, animar opacidad/blur del centro y arrancar el counter (mismo enfoque actual con easing cúbico, duración 800ms).
-- `prefers-reduced-motion`: render estático con grid de 5 stats fallback.
-
-## Detalles técnicos
-- SVG creado en `useEffect` con refs; cleanup en return (kill ScrollTrigger, cancel rAF, remove listeners).
-- Resize: recalcular radios y reconstruir SVG.
-- Color paleta Halü: stroke del indicador en `--halu-orange`, segmentos con leve filtro saturate(0.6) y overlay azul para cohesión visual.
-- Texto siempre blanco; centro con `bg-white/10 backdrop-blur-xl border border-white/20`.
-- Accesibilidad: `aria-live="polite"` en el bloque del centro para anunciar la cifra activa; `<section aria-label="Nuestro Impacto">`.
+### 3. Estructura del DOM (orden z-index)
+```
+<section h-screen>
+  <div bg-image-layer absolute inset-0 z-0 />     // fade images
+  <div overlay absolute inset-0 z-10 />            // dark gradient + blur
+  <div header z-20 />
+  <div svg-container z-10 onMouseEnter/Leave />   // wheel target
+  <div center-info z-30 />
+  <div footer-hint z-20 />
+</section>
+```
 
 ## Archivos
-- `src/components/ImpactSection.tsx` — reescritura completa.
-- `src/assets/impact/*.webp` — 5 imágenes nuevas (copia desde uploads).
+- `src/components/ImpactSection.tsx` — edición puntual (no rewrite completo): añadir bg layer + listeners locales, quitar ScrollTrigger.
