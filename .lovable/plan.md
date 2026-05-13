@@ -1,57 +1,54 @@
-# Nueva sección "Nuestras Acciones"
+# Plan: Sticky Cards animados para Nuestros Programas
 
-Renombramos la sección "Impacto" actual a **NUESTRAS ACCIONES** y la convertimos en una página/sección con **5 sub-secciones navegables**.
+Reemplazar la actual `ProgramsSection` por una sección de tarjetas apiladas con efecto sticky-scroll usando GSAP ScrollTrigger (sin Lenis), manteniendo los 5 programas y la paleta Halü.
 
-## Decisión previa: ¿página o sección del home?
+## Alcance
 
-Propongo crear una **página dedicada `/nuestras-acciones`** (en el navbar) con las 5 sub-secciones como bloques anclados (tabs sticky o scroll-snap). Razón: el contenido es extenso (textos largos por enfoque, áreas, líneas) y abrumaría el home. La sección actual "Impacto" del home se mantiene como contador de cifras pero renombrada o se elimina — lo confirmamos contigo.
+- Solo `src/components/ProgramsSection.tsx` (reescritura completa).
+- Sin tocar `Index.tsx`, navbar, ni otras secciones.
+- Sin nuevas dependencias (gsap ya está instalado).
+- Sin nuevas fuentes.
 
-> Si prefieres todo dentro del home, lo hacemos. Dímelo antes de implementar.
+## Estructura visual
 
-## Las 5 sub-secciones
+- Sección intro corta (encabezado "Lo que hacemos / Nuestros Programas" + bajada).
+- Bloque sticky-cards: 5 tarjetas apiladas centradas, cada una con:
+  - Columna izquierda: eyebrow corto (ej. "01 · Acción humanitaria") + título grande del programa + descripción breve.
+  - Columna derecha: imagen del programa (ya existentes en `src/assets/programs/`).
+- Salida (outro) sutil: una línea de cierre tipo "5 frentes, una sola misión" para que el unpinning se sienta natural.
 
-### 1. Horizonte ético (Enfoques)
-- Fondo en **marca de agua** (opacidad ~10–15%) con collage/imágenes de diversidad poblacional. Necesitamos imágenes — opciones:
-  - (a) Generar un collage con IA (gratis, rápido, control total).
-  - (b) Tú nos subes 4–6 fotos.
-- Sobre el fondo: gráfico central que dice **ENFOQUES**, con **7 botones radiales** conectados por líneas SVG.
-- Al pulsar un botón se **despliega** (acordeón / modal lateral) el contenido del enfoque.
-- 7 enfoques con los textos exactos que enviaste:
-  Derechos · Étnico-territorial · Género · Inclusión social · Acción sin daño · Ambiental · Ocupación humana.
+## Animación (GSAP ScrollTrigger)
 
-### 2. Enfoque pedagógico
-- *No nos enviaste contenido.* Dejamos un placeholder o nos lo pasas ahora.
+- Pin sobre `.sticky-cards` con `end: +=window.innerHeight * (totalCards * 1.6)` para 5 tarjetas.
+- Cada tarjeta inicia apilada con `yPercent` incremental y `scale` decreciente (mismo modelo que el demo: offset 5, scaleStep 0.075).
+- Por segmento de progreso: la tarjeta activa sale hacia arriba con `rotationX: 35`, las traseras suben y escalan a 1.
+- `perspective: 1000px` en el contenedor sticky, `transform-origin: center bottom` en cada card, `will-change: transform`.
+- Cleanup de ScrollTriggers en el `useEffect` return.
 
-### 3. Áreas programáticas
-- Reproducimos la **gráfica que enviaste** (4 pétalos azules + etiquetas de colores alrededor: Agua/Saneamiento, Seguridad alimentaria, Salud, Protección, Medios de vida, Transferencias monetarias + Participación, Incidencia, Organización, Cooperación + barra Cooperación humanitaria ↔ desarrollo).
-- Construida en **SVG nativo** para que sea responsive y nítida (no usamos la imagen tal cual).
-- Debajo, los 3 bloques de texto que enviaste: Culturas/Desarrollo/Paz · Respuesta rápida a emergencias · Vejez y envejecimiento digno.
-- *Faltan los otros 2 (Gestión de saberes, otra)* — usamos placeholder o nos los pasas.
+## Paleta Halü (5 tarjetas)
 
-### 4. Líneas estratégicas de acción
-- *No nos enviaste contenido.* Placeholder.
+Usando tokens existentes (HSL desde `index.css`):
 
-### 5. Participación e incidencia
-- *No nos enviaste contenido.* Placeholder.
+1. `--primary` (azul Halü #1E3A8A)
+2. `--halu-blue-dark` (#0F2A5A)
+3. `--halu-orange` (acción cálida)
+4. Variante con accent `--secondary` (#FACC15) sobre azul oscuro
+5. Mezcla azul + naranja (gradient suave) para cierre
 
-## Navegación interna
-- Barra **sticky** debajo del hero con las 5 sub-secciones como tabs/anclas.
-- Scroll suave entre bloques. Cada bloque arranca con título grande + número (01–05).
+Texto siempre en blanco con buen contraste WCAG AA.
 
-## Cambios en el sitio
-- **Navbar**: añadir entrada "Nuestras Acciones" → `/nuestras-acciones`.
-- **Home**: la `ImpactSection` actual (cifras) → renombrarla visualmente o quitarla (pendiente de tu decisión).
-- **Nueva ruta**: `/nuestras-acciones` registrada en `App.tsx`.
+## Responsive
+
+- ≥1000px: tarjeta 65% ancho × 60% alto, 2 columnas.
+- <1000px: tarjeta full-width con padding, columnas en stack vertical (texto arriba, imagen abajo). El pin se mantiene; reducir `end` proporcionalmente en mobile para evitar scroll excesivo.
 
 ## Detalles técnicos
-- Página: `src/pages/NuestrasAcciones.tsx`.
-- Componentes nuevos: `EnfoquesGraph.tsx` (SVG con 7 botones radiales + acordeón), `AreasProgramaticasDiagram.tsx` (SVG del diagrama de pétalos).
-- Estilos con tokens existentes (`halu-blue`, `halu-yellow`, etc.). Sin colores hard-coded.
-- GSAP ya instalado para animaciones de entrada de cada sub-sección.
-- Responsive: en móvil, el gráfico radial de enfoques colapsa a lista vertical de botones; el diagrama de áreas se reordena a columna.
 
-## Lo que necesitamos de ti antes de construir
-1. ¿**Página dedicada** `/nuestras-acciones` o todo dentro del home?
-2. ¿Mantenemos la sección de **cifras de impacto** actual del home, la quitamos, o la movemos dentro de la nueva página?
-3. **Imágenes de marca de agua** del Horizonte ético: ¿generamos con IA o subes tú?
-4. Texto de las sub-secciones faltantes: **Enfoque pedagógico**, **Líneas estratégicas**, **Participación e incidencia**, y los 2 textos restantes de Áreas programáticas (Gestión de saberes y la 5ª). ¿Los pasas ahora o construimos con placeholder y luego rellenamos?
+- Estilos: clases Tailwind + un bloque `<style>` scoped solo para reglas que Tailwind no expresa bien (perspective, transform-origin, posicionamiento absoluto centrado de las cards).
+- Datos: reusar el array `programs` actual (id, title, description, image) sin cambios.
+- Accesibilidad: `<section aria-label="Nuestros Programas">`, headings semánticos (h2 sección, h3 por tarjeta), `prefers-reduced-motion` → si está activo, render estático en grid (fallback simple).
+- No tocar `mem://features/programs` (ya menciona "GSAP animated cards" — sigue siendo válido).
+
+## Archivos
+
+- `src/components/ProgramsSection.tsx` — reescritura completa.
