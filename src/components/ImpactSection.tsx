@@ -217,7 +217,7 @@ const ImpactSection = () => {
       img.style.opacity = "0";
       img.style.filter = "saturate(0.7)";
       bgLayer.appendChild(img);
-      gsap.to(img, { opacity: 1, duration: 0.6, ease: "power2.out" });
+      gsap.to(img, { opacity: 0.55, duration: 0.6, ease: "power2.out" });
 
       const all = bgLayer.querySelectorAll("img");
       if (all.length > 3) {
