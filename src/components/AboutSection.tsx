@@ -286,7 +286,7 @@ const AboutSection = () => {
             {/* Texto */}
             <div
               ref={textRef}
-              key={activeIndex}
+              
               aria-live="polite"
               className="w-full md:flex-1 max-w-lg space-y-5"
             >
