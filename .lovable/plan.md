@@ -1,42 +1,39 @@
-# Plan: Arreglar slider Nosotros (pin + sincronía + hover scroll)
+# Plan: Unificar slider e info en un solo contenedor
 
-## Problemas
-1. **El texto no cambia con la imagen**: la sección no está pinneada, así que el chequeo `inView` casi nunca pasa y el wheel no se hijackea.
-2. **Layout desfasado**: imágenes se ven cortadas/por fuera (perspectiva tira hacia abajo) y la columna derecha tiene mucho aire.
-3. **Falta**: avanzar también cuando el mouse está encima del slider y se hace scroll, sin necesidad de tener la sección pinneada.
+## Problema
+Hoy el slider y el texto viven en columnas separadas de un `grid grid-cols-2`. Las imágenes están posicionadas con `left: 50%` **dentro de la columna izquierda** (que ya mide 50vw), entonces aparecen desplazadas hacia el centro de la pantalla y, con la perspectiva 3D, se desbordan visualmente. Además el espacio queda mal repartido porque cada columna se gestiona por separado.
 
 ## Solución
+Pasar a **un único contenedor flex** que aloja ambos: la pila de slides y el bloque de texto, lado a lado dentro del mismo plano. Esto permite controlar el espacio con `gap`, `padding` y anchos relativos sin que la perspectiva 3D dependa del ancho de una columna grid.
 
-### 1. Pin con `sticky`
-Envolver el grid en un wrapper de `100vh` con un hijo `sticky top-0 h-screen overflow-hidden`. Así la sección queda fija mientras se navegan los slides y el `wheel` se intercepta de forma confiable.
+### Nueva estructura
 
 ```
-<section id="nosotros">
-  <intro/>
-  <div className="relative h-screen">
-    <div ref=containerRef className="sticky top-0 h-screen grid md:grid-cols-2 overflow-hidden">
-      <slider izquierda />
-      <texto derecha />
+<div ref=containerRef sticky top-0 h-screen overflow-hidden>
+  <div className="h-full w-full flex items-center justify-center gap-12 lg:gap-20 px-8 lg:px-16">
+    {/* Pila de imágenes (izquierda) */}
+    <div ref=sliderRef
+         className="relative shrink-0 w-[42%] max-w-[640px] h-[70vh]"
+         style={{ perspective: 250, perspectiveOrigin: '50% 50%' }} />
+
+    {/* Texto (derecha) */}
+    <div ref=textRef key={activeIndex}
+         className="flex-1 max-w-lg space-y-5">
+      …
     </div>
   </div>
-</section>
+</div>
 ```
 
-### 2. Hover-driven scroll (nuevo)
-Añadir un flag `isHoveringRef` (mouseenter/mouseleave en `containerRef`). En `onWheel`:
-- Hijackear si `isHoveringRef.current === true` **o** si la sección está pinneada (rect.top ≤ 1 && rect.bottom ≥ vh − 1).
-- Mantener la liberación al alcanzar primer/último slide para que el scroll continúe a la siguiente sección.
+Cambios clave:
+- **Mismo div padre flex**: el `gap` y `px` controlan la separación; ya no hay grid de 50/50.
+- **Slider con ancho propio (~42% del viewport, máx 640px) y altura 70vh**: ya no ocupa toda la columna, así la pila 3D queda contenida y centrada.
+- **Slides**: mantener `absolute top-1/2 left-1/2 translate(-50%,-50%)`, pero ahora `left: 50%` se calcula respecto al sliderRef (que mide ~42vw), por lo que los slides quedan centrados dentro de su propio caja, no desplazados al centro de la pantalla.
+- Reducir el ancho del slide a `w-full` del sliderRef y `aspect-[5/4]`.
+- En mobile (<768px): cambiar a `flex-col` con slider arriba (50vh) y texto abajo, mismo gap reducido.
 
-### 3. Layout
-- `perspectiveOrigin: "50% 50%"` (no `100%`) para centrar el stack 3D verticalmente.
-- Slides: `width 88%` del contenedor, `aspect-[5/4]` (mejor encuadre).
-- Columna derecha: `flex items-center justify-center`, contenido en `max-w-md lg:max-w-lg`, padding `px-8 lg:px-12`. Divisor sutil `border-l border-border/40` en `md+`.
-
-### 4. Texto sincronizado
-Ya está cableado vía `setActiveIndex` + `key={activeIndex}` con fade-in. Con el pin arreglado y el hover scroll, se actualizará en cada paso.
-
-### 5. Mobile (<768px)
-Una columna; sticker se mantiene con slider 55vh y texto 45vh. Touch handlers ya cubren el caso.
+### Lógica JS
+Sin cambios estructurales: `containerRef` sigue siendo el wrapper sticky, hover/wheel/touch handlers se mantienen igual. Solo cambia el JSX y el tamaño del slider.
 
 ## Archivos
-- `src/components/AboutSection.tsx` — wrapper sticky, hover handlers, ajustes de perspectiva/layout.
+- `src/components/AboutSection.tsx` — reemplazar el bloque grid por flex unificado y ajustar dimensiones del slider.
