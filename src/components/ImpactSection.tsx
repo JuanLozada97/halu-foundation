@@ -269,22 +269,26 @@ const ImpactSection = () => {
     };
     rafId = requestAnimationFrame(tick);
 
+    const isOverRing = (e: MouseEvent | WheelEvent) => {
+      const rect = container.getBoundingClientRect();
+      const dx = e.clientX - (rect.left + centerX);
+      const dy = e.clientY - (rect.top + centerY);
+      const dist = Math.hypot(dx, dy);
+      return dist >= innerRadius && dist <= outerRadius;
+    };
+
     const onWheel = (e: WheelEvent) => {
-      if (!isHover) return;
+      if (!isOverRing(e)) return; // let page scroll naturally
       e.preventDefault();
       const delta = e.deltaY * 0.05;
       targetIndicator += delta;
       targetSpinner -= delta * 0.25;
     };
-    const onEnter = () => {
-      isHover = true;
-    };
-    const onLeave = () => {
-      isHover = false;
+    const onMove = (e: MouseEvent) => {
+      container.style.cursor = isOverRing(e) ? "grab" : "default";
     };
     container.addEventListener("wheel", onWheel, { passive: false });
-    container.addEventListener("mouseenter", onEnter);
-    container.addEventListener("mouseleave", onLeave);
+    container.addEventListener("mousemove", onMove);
 
     const onResize = () => build();
     window.addEventListener("resize", onResize);
@@ -292,8 +296,7 @@ const ImpactSection = () => {
     return () => {
       cancelAnimationFrame(rafId);
       container.removeEventListener("wheel", onWheel);
-      container.removeEventListener("mouseenter", onEnter);
-      container.removeEventListener("mouseleave", onLeave);
+      container.removeEventListener("mousemove", onMove);
       window.removeEventListener("resize", onResize);
       if (svg && svg.parentNode) svg.parentNode.removeChild(svg);
       if (bgLayer) {
