@@ -26,7 +26,7 @@ const Historia = () => {
         </p>
 
         <img
-          src="/placeholder.svg"
+          src="https://placehold.co/600x400"
           alt="Imagen ilustrativa de historia"
           className="w-full h-64 md:h-80 object-cover rounded-xl shadow-md"
         />
@@ -37,12 +37,12 @@ const Historia = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <img
-            src="/placeholder.svg"
+            src="https://placehold.co/600x400"
             alt="Imagen ilustrativa de historia"
             className="w-full h-64 object-cover rounded-xl shadow-md"
           />
           <img
-            src="/placeholder.svg"
+            src="https://placehold.co/600x400"
             alt="Imagen ilustrativa de historia"
             className="w-full h-64 object-cover rounded-xl shadow-md"
           />
