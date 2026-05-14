@@ -9,7 +9,7 @@ const comunidadPiedra = "https://placehold.co/600x400";
 import ninasTresAbril from "@/assets/ninas-tres-de-abril.jpg";
 import proyectos002 from "@/assets/proyectos_002.jpg";
 import bannerHero from "@/assets/banner-hero.jpg";
-import mujerFiltroGuajira from "@/assets/mujer-filtro-guajira.jpg";
+const mujerFiltroGuajira = "https://placehold.co/600x400";
 import yonnaGuajira from "@/assets/yonna-guajira.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
