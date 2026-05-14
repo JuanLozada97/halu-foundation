@@ -95,9 +95,6 @@ const NuestrasAcciones = () => {
         {/* HERO */}
         <section className="relative overflow-hidden py-20 md:py-28 text-center bg-gradient-to-b from-primary/5 via-background to-background">
           <div className="container max-w-3xl">
-            <p className="text-sm font-semibold tracking-widest uppercase text-halu-orange mb-4">
-              Lo que hacemos
-            </p>
             <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight">
               Nuestras Acciones
             </h1>
