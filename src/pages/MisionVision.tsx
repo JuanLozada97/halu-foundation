@@ -10,7 +10,7 @@ const ninasTresAbril = "https://placehold.co/600x400";
 const proyectos002 = "https://placehold.co/600x400";
 import bannerHero from "@/assets/banner-hero.jpg";
 const mujerFiltroGuajira = "https://placehold.co/600x400";
-import yonnaGuajira from "@/assets/yonna-guajira.jpg";
+const yonnaGuajira = "https://placehold.co/600x400";
 
 gsap.registerPlugin(ScrollTrigger);
 
