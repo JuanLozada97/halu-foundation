@@ -6,8 +6,8 @@ const Footer = () => (
     <div className="container grid md:grid-cols-3 gap-8">
       <div className="flex flex-col items-start gap-3">
         <img src={logoFull} alt="Fundación Halü Bienestar Humano" className="h-20 w-auto" />
-        <p className="text-sm opacity-70 max-w-xs">
-          Fundación Halü — Bienestar Humano. Trabajando por comunidades más fuertes y un futuro mejor.
+        <p className="text-sm opacity-70 max-w-xs text-justify">
+          Fundación Halü — Bienestar Humano. Acciones que potencian el desarrollo y las capacidades humanas
         </p>
       </div>
       <div>
