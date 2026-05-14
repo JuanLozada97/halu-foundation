@@ -161,15 +161,6 @@ const MisionVision = () => {
         {/* Collage */}
         <section className="bg-muted/30 py-20 md:py-24">
           <div className="container max-w-6xl">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <h2 className="font-heading text-2xl md:text-3xl font-bold text-primary">
-                Donde caminamos, donde acompañamos
-              </h2>
-              <p className="mt-3 text-muted-foreground">
-                Paisajes, equipos y comunidades de los territorios donde la Fundación Halü
-                hace presencia.
-              </p>
-            </div>
 
             <div
               ref={collageRef}
