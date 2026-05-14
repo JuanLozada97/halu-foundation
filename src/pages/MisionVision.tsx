@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Target, Eye } from "lucide-react";
 
-import comunidadPiedra from "@/assets/comunidad-piedra-tonina.jpg";
+const comunidadPiedra = "https://placehold.co/600x400";
 import ninasTresAbril from "@/assets/ninas-tres-de-abril.jpg";
 import proyectos002 from "@/assets/proyectos_002.jpg";
 import bannerHero from "@/assets/banner-hero.jpg";
