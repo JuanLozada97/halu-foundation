@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import bgImage from "@/assets/horizonte-etico-bg.jpg";
+const bgImage = "https://placehold.co/600x400";
 
 export type Enfoque = {
   id: string;
