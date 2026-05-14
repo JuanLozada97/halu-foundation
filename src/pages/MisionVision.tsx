@@ -8,7 +8,7 @@ import { Target, Eye } from "lucide-react";
 const comunidadPiedra = "https://placehold.co/600x400";
 const ninasTresAbril = "https://placehold.co/600x400";
 const proyectos002 = "https://placehold.co/600x400";
-import bannerHero from "@/assets/banner-hero.jpg";
+const bannerHero = "https://placehold.co/600x400";
 const mujerFiltroGuajira = "https://placehold.co/600x400";
 const yonnaGuajira = "https://placehold.co/600x400";
 
