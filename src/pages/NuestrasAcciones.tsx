@@ -211,7 +211,7 @@ const NuestrasAcciones = () => {
               </h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 Las acciones concretas con las que materializamos nuestras áreas
-                programáticas en los territorios.
+                programáticas en los territorios se expresa así:
               </p>
             </header>
 
