@@ -26,8 +26,8 @@ const Historia = () => {
         </p>
 
         <img
-          src="/images/comunidad-piedra-tonina.jpg"
-          alt="Comunidad Piedra Tonina en Cazuarito, Vichada"
+          src="/placeholder.svg"
+          alt="Imagen ilustrativa de historia"
           className="w-full h-64 md:h-80 object-cover rounded-xl shadow-md"
         />
 
@@ -37,13 +37,13 @@ const Historia = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <img
-            src="/images/mujer-filtro-rancho.jpg"
-            alt="Mujer junto a filtro de agua en rancho"
+            src="/placeholder.svg"
+            alt="Imagen ilustrativa de historia"
             className="w-full h-64 object-cover rounded-xl shadow-md"
           />
           <img
-            src="/images/filtro-casa-teresa.jpg"
-            alt="Filtro de agua en casa de Teresa"
+            src="/placeholder.svg"
+            alt="Imagen ilustrativa de historia"
             className="w-full h-64 object-cover rounded-xl shadow-md"
           />
         </div>
@@ -56,7 +56,7 @@ const Historia = () => {
         <div className="rounded-xl border-2 border-secondary bg-secondary/10 p-6 md:p-8 mt-10">
           <div className="flex flex-col md:flex-row items-start gap-6">
             <img
-              src="/images/logo-hqai-full.png"
+              src="/placeholder.svg"
               alt="HQAI – Humanitarian Quality Assurance Initiative"
               className="w-32 md:w-40 shrink-0 object-contain"
             />
