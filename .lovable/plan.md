@@ -1,45 +1,37 @@
 ## Objetivo
-Crear una página dedicada de **Contacto** (`/contacto`) con dirección, mapa y redes sociales de la Fundación Halü, y limpiar la barra de navegación quitando el enlace "Programas".
+Agregar una nueva sección en la home, justo **antes** del bloque "Creemos en el poder de las comunidades" (en `src/components/AboutSection.tsx`), que presenta el símbolo de Halü al centro con la frase "Halü es:" y 6 viñetas distribuidas a su alrededor.
 
 ## Cambios
 
-### 1. Nueva página `src/pages/Contacto.tsx`
-Estructura:
-- **Navbar + Footer** (consistente con el resto del sitio).
-- **Hero corto** con título "Contacto" y subtítulo breve ("Conversemos. Estamos cerca.").
-- **Bloque de información de contacto** (3 tarjetas redondeadas estilo `ContactSection`):
-  - 📍 Dirección: Bogotá, Colombia (texto exacto pendiente de confirmar — ver pregunta).
-  - 📞 Teléfono: +57 (1) 234 5678 (pendiente de confirmar).
-  - ✉️ Email: contacto@fundacionhalu.org.
-- **Mapa embebido** de Google Maps (iframe `<iframe src="https://www.google.com/maps/embed?...">`) con la ubicación de la sede, ancho completo, `rounded-2xl`, altura ~420px. Sin requerir API key.
-- **Redes sociales**: fila centrada con iconos grandes (Instagram, Facebook, YouTube) enlazando a las URLs ya usadas en el `Footer`, `target="_blank"`.
-- Botón CTA "Escríbenos" → `mailto:contacto@fundacionhalu.org`.
+### 1. Asset del logo
+- Copiar `user-uploads://Logo-2.png` → `src/assets/halu-symbol.png`.
 
-Respeta los tokens del design system (`bg-background`, `text-foreground`, `primary`, `secondary`, `rounded-2xl`, `font-heading`) y la estética NGO moderna ya establecida.
+### 2. Nuevo componente `src/components/HaluEsSection.tsx`
+- Sección con fondo claro (`bg-background` o `bg-halu-blue-light/30`) y padding generoso (`py-20 md:py-28`).
+- Título superior pequeño opcional ("Quiénes somos") + frase visual fuerte.
+- **Composición desktop (md+)**: layout circular real. Contenedor cuadrado responsivo (`max-w-3xl aspect-square mx-auto relative`):
+  - Símbolo Halü centrado (~180px) con la etiqueta **"Halü es:"** debajo o sobreimpresa en una tarjeta redondeada.
+  - 6 viñetas posicionadas con `absolute` usando ángulos cada 60° (top, top-right, bottom-right, bottom, bottom-left, top-left). Cada viñeta = tarjeta `rounded-2xl` con ícono lucide-react + texto corto, sombra suave y borde fino `border-primary/20`.
+  - Líneas/puntos decorativos opcionales (SVG sutil) conectando el centro con cada viñeta.
+- **Composición mobile (<md)**: símbolo arriba con "Halü es:" y grid `grid-cols-1 sm:grid-cols-2 gap-4` de las 6 viñetas debajo (sin posicionamiento absoluto).
+- Animaciones: `animate-fade-in-up` con `animationDelay` escalonado para cada viñeta.
 
-### 2. `src/App.tsx`
-Agregar ruta:
-```tsx
-<Route path="/contacto" element={<Contacto />} />
-```
+### 3. Contenido de las 6 viñetas (íconos sugeridos)
+1. Acción colaborativa y solidaria — `Handshake`
+2. Compromiso social — `HeartHandshake`
+3. Educación y comunicación para el cambio — `GraduationCap`
+4. Apuestas alternativas al desarrollo — `Sprout`
+5. Acción intersectorial, intercultural e inclusiva — `Users`
+6. Incidencia local en la agenda global — `Globe`
 
-### 3. `src/components/Navbar.tsx`
-- Eliminar la entrada `{ label: "Programas", href: "#programas" }` del array `navLinks`.
-- Cambiar la entrada `Contacto` de `href: "#contacto"` a `href: "/contacto"` (usar `<Link>` para navegación SPA y disparar scroll-to-top).
-
-### 4. `src/components/Footer.tsx` (ajuste menor)
-- Quitar el enlace "Programas" de la lista de enlaces para coherencia con la navbar.
-- Cambiar enlace "Contacto" del footer de `#contacto` a `/contacto`.
-
-### 5. Página de inicio (`Index.tsx`)
-Mantener `<ContactSection />` en la home **sin cambios** (sigue siendo un teaser ancla `#contacto`). No se elimina para no romper la experiencia actual de scroll en la home. *(Confirmar si prefieres quitarla — ver pregunta.)*
+### 4. Integración en `AboutSection.tsx`
+- Importar y renderizar `<HaluEsSection />` dentro de la `<section id="nosotros">`, **antes** del `div` con el encabezado "Creemos en el poder de las comunidades" (línea ~253).
+- Mantener todo lo demás intacto.
 
 ## Notas técnicas
-- El mapa se implementa con `<iframe>` embed de Google Maps (no requiere conector ni API key). Si más adelante quieres mapa interactivo con marcador personalizado, se puede migrar al conector Google Maps Platform.
-- `ScrollToTop` ya existe globalmente, así que la navegación a `/contacto` hará scroll al inicio automáticamente.
-- SEO: H1 único "Contacto", `<title>` y `<meta description>` específicos vía `document.title` en `useEffect` (patrón ya usado en otras páginas).
+- Usa tokens del design system: `primary`, `secondary`, `halu-blue-dark`, `halu-blue-light`, `rounded-2xl`, `font-heading`. Sin colores hardcoded.
+- El símbolo central se muestra sobre un círculo blanco con sombra para que destaque incluso si el fondo de la sección es claro (el logo ya viene con fondo azul circular).
+- Sin cambios de navegación, rutas ni lógica.
 
-## Preguntas abiertas
-1. ¿Cuál es la **dirección física exacta** de la sede (calle, número, ciudad) para el mapa y la tarjeta?
-2. ¿El teléfono `+57 (1) 234 5678` es real o placeholder? ¿Quieres reemplazarlo o quitarlo?
-3. ¿Mantengo el `<ContactSection />` resumido en la home, o lo elimino ahora que existe página propia?
+## Pregunta abierta
+¿Prefieres el layout circular real (viñetas posicionadas radialmente alrededor del símbolo) en desktop, o un layout más simple tipo grid 3x2 con el símbolo arriba en todos los tamaños? El primero es más impactante visualmente pero ocupa más espacio.
