@@ -24,8 +24,8 @@ const HaluEsSection = () => {
   // Desktop: hexágono flat-top (vértices a izquierda y derecha)
   // Orden: arriba-izq, arriba-der, derecha, abajo-der, abajo-izq, izquierda
   const angles = [-120, -60, 0, 60, 120, 180];
-  const radiusX = 42; // % horizontal
-  const radiusY = 40; // % vertical
+  const radiusX = 34; // % horizontal
+  const radiusY = 38; // % vertical
 
   return (
     <section className="bg-halu-blue-light/20 py-20 md:py-28">
