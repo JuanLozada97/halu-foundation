@@ -13,9 +13,8 @@ const navLinks = [
     ],
   },
   { label: "Nuestras Acciones", href: "/nuestras-acciones" },
-  { label: "Programas", href: "#programas" },
   { label: "Transparencia", href: "/transparencia" },
-  { label: "Contacto", href: "#contacto" },
+  { label: "Contacto", href: "/contacto" },
 ];
 
 const Navbar = () => {
