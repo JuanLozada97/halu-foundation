@@ -1,16 +1,12 @@
 import { useState, useEffect, useCallback } from "react";
-import bannerHero from "@/assets/banner-hero.jpg";
-import banner007 from "@/assets/Banner_007-2.jpg";
-import proyectos002 from "@/assets/proyectos_002.jpg";
-import comunidadPiedra from "@/assets/comunidad-piedra-tonina.jpg";
-import ninasTresAbril from "@/assets/ninas-tres-de-abril.jpg";
+const placeholder = "/placeholder.svg";
 
 const slides = [
-  { src: banner007, alt: "Actividades con niños de la Fundación Halü" },
-  { src: proyectos002, alt: "Proyectos comunitarios" },
-  { src: comunidadPiedra, alt: "Comunidad Piedra Tonina en Cazuarito, Vichada" },
-  { src: ninasTresAbril, alt: "Talleres con comunidad" },
-  { src: bannerHero, alt: "Niños de la Fundación Halü" },
+  { src: placeholder, alt: "Imagen de la Fundación Halü" },
+  { src: placeholder, alt: "Imagen de la Fundación Halü" },
+  { src: placeholder, alt: "Imagen de la Fundación Halü" },
+  { src: placeholder, alt: "Imagen de la Fundación Halü" },
+  { src: placeholder, alt: "Imagen de la Fundación Halü" },
 ];
 
 const HeroSection = () => {
