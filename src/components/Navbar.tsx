@@ -10,6 +10,7 @@ const navLinks = [
     dropdown: [
       { label: "Historia", href: "/historia" },
       { label: "Misión y Visión", href: "/mision-vision" },
+      { label: "Nuestros Valores", href: "/nuestros-valores" },
     ],
   },
   { label: "Nuestras Acciones", href: "/nuestras-acciones" },
