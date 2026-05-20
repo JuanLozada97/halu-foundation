@@ -33,7 +33,7 @@ const Historia = () => {
         />
 
         <p>
-          Como organización, nuestra apuesta está situada en el desarrollo de capacidades individuales y colectivas, en la transformación de realidades sociales, la inclusión de los saberes, la construcción de conocimientos, la preservación de las culturas en su diversidad étnica y el cuidado de la biodiversidad.
+          <strong>Como organización</strong>, nuestra apuesta está situada en el desarrollo de capacidades individuales y colectivas, en la transformación de realidades sociales, la inclusión de los saberes, la construcción de conocimientos, la preservación de las culturas en su diversidad étnica y el cuidado de la biodiversidad.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
