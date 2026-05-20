@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-const placeholder = "/placeholder.svg";
+const placeholder = "https://placehold.co/600x400";
 
 const slides = [
   { src: placeholder, alt: "Imagen de la Fundación Halü" },
