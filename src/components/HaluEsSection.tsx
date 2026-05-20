@@ -21,12 +21,13 @@ const items: Item[] = [
 ];
 
 const HaluEsSection = () => {
-  // Desktop: hexágono flat-top (vértices a izquierda y derecha)
-  // Orden: arriba-izq, arriba-der, derecha, abajo-der, abajo-izq, izquierda
+  // Desktop: hexágono flat-top centrado alrededor del logo.
+  // Las posiciones se calculan desde el centro real del contenedor para que
+  // los recuadros mantengan una separación pareja respecto al símbolo central.
   const angles = [-120, -60, 0, 60, 120, 180];
-  const centerX = 47;
+  const centerX = 50;
   const centerY = 50;
-  const radiusX = 34; // % horizontal
+  const radiusX = 36; // % horizontal
   const radiusY = 38; // % vertical
 
   return (
@@ -49,10 +50,10 @@ const HaluEsSection = () => {
             <div
               className="absolute rounded-full border-2 border-dashed border-primary/15"
               style={{
-                left: `${centerX - 42}%`,
-                right: `${100 - centerX - 42}%`,
-                top: "10%",
-                bottom: "10%",
+                left: `${centerX - radiusX}%`,
+                right: `${100 - centerX - radiusX}%`,
+                top: `${centerY - radiusY}%`,
+                bottom: `${100 - centerY - radiusY}%`,
               }}
             />
 
