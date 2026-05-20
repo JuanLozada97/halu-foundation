@@ -15,7 +15,7 @@ const Historia = () => {
             Nuestra Historia
           </h1>
           <p className="text-lg opacity-80">
-            Más de 15 años construyendo bienestar humano en Colombia.
+            Sueños y Aspiraciones
           </p>
         </div>
       </section>
