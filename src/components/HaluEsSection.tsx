@@ -24,6 +24,8 @@ const HaluEsSection = () => {
   // Desktop: hexágono flat-top (vértices a izquierda y derecha)
   // Orden: arriba-izq, arriba-der, derecha, abajo-der, abajo-izq, izquierda
   const angles = [-120, -60, 0, 60, 120, 180];
+  const centerX = 47;
+  const centerY = 50;
   const radiusX = 34; // % horizontal
   const radiusY = 38; // % vertical
 
@@ -44,10 +46,21 @@ const HaluEsSection = () => {
         <div className="hidden md:block">
           <div className="relative mx-auto w-full max-w-5xl h-[640px] lg:h-[720px]">
             {/* elipse guía */}
-            <div className="absolute inset-x-[8%] inset-y-[10%] rounded-full border-2 border-dashed border-primary/15" />
+            <div
+              className="absolute rounded-full border-2 border-dashed border-primary/15"
+              style={{
+                left: `${centerX - 42}%`,
+                right: `${100 - centerX - 42}%`,
+                top: "10%",
+                bottom: "10%",
+              }}
+            />
 
             {/* símbolo central */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
+            <div
+              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center"
+              style={{ left: `${centerX}%` }}
+            >
               <div className="rounded-full bg-background shadow-xl p-3">
                 <img
                   src={haluSymbol}
@@ -63,8 +76,8 @@ const HaluEsSection = () => {
             {/* viñetas */}
             {items.map((item, i) => {
               const angle = (angles[i] * Math.PI) / 180;
-              const x = 50 + radiusX * Math.cos(angle);
-              const y = 50 + radiusY * Math.sin(angle);
+              const x = centerX + radiusX * Math.cos(angle);
+              const y = centerY + radiusY * Math.sin(angle);
               const Icon = item.icon;
               return (
                 <div
