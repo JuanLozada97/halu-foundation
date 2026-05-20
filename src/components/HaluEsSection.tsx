@@ -21,14 +21,21 @@ const items: Item[] = [
 ];
 
 const HaluEsSection = () => {
-  // Desktop: hexágono flat-top centrado alrededor del logo.
-  // Las posiciones se calculan desde el centro real del contenedor para que
-  // los recuadros mantengan una separación pareja respecto al símbolo central.
-  const angles = [-120, -60, 0, 60, 120, 180];
+  // Desktop: hexágono balanceado alrededor del área real del logo.
+  // Usar posiciones explícitas evita que el centro de cada tarjeta quede bien
+  // en la elipse pero sus bordes terminen demasiado cerca del símbolo.
+  const positions = [
+    { x: 36, y: 19 },
+    { x: 64, y: 19 },
+    { x: 82, y: 50 },
+    { x: 64, y: 83 },
+    { x: 36, y: 83 },
+    { x: 18, y: 50 },
+  ];
   const centerX = 50;
   const centerY = 50;
-  const radiusX = 36; // % horizontal
-  const radiusY = 38; // % vertical
+  const guideRadiusX = 36;
+  const guideRadiusY = 38;
 
   return (
     <section className="bg-halu-blue-light/20 py-20 md:py-28">
@@ -50,10 +57,10 @@ const HaluEsSection = () => {
             <div
               className="absolute rounded-full border-2 border-dashed border-primary/15"
               style={{
-                left: `${centerX - radiusX}%`,
-                right: `${100 - centerX - radiusX}%`,
-                top: `${centerY - radiusY}%`,
-                bottom: `${100 - centerY - radiusY}%`,
+                left: `${centerX - guideRadiusX}%`,
+                right: `${100 - centerX - guideRadiusX}%`,
+                top: `${centerY - guideRadiusY}%`,
+                bottom: `${100 - centerY - guideRadiusY}%`,
               }}
             />
 
@@ -76,9 +83,7 @@ const HaluEsSection = () => {
 
             {/* viñetas */}
             {items.map((item, i) => {
-              const angle = (angles[i] * Math.PI) / 180;
-              const x = centerX + radiusX * Math.cos(angle);
-              const y = centerY + radiusY * Math.sin(angle);
+              const { x, y } = positions[i];
               const Icon = item.icon;
               return (
                 <div
