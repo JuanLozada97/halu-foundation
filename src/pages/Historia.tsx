@@ -1,6 +1,7 @@
 import { Award } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import hqaiLogo from "@/assets/hqai-logo.png";
 
 const Historia = () => {
   return (
@@ -56,7 +57,7 @@ const Historia = () => {
         <div className="rounded-xl border-2 border-secondary bg-secondary/10 p-6 md:p-8 mt-10">
           <div className="flex flex-col md:flex-row items-start gap-6">
             <img
-              src="/placeholder.svg"
+              src={hqaiLogo}
               alt="HQAI – Humanitarian Quality Assurance Initiative"
               className="w-32 md:w-40 shrink-0 object-contain"
             />
