@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import HaluEsSection from "./HaluEsSection";
 
 const blocks = [
   {
@@ -249,6 +250,7 @@ const AboutSection = () => {
 
   return (
     <section id="nosotros" className="bg-background">
+      <HaluEsSection />
       {/* Encabezado emocional */}
       <div className="py-24 md:py-32 text-center">
         <div className="container max-w-3xl">
