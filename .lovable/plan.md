@@ -1,37 +1,27 @@
-## Objetivo
-Agregar una nueva sección en la home, justo **antes** del bloque "Creemos en el poder de las comunidades" (en `src/components/AboutSection.tsx`), que presenta el símbolo de Halü al centro con la frase "Halü es:" y 6 viñetas distribuidas a su alrededor.
+## Problema
+En el layout circular de `HaluEsSection.tsx`, las tarjetas no se distribuyen visualmente de forma pareja alrededor del logo:
+- Las tarjetas laterales (Compromiso social, Incidencia) aparecen casi a la altura del centro del logo, no claramente arriba/abajo como debería ocurrir con ángulos de ±30°/±150°.
+- La causa raíz: con ángulos a 30° de la horizontal, la separación vertical es pequeña (~19% del contenedor) y, al ser el contenedor muy alto (`aspect-square` ~896px de alto), el ojo lee esas tarjetas como "a media altura". Además las tarjetas tienen alturas distintas (2 vs 3 líneas), lo que rompe el ritmo radial.
 
-## Cambios
+## Solución
 
-### 1. Asset del logo
-- Copiar `user-uploads://Logo-2.png` → `src/assets/halu-symbol.png`.
+### Cambios en `src/components/HaluEsSection.tsx`
 
-### 2. Nuevo componente `src/components/HaluEsSection.tsx`
-- Sección con fondo claro (`bg-background` o `bg-halu-blue-light/30`) y padding generoso (`py-20 md:py-28`).
-- Título superior pequeño opcional ("Quiénes somos") + frase visual fuerte.
-- **Composición desktop (md+)**: layout circular real. Contenedor cuadrado responsivo (`max-w-3xl aspect-square mx-auto relative`):
-  - Símbolo Halü centrado (~180px) con la etiqueta **"Halü es:"** debajo o sobreimpresa en una tarjeta redondeada.
-  - 6 viñetas posicionadas con `absolute` usando ángulos cada 60° (top, top-right, bottom-right, bottom, bottom-left, top-left). Cada viñeta = tarjeta `rounded-2xl` con ícono lucide-react + texto corto, sombra suave y borde fino `border-primary/20`.
-  - Líneas/puntos decorativos opcionales (SVG sutil) conectando el centro con cada viñeta.
-- **Composición mobile (<md)**: símbolo arriba con "Halü es:" y grid `grid-cols-1 sm:grid-cols-2 gap-4` de las 6 viñetas debajo (sin posicionamiento absoluto).
-- Animaciones: `animate-fade-in-up` con `animationDelay` escalonado para cada viñeta.
+1. **Cambiar a hexágono "flat-top"** (lados planos arriba y abajo, vértices a izquierda y derecha):
+   - Ángulos: `[-60, 0, 60, 120, 180, 240]` en lugar de `[-90, -30, 30, 90, 150, 210]`.
+   - Resultado: 2 tarjetas claramente arriba (superior-izq y superior-der), 1 tarjeta a la derecha, 2 abajo, 1 a la izquierda. Distribución visualmente más obvia y separada.
+   - Reasignar el orden de los items para que la lectura sea coherente (arriba-izq → arriba-der → derecha → abajo-der → abajo-izq → izquierda).
 
-### 3. Contenido de las 6 viñetas (íconos sugeridos)
-1. Acción colaborativa y solidaria — `Handshake`
-2. Compromiso social — `HeartHandshake`
-3. Educación y comunicación para el cambio — `GraduationCap`
-4. Apuestas alternativas al desarrollo — `Sprout`
-5. Acción intersectorial, intercultural e inclusiva — `Users`
-6. Incidencia local en la agenda global — `Globe`
+2. **Reemplazar `aspect-square` por una altura fija explícita**:
+   - Usar `h-[640px] lg:h-[720px]` con `max-w-5xl` para un contenedor más ancho que alto. Eso da espacio horizontal para las tarjetas laterales sin estirar la altura.
+   - Subir el radio a `44%` para que las tarjetas se separen claramente del logo central.
 
-### 4. Integración en `AboutSection.tsx`
-- Importar y renderizar `<HaluEsSection />` dentro de la `<section id="nosotros">`, **antes** del `div` con el encabezado "Creemos en el poder de las comunidades" (línea ~253).
-- Mantener todo lo demás intacto.
+3. **Uniformar tarjetas**:
+   - Aplicar `min-h-[120px]` (o `h-32`) a la tarjeta interna para que todas tengan la misma altura visual independiente del largo del texto.
+   - Mantener ancho fijo `w-48 lg:w-52`.
 
-## Notas técnicas
-- Usa tokens del design system: `primary`, `secondary`, `halu-blue-dark`, `halu-blue-light`, `rounded-2xl`, `font-heading`. Sin colores hardcoded.
-- El símbolo central se muestra sobre un círculo blanco con sombra para que destaque incluso si el fondo de la sección es claro (el logo ya viene con fondo azul circular).
-- Sin cambios de navegación, rutas ni lógica.
+4. **Mantener** el círculo guía punteado, el símbolo central, la etiqueta "Halü es:", las animaciones escalonadas y el layout móvil (grid 2 columnas) sin cambios.
 
-## Pregunta abierta
-¿Prefieres el layout circular real (viñetas posicionadas radialmente alrededor del símbolo) en desktop, o un layout más simple tipo grid 3x2 con el símbolo arriba en todos los tamaños? El primero es más impactante visualmente pero ocupa más espacio.
+## Notas
+- Solo se modifica `src/components/HaluEsSection.tsx`. Sin tocar lógica ni otros componentes.
+- Sin nuevos assets ni dependencias.

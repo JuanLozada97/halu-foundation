@@ -21,10 +21,11 @@ const items: Item[] = [
 ];
 
 const HaluEsSection = () => {
-  // Desktop: 6 viñetas en círculo (radio relativo al contenedor)
-  // ángulos: arriba, arriba-der, abajo-der, abajo, abajo-izq, arriba-izq
-  const angles = [-90, -30, 30, 90, 150, 210];
-  const radius = 38; // % del contenedor
+  // Desktop: hexágono flat-top (vértices a izquierda y derecha)
+  // Orden: arriba-izq, arriba-der, derecha, abajo-der, abajo-izq, izquierda
+  const angles = [-120, -60, 0, 60, 120, 180];
+  const radiusX = 42; // % horizontal
+  const radiusY = 40; // % vertical
 
   return (
     <section className="bg-halu-blue-light/20 py-20 md:py-28">
@@ -41,9 +42,9 @@ const HaluEsSection = () => {
 
         {/* Desktop circular layout */}
         <div className="hidden md:block">
-          <div className="relative mx-auto w-full max-w-4xl aspect-square">
-            {/* círculo guía */}
-            <div className="absolute inset-[10%] rounded-full border-2 border-dashed border-primary/15" />
+          <div className="relative mx-auto w-full max-w-5xl h-[640px] lg:h-[720px]">
+            {/* elipse guía */}
+            <div className="absolute inset-x-[8%] inset-y-[10%] rounded-full border-2 border-dashed border-primary/15" />
 
             {/* símbolo central */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
@@ -62,20 +63,20 @@ const HaluEsSection = () => {
             {/* viñetas */}
             {items.map((item, i) => {
               const angle = (angles[i] * Math.PI) / 180;
-              const x = 50 + radius * Math.cos(angle);
-              const y = 50 + radius * Math.sin(angle);
+              const x = 50 + radiusX * Math.cos(angle);
+              const y = 50 + radiusY * Math.sin(angle);
               const Icon = item.icon;
               return (
                 <div
                   key={i}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 w-44 lg:w-52 animate-fade-in-up"
+                  className="absolute -translate-x-1/2 -translate-y-1/2 w-48 lg:w-52 animate-fade-in-up"
                   style={{
                     left: `${x}%`,
                     top: `${y}%`,
                     animationDelay: `${i * 0.1}s`,
                   }}
                 >
-                  <div className="bg-background rounded-2xl border border-primary/15 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all p-4 flex flex-col items-center text-center gap-2">
+                  <div className="bg-background rounded-2xl border border-primary/15 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all p-4 flex flex-col items-center text-center gap-2 min-h-[130px] justify-center">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                       <Icon size={20} />
                     </div>
