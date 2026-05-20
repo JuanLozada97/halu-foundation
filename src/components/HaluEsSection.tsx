@@ -25,17 +25,17 @@ const HaluEsSection = () => {
   // Usar posiciones explícitas evita que el centro de cada tarjeta quede bien
   // en la elipse pero sus bordes terminen demasiado cerca del símbolo.
   const positions = [
-    { x: 36, y: 19 },
-    { x: 64, y: 19 },
-    { x: 82, y: 50 },
-    { x: 64, y: 83 },
-    { x: 36, y: 83 },
-    { x: 18, y: 50 },
+    { x: 31, y: 17 },
+    { x: 69, y: 17 },
+    { x: 84, y: 50 },
+    { x: 69, y: 84 },
+    { x: 31, y: 84 },
+    { x: 16, y: 50 },
   ];
   const centerX = 50;
   const centerY = 50;
-  const guideRadiusX = 36;
-  const guideRadiusY = 38;
+  const guideRadiusX = 38;
+  const guideRadiusY = 39;
 
   return (
     <section className="bg-halu-blue-light/20 py-20 md:py-28">
