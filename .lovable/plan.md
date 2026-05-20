@@ -1,29 +1,45 @@
-# Plan: PartnersStrip — marquee circular continuo
-
 ## Objetivo
-Reemplazar el carrusel actual (saltos discretos cada 3.5s con `AnimatePresence`) por un **marquee infinito y continuo** que mueve los logos de derecha a izquierda sin pausa. Siempre se ven ~3 logos centrados, y los que entran/salen lo hacen por los bordes con un fade suave (mask gradient), simulando un círculo.
+Crear una página dedicada de **Contacto** (`/contacto`) con dirección, mapa y redes sociales de la Fundación Halü, y limpiar la barra de navegación quitando el enlace "Programas".
 
-## Comportamiento
-- Movimiento **continuo** (no por pasos): translateX animado linealmente, sin detenciones.
-- Velocidad constante (~30–40s por vuelta completa). Pausa al `mouseenter`, reanuda al `mouseleave`.
-- Loop infinito real: duplicar el array `partners` (`[...partners, ...partners]`) y animar `x` desde `0` hasta `-50%` del track. Al terminar reinicia instantáneamente sin salto visible.
-- Centrado: contenedor con `max-w` que muestre ~3 items completos + recortes laterales del 4º y del anterior.
-- Fade lateral mediante CSS `mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent)` para que entrada/salida se vean desvanecidas.
+## Cambios
 
-## Implementación técnica
-- `src/components/PartnersStrip.tsx`: reescritura.
-  - Usar `framer-motion` `motion.div` con `animate={{ x: [0, '-50%'] }}` y `transition={{ duration: 40, ease: 'linear', repeat: Infinity }}`.
-  - Estado `paused` controla `animationPlayState` o se logra con un wrapper que use `useAnimationControls` (`controls.stop()` / `controls.start(...)`).
-  - Track: `flex` (no grid) con `gap-12` o similar; cada item tiene ancho fijo (`w-40` o `min-w-[10rem]`) para movimiento uniforme.
-  - Renderizar `partners` duplicado dos veces dentro del track.
-  - Contenedor exterior: `overflow-hidden` + `mask-image` (con prefijo `-webkit-mask-image`).
-- `prefers-reduced-motion`: mostrar 3 logos estáticos sin animación.
-- Mantener `PartnerItem` actual (logos `<img>` o pill, hover effects, enlaces).
+### 1. Nueva página `src/pages/Contacto.tsx`
+Estructura:
+- **Navbar + Footer** (consistente con el resto del sitio).
+- **Hero corto** con título "Contacto" y subtítulo breve ("Conversemos. Estamos cerca.").
+- **Bloque de información de contacto** (3 tarjetas redondeadas estilo `ContactSection`):
+  - 📍 Dirección: Bogotá, Colombia (texto exacto pendiente de confirmar — ver pregunta).
+  - 📞 Teléfono: +57 (1) 234 5678 (pendiente de confirmar).
+  - ✉️ Email: contacto@fundacionhalu.org.
+- **Mapa embebido** de Google Maps (iframe `<iframe src="https://www.google.com/maps/embed?...">`) con la ubicación de la sede, ancho completo, `rounded-2xl`, altura ~420px. Sin requerir API key.
+- **Redes sociales**: fila centrada con iconos grandes (Instagram, Facebook, YouTube) enlazando a las URLs ya usadas en el `Footer`, `target="_blank"`.
+- Botón CTA "Escríbenos" → `mailto:contacto@fundacionhalu.org`.
 
-## Accesibilidad
-- `aria-label="Cooperantes"` en la sección.
-- Motion reducido respetado.
-- Enlaces siguen siendo navegables (tab funciona aunque la animación esté corriendo).
+Respeta los tokens del design system (`bg-background`, `text-foreground`, `primary`, `secondary`, `rounded-2xl`, `font-heading`) y la estética NGO moderna ya establecida.
 
-## Archivos
-- `src/components/PartnersStrip.tsx` — reescritura.
+### 2. `src/App.tsx`
+Agregar ruta:
+```tsx
+<Route path="/contacto" element={<Contacto />} />
+```
+
+### 3. `src/components/Navbar.tsx`
+- Eliminar la entrada `{ label: "Programas", href: "#programas" }` del array `navLinks`.
+- Cambiar la entrada `Contacto` de `href: "#contacto"` a `href: "/contacto"` (usar `<Link>` para navegación SPA y disparar scroll-to-top).
+
+### 4. `src/components/Footer.tsx` (ajuste menor)
+- Quitar el enlace "Programas" de la lista de enlaces para coherencia con la navbar.
+- Cambiar enlace "Contacto" del footer de `#contacto` a `/contacto`.
+
+### 5. Página de inicio (`Index.tsx`)
+Mantener `<ContactSection />` en la home **sin cambios** (sigue siendo un teaser ancla `#contacto`). No se elimina para no romper la experiencia actual de scroll en la home. *(Confirmar si prefieres quitarla — ver pregunta.)*
+
+## Notas técnicas
+- El mapa se implementa con `<iframe>` embed de Google Maps (no requiere conector ni API key). Si más adelante quieres mapa interactivo con marcador personalizado, se puede migrar al conector Google Maps Platform.
+- `ScrollToTop` ya existe globalmente, así que la navegación a `/contacto` hará scroll al inicio automáticamente.
+- SEO: H1 único "Contacto", `<title>` y `<meta description>` específicos vía `document.title` en `useEffect` (patrón ya usado en otras páginas).
+
+## Preguntas abiertas
+1. ¿Cuál es la **dirección física exacta** de la sede (calle, número, ciudad) para el mapa y la tarjeta?
+2. ¿El teléfono `+57 (1) 234 5678` es real o placeholder? ¿Quieres reemplazarlo o quitarlo?
+3. ¿Mantengo el `<ContactSection />` resumido en la home, o lo elimino ahora que existe página propia?
