@@ -68,15 +68,15 @@ const HaluEsSection = () => {
               return (
                 <div
                   key={i}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 w-56 lg:w-64 animate-fade-in-up"
+                  className="absolute -translate-x-1/2 -translate-y-1/2 w-44 lg:w-52 animate-fade-in-up"
                   style={{
                     left: `${x}%`,
                     top: `${y}%`,
                     animationDelay: `${i * 0.1}s`,
                   }}
                 >
-                  <div className="bg-background rounded-2xl border border-primary/15 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all p-4 flex items-start gap-3">
-                    <div className="shrink-0 w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                  <div className="bg-background rounded-2xl border border-primary/15 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all p-4 flex flex-col items-center text-center gap-2">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                       <Icon size={20} />
                     </div>
                     <p className="text-sm font-medium text-foreground leading-snug">
