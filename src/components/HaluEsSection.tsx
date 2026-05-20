@@ -21,13 +21,21 @@ const items: Item[] = [
 ];
 
 const HaluEsSection = () => {
-  // Desktop: hexágono flat-top (vértices a izquierda y derecha)
-  // Orden: arriba-izq, arriba-der, derecha, abajo-der, abajo-izq, izquierda
-  const angles = [-120, -60, 0, 60, 120, 180];
-  const centerX = 47;
+  // Desktop: hexágono balanceado alrededor del área real del logo.
+  // Usar posiciones explícitas evita que el centro de cada tarjeta quede bien
+  // en la elipse pero sus bordes terminen demasiado cerca del símbolo.
+  const positions = [
+    { x: 30, y: 13 },
+    { x: 70, y: 13 },
+    { x: 86, y: 51 },
+    { x: 70, y: 88 },
+    { x: 30, y: 88 },
+    { x: 14, y: 51 },
+  ];
+  const centerX = 50;
   const centerY = 50;
-  const radiusX = 34; // % horizontal
-  const radiusY = 38; // % vertical
+  const guideRadiusX = 39;
+  const guideRadiusY = 42;
 
   return (
     <section className="bg-halu-blue-light/20 py-20 md:py-28">
@@ -44,15 +52,15 @@ const HaluEsSection = () => {
 
         {/* Desktop circular layout */}
         <div className="hidden md:block">
-          <div className="relative mx-auto w-full max-w-5xl h-[640px] lg:h-[720px]">
+          <div className="relative mx-auto w-full max-w-6xl h-[680px] lg:h-[760px]">
             {/* elipse guía */}
             <div
               className="absolute rounded-full border-2 border-dashed border-primary/15"
               style={{
-                left: `${centerX - 42}%`,
-                right: `${100 - centerX - 42}%`,
-                top: "10%",
-                bottom: "10%",
+                left: `${centerX - guideRadiusX}%`,
+                right: `${100 - centerX - guideRadiusX}%`,
+                top: `${centerY - guideRadiusY}%`,
+                bottom: `${100 - centerY - guideRadiusY}%`,
               }}
             />
 
@@ -75,9 +83,7 @@ const HaluEsSection = () => {
 
             {/* viñetas */}
             {items.map((item, i) => {
-              const angle = (angles[i] * Math.PI) / 180;
-              const x = centerX + radiusX * Math.cos(angle);
-              const y = centerY + radiusY * Math.sin(angle);
+              const { x, y } = positions[i];
               const Icon = item.icon;
               return (
                 <div
