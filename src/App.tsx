@@ -10,6 +10,7 @@ import Historia from "./pages/Historia.tsx";
 import MisionVision from "./pages/MisionVision.tsx";
 import NuestrasAcciones from "./pages/NuestrasAcciones.tsx";
 import Contacto from "./pages/Contacto.tsx";
+import NuestrosValores from "./pages/NuestrosValores.tsx";
 import ScrollToTop from "./components/ScrollToTop";
 import BackToTopButton from "./components/BackToTopButton";
 
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/mision-vision" element={<MisionVision />} />
           <Route path="/nuestras-acciones" element={<NuestrasAcciones />} />
           <Route path="/contacto" element={<Contacto />} />
+          <Route path="/nuestros-valores" element={<NuestrosValores />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
