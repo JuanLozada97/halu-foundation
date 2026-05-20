@@ -24,7 +24,7 @@ const HaluEsSection = () => {
   // Desktop: 6 viñetas en círculo (radio relativo al contenedor)
   // ángulos: arriba, arriba-der, abajo-der, abajo, abajo-izq, arriba-izq
   const angles = [-90, -30, 30, 90, 150, 210];
-  const radius = 42; // % del contenedor
+  const radius = 38; // % del contenedor
 
   return (
     <section className="bg-halu-blue-light/20 py-20 md:py-28">
