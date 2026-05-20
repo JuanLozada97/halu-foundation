@@ -25,17 +25,17 @@ const HaluEsSection = () => {
   // Usar posiciones explícitas evita que el centro de cada tarjeta quede bien
   // en la elipse pero sus bordes terminen demasiado cerca del símbolo.
   const positions = [
-    { x: 31, y: 17 },
-    { x: 69, y: 17 },
-    { x: 84, y: 50 },
-    { x: 69, y: 84 },
-    { x: 31, y: 84 },
-    { x: 16, y: 50 },
+    { x: 30, y: 13 },
+    { x: 70, y: 13 },
+    { x: 86, y: 51 },
+    { x: 70, y: 88 },
+    { x: 30, y: 88 },
+    { x: 14, y: 51 },
   ];
   const centerX = 50;
   const centerY = 50;
-  const guideRadiusX = 38;
-  const guideRadiusY = 39;
+  const guideRadiusX = 39;
+  const guideRadiusY = 42;
 
   return (
     <section className="bg-halu-blue-light/20 py-20 md:py-28">
@@ -52,7 +52,7 @@ const HaluEsSection = () => {
 
         {/* Desktop circular layout */}
         <div className="hidden md:block">
-          <div className="relative mx-auto w-full max-w-5xl h-[640px] lg:h-[720px]">
+          <div className="relative mx-auto w-full max-w-6xl h-[680px] lg:h-[760px]">
             {/* elipse guía */}
             <div
               className="absolute rounded-full border-2 border-dashed border-primary/15"
