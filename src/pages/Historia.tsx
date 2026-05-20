@@ -50,7 +50,7 @@ const Historia = () => {
         </div>
 
         <p>
-          <strong>Desde su creación</strong>, la Fundación ha transitado por distintos lugares y contextos del país, lo que nos ha permitido, <strong>además de comprender</strong> la complejidad del país, las grandes brechas del desarrollo, las capacidades y saberes locales, los desafíos que implican responder a estándares de la cooperación desde estas realidades del sur global, consolidarnos como una organización con capacidad técnica, organizacional y operativa, con modelos flexibles, técnicos, administrativos y pedagógicos que promueven y vinculan a las comunidades en sus propios procesos de desarrollo.
+          <strong>Desde su creación</strong>, la Fundación ha transitado por distintos lugares y contextos del país, lo que nos ha permitido, <strong>además de comprender</strong> la complejidad del país, las grandes brechas del desarrollo, las capacidades y saberes locales, los desafíos que implican responder a estándares de la cooperación desde estas realidades del sur global, <strong>consolidarnos como una organización</strong> con capacidad técnica, organizacional y operativa, con modelos flexibles, técnicos, administrativos y pedagógicos que promueven y vinculan a las comunidades en sus propios procesos de desarrollo.
         </p>
 
         {/* Recuadro HQAI */}
