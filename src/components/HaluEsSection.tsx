@@ -92,8 +92,8 @@ const HaluEsSection = () => {
                   style={{
                     left: `${x}%`,
                     top: `${y}%`,
-                    marginLeft: "-40px",
-                    marginTop: "-20px",
+                    marginLeft: "-80px",
+                    marginTop: "-40px",
                     animationDelay: `${i * 0.1}s`,
                   }}
                 >
