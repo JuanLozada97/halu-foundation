@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
-const bgImage = "https://placehold.co/600x400";
+import enfoquesImage from "@/assets/enfoques.jpeg";
 
 export type Enfoque = {
   id: string;
@@ -54,143 +52,34 @@ const enfoques: Enfoque[] = [
 ];
 
 const EnfoquesGraph = () => {
-  const [active, setActive] = useState<string | null>(null);
-
-  // Posiciones radiales de los 7 botones (en %)
-  const positions = [
-    { top: "8%", left: "50%" },
-    { top: "20%", left: "85%" },
-    { top: "55%", left: "92%" },
-    { top: "85%", left: "72%" },
-    { top: "85%", left: "28%" },
-    { top: "55%", left: "8%" },
-    { top: "20%", left: "15%" },
-  ];
-
-  const activeEnfoque = enfoques.find((e) => e.id === active);
-
   return (
     <div className="relative">
-      {/* Marca de agua */}
-      <div className="relative rounded-3xl overflow-hidden border border-border shadow-sm">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${bgImage})`, opacity: 0.18 }}
-          aria-hidden
+      {/* Imagen ilustrativa de los enfoques */}
+      <div className="rounded-3xl overflow-hidden border border-border shadow-sm bg-card">
+        <img
+          src={enfoquesImage}
+          alt="Diagrama de los enfoques de la Fundación Halü"
+          className="w-full h-auto object-contain"
+          loading="lazy"
         />
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background/80"
-          aria-hidden
-        />
+      </div>
 
-        {/* Gráfico radial — solo desktop/tablet */}
-        <div className="relative hidden md:block aspect-[16/10] min-h-[480px]">
-          {/* SVG con líneas conectoras */}
-          <svg
-            className="absolute inset-0 w-full h-full"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            aria-hidden
+      {/* Todos los enfoques siempre visibles */}
+      <div className="mt-8 grid gap-5 md:grid-cols-2">
+        {enfoques.map((e) => (
+          <article
+            key={e.id}
+            className="rounded-2xl bg-card border border-border shadow-sm hover:shadow-md transition-shadow p-6 md:p-7"
           >
-            {positions.map((p, i) => (
-              <line
-                key={i}
-                x1="50"
-                y1="50"
-                x2={parseFloat(p.left)}
-                y2={parseFloat(p.top)}
-                stroke="hsl(var(--halu-blue))"
-                strokeOpacity={active === enfoques[i].id ? 0.9 : 0.35}
-                strokeWidth="0.3"
-                strokeDasharray="1 1"
-              />
-            ))}
-          </svg>
-
-          {/* Nodo central */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-            <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-xl ring-8 ring-primary/15">
-              <span className="font-heading font-bold text-xl md:text-2xl tracking-wider">
-                ENFOQUES
-              </span>
-            </div>
-          </div>
-
-          {/* Botones */}
-          {enfoques.map((e, i) => {
-            const isActive = active === e.id;
-            return (
-              <button
-                key={e.id}
-                onClick={() => setActive(isActive ? null : e.id)}
-                style={{
-                  top: positions[i].top,
-                  left: positions[i].left,
-                  transform: "translate(-50%, -50%)",
-                }}
-                className={`absolute px-4 py-2 rounded-full font-semibold text-sm whitespace-nowrap transition-all duration-300 shadow-md hover:scale-105 ${
-                  isActive
-                    ? "bg-secondary text-secondary-foreground scale-110 ring-4 ring-secondary/40"
-                    : "bg-card text-primary border border-primary/30 hover:bg-primary hover:text-primary-foreground"
-                }`}
-              >
-                {e.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Lista en móvil */}
-        <div className="relative md:hidden p-6 space-y-3">
-          <div className="text-center mb-4">
-            <div className="inline-flex w-24 h-24 rounded-full bg-primary text-primary-foreground items-center justify-center shadow-lg">
-              <span className="font-heading font-bold tracking-wider">ENFOQUES</span>
-            </div>
-          </div>
-          {enfoques.map((e) => {
-            const isActive = active === e.id;
-            return (
-              <button
-                key={e.id}
-                onClick={() => setActive(isActive ? null : e.id)}
-                className={`w-full flex items-center justify-between px-4 py-3 rounded-xl font-semibold text-sm shadow-sm transition-colors ${
-                  isActive
-                    ? "bg-secondary text-secondary-foreground"
-                    : "bg-card text-primary border border-primary/30"
-                }`}
-              >
-                <span>{e.label}</span>
-                <ChevronDown
-                  size={16}
-                  className={`transition-transform ${isActive ? "rotate-180" : ""}`}
-                />
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Panel de contenido */}
-      <div
-        className={`mt-6 transition-all duration-500 ${
-          activeEnfoque ? "opacity-100 max-h-[800px]" : "opacity-0 max-h-0 overflow-hidden"
-        }`}
-      >
-        {activeEnfoque && (
-          <article className="rounded-2xl bg-card border border-border shadow-md p-6 md:p-8">
-            <h3 className="font-heading text-xl md:text-2xl font-bold text-primary mb-3">
-              Enfoque de {activeEnfoque.label}
+            <h3 className="font-heading text-lg md:text-xl font-bold text-primary mb-3">
+              Enfoque de {e.label}
             </h3>
-            <p className="text-muted-foreground leading-relaxed">{activeEnfoque.content}</p>
+            <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+              {e.content}
+            </p>
           </article>
-        )}
+        ))}
       </div>
-
-      {!activeEnfoque && (
-        <p className="mt-6 text-center text-sm text-muted-foreground italic">
-          Pulsa un enfoque para conocer su definición.
-        </p>
-      )}
     </div>
   );
 };
