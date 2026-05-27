@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChevronDown, Heart, HandHeart, Sparkles, Award, ShieldCheck, FileCheck2 } from "lucide-react";
+import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import valoresCirculo from "@/assets/valores-circulo.jpg";
@@ -60,6 +61,11 @@ const NuestrosValores = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="Nuestros Valores | Fundación Halü"
+        description="Los valores que guían a la Fundación Halü: inclusión, empatía, gratitud, excelencia, pulcritud y rendición de cuentas."
+        path="/nuestros-valores"
+      />
       <Navbar />
 
       {/* Hero con imagen del círculo */}

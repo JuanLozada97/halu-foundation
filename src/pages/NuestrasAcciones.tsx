@@ -86,6 +86,11 @@ const NuestrasAcciones = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="Nuestras Acciones | Fundación Halü"
+        description="Áreas programáticas y líneas estratégicas de la Fundación Halü: agua, salud, protección, educación, medios de vida y respuesta a emergencias."
+        path="/nuestras-acciones"
+      />
       <Navbar />
 
       <main className="flex-1">

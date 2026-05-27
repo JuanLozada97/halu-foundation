@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Briefcase, GraduationCap, MapPin, Sparkles, Heart, Leaf, Hammer } from "lucide-react";
+import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import equipoImg from "@/assets/equipo-diversidad.png";
@@ -37,6 +38,11 @@ const NuestroEquipo = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="Nuestro Equipo | Fundación Halü"
+        description="Conoce al equipo de la Fundación Halü: profesionales y comunidades con saberes diversos desde más de 25 territorios de Colombia."
+        path="/nuestro-equipo"
+      />
       <Navbar />
 
       {/* Hero */}

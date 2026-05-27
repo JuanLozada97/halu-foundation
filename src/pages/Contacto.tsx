@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Mail, Phone, MapPin, Facebook, Instagram, Youtube } from "lucide-react";
+import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,11 @@ const Contacto = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO
+        title="Contacto | Fundación Halü"
+        description="Contáctanos: dirección, teléfono, correo y redes sociales de la Fundación Halü Bienestar Humano en Bogotá, Colombia."
+        path="/contacto"
+      />
       <Navbar />
       <main className="flex-1">
         {/* Hero */}
