@@ -1,9 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EnfoquesGraph from "@/components/nuestras-acciones/EnfoquesGraph";
 import AreasProgramaticasDiagram from "@/components/nuestras-acciones/AreasProgramaticasDiagram";
+
+gsap.registerPlugin(ScrollTrigger);
+
 
 const subSections = [
   { id: "horizonte", n: "01", label: "Horizonte ético" },

@@ -1,3 +1,6 @@
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Award } from "lucide-react";
 import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
@@ -7,7 +10,36 @@ import historia1 from "@/assets/historia-1.webp";
 import historia2 from "@/assets/historia-2.webp";
 import historia3 from "@/assets/historia-3.webp";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const Historia = () => {
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(".hist-block", {
+        opacity: 0,
+        y: 40,
+        duration: 0.9,
+        ease: "power3.out",
+        stagger: 0.15,
+        scrollTrigger: { trigger: mainRef.current, start: "top 80%" },
+      });
+      gsap.from(".hist-hqai", {
+        opacity: 0,
+        y: 40,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".hist-hqai", start: "top 85%" },
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
@@ -17,53 +49,100 @@ const Historia = () => {
       />
       <Navbar />
 
-      {/* Hero */}
-      <section className="bg-halu-blue-dark text-primary-foreground py-16 md:py-24">
-        <div className="container text-center max-w-3xl">
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">
+      {/* Hero animado */}
+      <section className="relative overflow-hidden py-24 md:py-32 text-center">
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(120deg, hsl(var(--halu-blue-light) / 0.35), hsl(var(--background)) 40%, hsl(var(--halu-blue) / 0.18))",
+            backgroundSize: "200% 200%",
+            animation: "gradient-shift 18s ease-in-out infinite",
+          }}
+        />
+        <div
+          aria-hidden
+          className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full -z-10 opacity-50"
+          style={{
+            background: "hsl(var(--halu-blue) / 0.45)",
+            filter: "blur(90px)",
+            animation: "blob-float 22s ease-in-out infinite",
+          }}
+        />
+        <div
+          aria-hidden
+          className="absolute -bottom-32 -right-20 w-[380px] h-[380px] rounded-full -z-10 opacity-40"
+          style={{
+            background: "hsl(var(--halu-yellow) / 0.5)",
+            filter: "blur(100px)",
+            animation: "blob-float 26s ease-in-out infinite reverse",
+          }}
+        />
+
+        <div className="container max-w-3xl relative">
+          <h1 className="font-heading text-4xl md:text-5xl font-bold text-primary leading-tight animate-fade-in-up">
             Nuestra Historia
           </h1>
-          <p className="text-lg opacity-80">
+          <div
+            className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary animate-fade-in-up"
+            style={{ animationDelay: "0.15s" }}
+          />
+          <p
+            className="mt-6 text-lg text-muted-foreground leading-relaxed animate-fade-in-up"
+            style={{ animationDelay: "0.3s" }}
+          >
             Sueños y Aspiraciones
           </p>
         </div>
       </section>
 
       {/* Contenido */}
-      <main className="flex-1 container py-12 md:py-16 max-w-4xl space-y-8 text-foreground leading-relaxed">
-        <p>
+      <main
+        ref={mainRef}
+        className="flex-1 container py-12 md:py-16 max-w-4xl space-y-8 text-foreground leading-relaxed"
+      >
+        <p className="hist-block">
           La <strong>Fundación Halü Bienestar Humano</strong> es una organización colombiana, sin ánimo de lucro, que nace en el año <strong>2009</strong>, inspirada por las vidas de seres humanos comprometidos con la justicia social, la vida digna y la convivencia armónica entre todas las especies de la tierra. Con presencia en más de <strong>20 departamentos</strong>, Halü ha acompañado a miles de personas y comunidades en contextos de crisis, emergencias y desigualdades sociales.
         </p>
 
-        <img
-          src={historia1}
-          alt="Trabajo de Halü con sistemas de filtración de agua en comunidades"
-          className="w-full h-64 md:h-80 object-cover rounded-xl shadow-md"
-        />
-
-        <p>
-          <strong>Como organización</strong>, nuestra apuesta está situada en el desarrollo de capacidades individuales y colectivas, en la transformación de realidades sociales, la inclusión de los saberes, la construcción de conocimientos, la preservación de las culturas en su diversidad étnica y el cuidado de la biodiversidad.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="hist-block group overflow-hidden rounded-xl shadow-md">
           <img
-            src={historia2}
-            alt="Espacio comunitario construido con la comunidad"
-            className="w-full h-64 object-cover rounded-xl shadow-md"
-          />
-          <img
-            src={historia3}
-            alt="Jornada comunitaria con familias acompañadas por la Fundación"
-            className="w-full h-64 object-cover rounded-xl shadow-md"
+            src={historia1}
+            alt="Trabajo de Halü con sistemas de filtración de agua en comunidades"
+            className="w-full h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
           />
         </div>
 
-        <p>
+        <p className="hist-block">
+          <strong>Como organización</strong>, nuestra apuesta está situada en el desarrollo de capacidades individuales y colectivas, en la transformación de realidades sociales, la inclusión de los saberes, la construcción de conocimientos, la preservación de las culturas en su diversidad étnica y el cuidado de la biodiversidad.
+        </p>
+
+        <div className="hist-block grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="group overflow-hidden rounded-xl shadow-md">
+            <img
+              src={historia2}
+              alt="Espacio comunitario construido con la comunidad"
+              className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            />
+          </div>
+          <div className="group overflow-hidden rounded-xl shadow-md">
+            <img
+              src={historia3}
+              alt="Jornada comunitaria con familias acompañadas por la Fundación"
+              className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <p className="hist-block">
           <strong>Desde su creación</strong>, la Fundación ha transitado por distintos lugares y contextos del país, lo que nos ha permitido, <strong>además de comprender</strong> la complejidad del país, las grandes brechas del desarrollo, las capacidades y saberes locales, los desafíos que implican responder a estándares de la cooperación desde estas realidades del sur global, <strong>consolidarnos como una organización</strong> con capacidad técnica, organizacional y operativa, con modelos flexibles, técnicos, administrativos y pedagógicos que promueven y vinculan a las comunidades en sus propios procesos de desarrollo.
         </p>
 
         {/* Recuadro HQAI */}
-        <div className="rounded-xl border-2 border-secondary bg-secondary/10 p-6 md:p-8 mt-10">
+        <div className="hist-hqai rounded-xl border-2 border-secondary bg-secondary/10 p-6 md:p-8 mt-10 transition-shadow duration-500 hover:shadow-lg">
           <div className="flex flex-col md:flex-row items-start gap-6">
             <img
               src={hqaiLogo}
