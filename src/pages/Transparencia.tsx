@@ -148,7 +148,12 @@ const Transparencia = () => {
                   {docLink("Cert. Exist y RL", "/docs/certificaciones/2022/Cert_Exist_RL.pdf")}
                 </div>
               </div>
-              {yearBlock("2017", ["Art. 364"])}
+              <div className="mb-4 last:mb-0">
+                <h4 className="font-heading font-semibold text-sm text-muted-foreground mb-1 px-3">2017</h4>
+                <div className="flex flex-col">
+                  {docLink("Art. 364 – 5", "/docs/certificaciones/2017/Articulo_364-5.pdf")}
+                </div>
+              </div>
             </AccordionContent>
           </AccordionItem>
         </Accordion>
