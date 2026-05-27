@@ -5,6 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -31,6 +32,11 @@ const yearBlock = (year: string, docs: string[]) => (
 const Transparencia = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="Transparencia | Fundación Halü"
+        description="Documentos públicos de la Fundación Halü: actas, certificados legales, estados financieros e informes de gestión disponibles para consulta."
+        path="/transparencia"
+      />
       <Navbar />
 
       {/* Contenido */}
