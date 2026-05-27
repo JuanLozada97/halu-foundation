@@ -5,23 +5,22 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Target, Eye } from "lucide-react";
 
-import comunidadPiedra from "@/assets/mision-vision/comunidad-piedra.webp";
-import ninasTresAbril from "@/assets/mision-vision/ninas-tres-abril.webp";
-import proyectos002 from "@/assets/mision-vision/equipo-territorio.webp";
-
-const bannerHero = "https://placehold.co/600x400";
-const mujerFiltroGuajira = "https://placehold.co/600x400";
-const yonnaGuajira = "https://placehold.co/600x400";
+import collage1 from "@/assets/mision-vision/collage-1.jpg";
+import collage2 from "@/assets/mision-vision/collage-2.jpg";
+import collage3 from "@/assets/mision-vision/collage-3.jpg";
+import collage4 from "@/assets/mision-vision/collage-4.jpg";
+import collage5 from "@/assets/mision-vision/collage-5.jpg";
+import collage6 from "@/assets/mision-vision/collage-6.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const collage = [
-  { src: comunidadPiedra, alt: "Comunidad Piedra Tonina, Vichada" },
-  { src: mujerFiltroGuajira, alt: "Mujer y filtro de agua en La Guajira" },
-  { src: ninasTresAbril, alt: "Niñas en Tres de Abril" },
-  { src: proyectos002, alt: "Equipo de la Fundación en territorio" },
-  { src: yonnaGuajira, alt: "Danza tradicional Yonna en La Guajira" },
-  { src: bannerHero, alt: "Niños y niñas acompañados por la Fundación" },
+  { src: collage1, alt: "Joven Wayuu con pintura facial tradicional en La Guajira" },
+  { src: collage2, alt: "Niñas y niños agradecen a la Fundación Halü" },
+  { src: collage3, alt: "Jornada comunitaria de limpieza con el equipo Halü" },
+  { src: collage4, alt: "Abrazo entre jóvenes en actividad comunitaria" },
+  { src: collage5, alt: "Taller de medicina tradicional con mujeres Wayuu" },
+  { src: collage6, alt: "Jornada de salud y bienestar en comunidad Wayuu" },
 ];
 
 const MisionVision = () => {
