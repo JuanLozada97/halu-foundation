@@ -218,7 +218,7 @@ const NuestrasAcciones = () => {
         {/* 01 — Horizonte ético */}
         <section id="horizonte" className="py-20 md:py-24 scroll-mt-44">
           <div className="container max-w-6xl">
-            <header className="mb-10 max-w-2xl">
+            <header className="acc-header mb-10 max-w-2xl">
               <span className="text-sm font-bold tracking-widest text-halu-orange">01</span>
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
                 Horizonte ético
@@ -228,6 +228,7 @@ const NuestrasAcciones = () => {
                 en cada territorio. Pulsa cada uno para conocer su definición.
               </p>
             </header>
+
             <EnfoquesGraph />
           </div>
         </section>
@@ -235,11 +236,13 @@ const NuestrasAcciones = () => {
         {/* 02 — Enfoque pedagógico */}
         <section id="pedagogico" className="py-20 md:py-24 bg-muted/40 scroll-mt-44">
           <div className="container max-w-4xl">
-            <span className="text-sm font-bold tracking-widest text-halu-orange">02</span>
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
-              Enfoque pedagógico
-            </h2>
-            <div className="mt-6 rounded-2xl bg-card border border-border p-6 md:p-10 shadow-sm">
+            <div className="acc-header">
+              <span className="text-sm font-bold tracking-widest text-halu-orange">02</span>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
+                Enfoque pedagógico
+              </h2>
+            </div>
+            <div className="acc-block mt-6 rounded-2xl bg-card border border-border p-6 md:p-10 shadow-sm transition-shadow duration-500 hover:shadow-lg">
               <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
                 En la Fundación Halü, los procesos de formación están situados en el
                 desarrollo de capacidades que buscan integrar las formas del pensar,
@@ -251,18 +254,19 @@ const NuestrasAcciones = () => {
                 la transformación de realidades individuales y colectivas.
               </p>
             </div>
-            <div className="mt-6 rounded-2xl border border-dashed border-border bg-muted/30 p-8 text-center">
+            <div className="acc-block mt-6 rounded-2xl border border-dashed border-border bg-muted/30 p-8 text-center">
               <p className="text-sm text-muted-foreground italic">
                 Mapa conceptual pendiente de cargar.
               </p>
             </div>
           </div>
+
         </section>
 
         {/* 03 — Áreas programáticas */}
         <section id="areas" className="py-20 md:py-24 scroll-mt-44">
           <div className="container max-w-6xl">
-            <header className="mb-10 max-w-2xl">
+            <header className="acc-header mb-10 max-w-2xl">
               <span className="text-sm font-bold tracking-widest text-halu-orange">03</span>
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
                 Áreas programáticas
@@ -273,7 +277,7 @@ const NuestrasAcciones = () => {
               </p>
             </header>
 
-            <div className="rounded-3xl bg-card border border-border shadow-sm p-4 md:p-8 mb-12">
+            <div className="acc-block rounded-3xl bg-card border border-border shadow-sm p-4 md:p-8 mb-12">
               <AreasProgramaticasDiagram />
             </div>
 
@@ -281,7 +285,7 @@ const NuestrasAcciones = () => {
               {areasTextos.map((a) => (
                 <article
                   key={a.titulo}
-                  className="rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow"
+                  className="acc-area-card rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow"
                 >
                   <h3 className="font-heading text-xl font-bold text-primary mb-3 uppercase tracking-wide">
                     {a.titulo}
@@ -292,13 +296,14 @@ const NuestrasAcciones = () => {
                 </article>
               ))}
             </div>
+
           </div>
         </section>
 
         {/* 04 — Líneas estratégicas */}
         <section id="lineas" className="py-20 md:py-24 bg-muted/40 scroll-mt-44">
           <div className="container max-w-6xl">
-            <header className="mb-10 max-w-2xl">
+            <header className="acc-header mb-10 max-w-2xl">
               <span className="text-sm font-bold tracking-widest text-halu-orange">04</span>
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
                 Líneas estratégicas de acción
@@ -313,7 +318,7 @@ const NuestrasAcciones = () => {
               {lineasEstrategicas.map((l) => (
                 <article
                   key={l.titulo}
-                  className="relative rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
+                  className="acc-linea-card relative rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
                 >
                   <span
                     className="absolute left-0 top-0 bottom-0 w-1.5"
@@ -332,17 +337,20 @@ const NuestrasAcciones = () => {
                 </article>
               ))}
             </div>
+
           </div>
         </section>
 
         {/* 05 — Participación e incidencia */}
         <section id="participacion" className="py-20 md:py-24 scroll-mt-44">
           <div className="container max-w-4xl">
-            <span className="text-sm font-bold tracking-widest text-halu-orange">05</span>
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
-              Participación e incidencia
-            </h2>
-            <div className="mt-6 rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center">
+            <div className="acc-header">
+              <span className="text-sm font-bold tracking-widest text-halu-orange">05</span>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
+                Participación e incidencia
+              </h2>
+            </div>
+            <div className="acc-block mt-6 rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center">
               <p className="text-muted-foreground italic">
                 Contenido por completar. Compartiremos pronto cómo promovemos la
                 voz de las comunidades en escenarios de decisión y la incidencia
@@ -350,6 +358,7 @@ const NuestrasAcciones = () => {
               </p>
             </div>
           </div>
+
         </section>
       </main>
 
