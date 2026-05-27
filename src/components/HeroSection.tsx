@@ -33,6 +33,11 @@ const HeroSection = () => {
           key={i}
           src={slide.src}
           alt={slide.alt}
+          width={1824}
+          height={1216}
+          fetchPriority={i === 0 ? "high" : "low"}
+          loading={i === 0 ? "eager" : "lazy"}
+          decoding={i === 0 ? "sync" : "async"}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
             i === current ? "opacity-100" : "opacity-0"
           }`}
