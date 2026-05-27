@@ -1,9 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EnfoquesGraph from "@/components/nuestras-acciones/EnfoquesGraph";
 import AreasProgramaticasDiagram from "@/components/nuestras-acciones/AreasProgramaticasDiagram";
+
+gsap.registerPlugin(ScrollTrigger);
+
 
 const subSections = [
   { id: "horizonte", n: "01", label: "Horizonte ético" },
@@ -76,12 +81,60 @@ const lineasEstrategicas = [
 ];
 
 const NuestrasAcciones = () => {
+  const mainRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
-    // Smooth scroll para anclas internas
     document.documentElement.style.scrollBehavior = "smooth";
     return () => {
       document.documentElement.style.scrollBehavior = "";
     };
+  }, []);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".acc-header").forEach((el) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 30,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 85%" },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>(".acc-block").forEach((el) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 30,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 85%" },
+        });
+      });
+
+      gsap.from(".acc-area-card", {
+        opacity: 0,
+        y: 30,
+        duration: 0.7,
+        ease: "power2.out",
+        stagger: 0.12,
+        scrollTrigger: { trigger: "#areas", start: "top 75%" },
+      });
+
+      gsap.from(".acc-linea-card", {
+        opacity: 0,
+        y: 30,
+        duration: 0.7,
+        ease: "power2.out",
+        stagger: 0.1,
+        scrollTrigger: { trigger: "#lineas", start: "top 75%" },
+      });
+    }, mainRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -93,20 +146,55 @@ const NuestrasAcciones = () => {
       />
       <Navbar />
 
-      <main className="flex-1">
-        {/* HERO */}
-        <section className="relative overflow-hidden py-20 md:py-28 text-center bg-gradient-to-b from-primary/5 via-background to-background">
-          <div className="container max-w-3xl">
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight">
+      <main ref={mainRef} className="flex-1">
+        {/* HERO animado */}
+        <section className="relative overflow-hidden py-24 md:py-32 text-center">
+          <div
+            className="absolute inset-0 -z-10"
+            style={{
+              background:
+                "linear-gradient(120deg, hsl(var(--halu-blue-light) / 0.35), hsl(var(--background)) 40%, hsl(var(--halu-blue) / 0.18))",
+              backgroundSize: "200% 200%",
+              animation: "gradient-shift 18s ease-in-out infinite",
+            }}
+          />
+          <div
+            aria-hidden
+            className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full -z-10 opacity-50"
+            style={{
+              background: "hsl(var(--halu-blue) / 0.45)",
+              filter: "blur(90px)",
+              animation: "blob-float 22s ease-in-out infinite",
+            }}
+          />
+          <div
+            aria-hidden
+            className="absolute -bottom-32 -right-20 w-[380px] h-[380px] rounded-full -z-10 opacity-40"
+            style={{
+              background: "hsl(var(--halu-yellow) / 0.5)",
+              filter: "blur(100px)",
+              animation: "blob-float 26s ease-in-out infinite reverse",
+            }}
+          />
+
+          <div className="container max-w-3xl relative">
+            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight animate-fade-in-up">
               Nuestras Acciones
             </h1>
-            <div className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary" />
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+            <div
+              className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary animate-fade-in-up"
+              style={{ animationDelay: "0.15s" }}
+            />
+            <p
+              className="mt-6 text-lg text-muted-foreground leading-relaxed animate-fade-in-up"
+              style={{ animationDelay: "0.3s" }}
+            >
               Cinco ejes que articulan la apuesta ética, pedagógica y programática
               de la Fundación Halü en los territorios donde acompañamos.
             </p>
           </div>
         </section>
+
 
         {/* Tabs sticky */}
         <nav className="sticky top-24 z-30 bg-background/95 backdrop-blur border-y border-border">
@@ -130,7 +218,7 @@ const NuestrasAcciones = () => {
         {/* 01 — Horizonte ético */}
         <section id="horizonte" className="py-20 md:py-24 scroll-mt-44">
           <div className="container max-w-6xl">
-            <header className="mb-10 max-w-2xl">
+            <header className="acc-header mb-10 max-w-2xl">
               <span className="text-sm font-bold tracking-widest text-halu-orange">01</span>
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
                 Horizonte ético
@@ -140,6 +228,7 @@ const NuestrasAcciones = () => {
                 en cada territorio. Pulsa cada uno para conocer su definición.
               </p>
             </header>
+
             <EnfoquesGraph />
           </div>
         </section>
@@ -147,11 +236,13 @@ const NuestrasAcciones = () => {
         {/* 02 — Enfoque pedagógico */}
         <section id="pedagogico" className="py-20 md:py-24 bg-muted/40 scroll-mt-44">
           <div className="container max-w-4xl">
-            <span className="text-sm font-bold tracking-widest text-halu-orange">02</span>
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
-              Enfoque pedagógico
-            </h2>
-            <div className="mt-6 rounded-2xl bg-card border border-border p-6 md:p-10 shadow-sm">
+            <div className="acc-header">
+              <span className="text-sm font-bold tracking-widest text-halu-orange">02</span>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
+                Enfoque pedagógico
+              </h2>
+            </div>
+            <div className="acc-block mt-6 rounded-2xl bg-card border border-border p-6 md:p-10 shadow-sm transition-shadow duration-500 hover:shadow-lg">
               <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
                 En la Fundación Halü, los procesos de formación están situados en el
                 desarrollo de capacidades que buscan integrar las formas del pensar,
@@ -163,18 +254,19 @@ const NuestrasAcciones = () => {
                 la transformación de realidades individuales y colectivas.
               </p>
             </div>
-            <div className="mt-6 rounded-2xl border border-dashed border-border bg-muted/30 p-8 text-center">
+            <div className="acc-block mt-6 rounded-2xl border border-dashed border-border bg-muted/30 p-8 text-center">
               <p className="text-sm text-muted-foreground italic">
                 Mapa conceptual pendiente de cargar.
               </p>
             </div>
           </div>
+
         </section>
 
         {/* 03 — Áreas programáticas */}
         <section id="areas" className="py-20 md:py-24 scroll-mt-44">
           <div className="container max-w-6xl">
-            <header className="mb-10 max-w-2xl">
+            <header className="acc-header mb-10 max-w-2xl">
               <span className="text-sm font-bold tracking-widest text-halu-orange">03</span>
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
                 Áreas programáticas
@@ -185,7 +277,7 @@ const NuestrasAcciones = () => {
               </p>
             </header>
 
-            <div className="rounded-3xl bg-card border border-border shadow-sm p-4 md:p-8 mb-12">
+            <div className="acc-block rounded-3xl bg-card border border-border shadow-sm p-4 md:p-8 mb-12">
               <AreasProgramaticasDiagram />
             </div>
 
@@ -193,7 +285,7 @@ const NuestrasAcciones = () => {
               {areasTextos.map((a) => (
                 <article
                   key={a.titulo}
-                  className="rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow"
+                  className="acc-area-card rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow"
                 >
                   <h3 className="font-heading text-xl font-bold text-primary mb-3 uppercase tracking-wide">
                     {a.titulo}
@@ -204,13 +296,14 @@ const NuestrasAcciones = () => {
                 </article>
               ))}
             </div>
+
           </div>
         </section>
 
         {/* 04 — Líneas estratégicas */}
         <section id="lineas" className="py-20 md:py-24 bg-muted/40 scroll-mt-44">
           <div className="container max-w-6xl">
-            <header className="mb-10 max-w-2xl">
+            <header className="acc-header mb-10 max-w-2xl">
               <span className="text-sm font-bold tracking-widest text-halu-orange">04</span>
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
                 Líneas estratégicas de acción
@@ -225,7 +318,7 @@ const NuestrasAcciones = () => {
               {lineasEstrategicas.map((l) => (
                 <article
                   key={l.titulo}
-                  className="relative rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
+                  className="acc-linea-card relative rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
                 >
                   <span
                     className="absolute left-0 top-0 bottom-0 w-1.5"
@@ -244,17 +337,20 @@ const NuestrasAcciones = () => {
                 </article>
               ))}
             </div>
+
           </div>
         </section>
 
         {/* 05 — Participación e incidencia */}
         <section id="participacion" className="py-20 md:py-24 scroll-mt-44">
           <div className="container max-w-4xl">
-            <span className="text-sm font-bold tracking-widest text-halu-orange">05</span>
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
-              Participación e incidencia
-            </h2>
-            <div className="mt-6 rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center">
+            <div className="acc-header">
+              <span className="text-sm font-bold tracking-widest text-halu-orange">05</span>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
+                Participación e incidencia
+              </h2>
+            </div>
+            <div className="acc-block mt-6 rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center">
               <p className="text-muted-foreground italic">
                 Contenido por completar. Compartiremos pronto cómo promovemos la
                 voz de las comunidades en escenarios de decisión y la incidencia
@@ -262,6 +358,7 @@ const NuestrasAcciones = () => {
               </p>
             </div>
           </div>
+
         </section>
       </main>
 
