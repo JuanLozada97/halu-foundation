@@ -63,7 +63,7 @@ const NuestroEquipo = () => {
 
         {/* Imagen de equipo */}
         <section>
-          <div className="mx-auto w-full max-w-2xl">
+          <div className="mx-auto w-full max-w-4xl">
             <img
               src={equipoImg}
               alt="Manos en círculo rodeadas de personas diversas de Colombia"
