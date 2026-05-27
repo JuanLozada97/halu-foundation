@@ -81,12 +81,60 @@ const lineasEstrategicas = [
 ];
 
 const NuestrasAcciones = () => {
+  const mainRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
-    // Smooth scroll para anclas internas
     document.documentElement.style.scrollBehavior = "smooth";
     return () => {
       document.documentElement.style.scrollBehavior = "";
     };
+  }, []);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".acc-header").forEach((el) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 30,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 85%" },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>(".acc-block").forEach((el) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 30,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 85%" },
+        });
+      });
+
+      gsap.from(".acc-area-card", {
+        opacity: 0,
+        y: 30,
+        duration: 0.7,
+        ease: "power2.out",
+        stagger: 0.12,
+        scrollTrigger: { trigger: "#areas", start: "top 75%" },
+      });
+
+      gsap.from(".acc-linea-card", {
+        opacity: 0,
+        y: 30,
+        duration: 0.7,
+        ease: "power2.out",
+        stagger: 0.1,
+        scrollTrigger: { trigger: "#lineas", start: "top 75%" },
+      });
+    }, mainRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -98,20 +146,55 @@ const NuestrasAcciones = () => {
       />
       <Navbar />
 
-      <main className="flex-1">
-        {/* HERO */}
-        <section className="relative overflow-hidden py-20 md:py-28 text-center bg-gradient-to-b from-primary/5 via-background to-background">
-          <div className="container max-w-3xl">
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight">
+      <main ref={mainRef} className="flex-1">
+        {/* HERO animado */}
+        <section className="relative overflow-hidden py-24 md:py-32 text-center">
+          <div
+            className="absolute inset-0 -z-10"
+            style={{
+              background:
+                "linear-gradient(120deg, hsl(var(--halu-blue-light) / 0.35), hsl(var(--background)) 40%, hsl(var(--halu-blue) / 0.18))",
+              backgroundSize: "200% 200%",
+              animation: "gradient-shift 18s ease-in-out infinite",
+            }}
+          />
+          <div
+            aria-hidden
+            className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full -z-10 opacity-50"
+            style={{
+              background: "hsl(var(--halu-blue) / 0.45)",
+              filter: "blur(90px)",
+              animation: "blob-float 22s ease-in-out infinite",
+            }}
+          />
+          <div
+            aria-hidden
+            className="absolute -bottom-32 -right-20 w-[380px] h-[380px] rounded-full -z-10 opacity-40"
+            style={{
+              background: "hsl(var(--halu-yellow) / 0.5)",
+              filter: "blur(100px)",
+              animation: "blob-float 26s ease-in-out infinite reverse",
+            }}
+          />
+
+          <div className="container max-w-3xl relative">
+            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary leading-tight animate-fade-in-up">
               Nuestras Acciones
             </h1>
-            <div className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary" />
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+            <div
+              className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary animate-fade-in-up"
+              style={{ animationDelay: "0.15s" }}
+            />
+            <p
+              className="mt-6 text-lg text-muted-foreground leading-relaxed animate-fade-in-up"
+              style={{ animationDelay: "0.3s" }}
+            >
               Cinco ejes que articulan la apuesta ética, pedagógica y programática
               de la Fundación Halü en los territorios donde acompañamos.
             </p>
           </div>
         </section>
+
 
         {/* Tabs sticky */}
         <nav className="sticky top-24 z-30 bg-background/95 backdrop-blur border-y border-border">
