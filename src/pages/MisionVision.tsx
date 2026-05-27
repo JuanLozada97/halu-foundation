@@ -5,9 +5,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Target, Eye } from "lucide-react";
 
-const comunidadPiedra = "/src/assets/mision-vision/comunidad-piedra.webp";
-const ninasTresAbril = "/src/assets/mision-vision/ninas-tres-abril.webp";
-const proyectos002 = "/src/assets/mision-vision/equipo-territorio.webp";
+import comunidadPiedra from "@/assets/mision-vision/comunidad-piedra.webp";
+import ninasTresAbril from "@/assets/mision-vision/ninas-tres-abril.webp";
+import proyectos002 from "@/assets/mision-vision/equipo-territorio.webp";
+
 const bannerHero = "https://placehold.co/600x400";
 const mujerFiltroGuajira = "https://placehold.co/600x400";
 const yonnaGuajira = "https://placehold.co/600x400";
