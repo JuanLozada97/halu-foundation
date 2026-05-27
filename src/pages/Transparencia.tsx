@@ -70,7 +70,11 @@ const Transparencia = () => {
               Informes Anuales
             </AccordionTrigger>
             <AccordionContent>
-              <p className="text-sm text-muted-foreground px-3 py-2">Próximamente — documentos por año.</p>
+              <div className="flex flex-col">
+                {[2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017].map((y) => (
+                  <div key={y}>{docLink(String(y), `/docs/informes-anuales/Informe_Anual_${y}.pdf`)}</div>
+                ))}
+              </div>
             </AccordionContent>
           </AccordionItem>
 
