@@ -60,7 +60,7 @@ const Transparencia = () => {
             </AccordionTrigger>
             <AccordionContent>
               {docLink("RUT")}
-              {docLink("Cámara de Comercio")}
+              {docLink("Cámara de Comercio", "/docs/Camara_de_Comercio.pdf")}
             </AccordionContent>
           </AccordionItem>
 
