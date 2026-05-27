@@ -57,7 +57,7 @@ const programs = [
     description:
       "Fortalecimiento de capacidades locales para liderar la respuesta humanitaria desde las comunidades, con enfoque territorial y participativo.",
     image: ayudaImg,
-    bg: "linear-gradient(135deg, hsl(var(--halu-blue)) 0%, hsl(var(--halu-orange)) 100%)",
+    bg: "hsl(var(--halu-blue))",
     text: "#ffffff",
   },
 ];
