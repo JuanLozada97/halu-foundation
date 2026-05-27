@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Target, Eye } from "lucide-react";
@@ -59,6 +60,11 @@ const MisionVision = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="Misión y Visión | Fundación Halü"
+        description="Misión y visión de la Fundación Halü: promover el bienestar humano, la dignidad y el desarrollo comunitario con enfoque intercultural en Colombia."
+        path="/mision-vision"
+      />
       <Navbar />
 
       <main className="flex-1">

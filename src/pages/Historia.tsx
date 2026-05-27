@@ -1,4 +1,5 @@
 import { Award } from "lucide-react";
+import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import hqaiLogo from "@/assets/hqai-logo.png";
@@ -9,6 +10,11 @@ import historia3 from "@/assets/historia-3.webp";
 const Historia = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <SEO
+        title="Nuestra Historia | Fundación Halü"
+        description="Conoce la trayectoria de la Fundación Halü desde 2009: presencia en más de 20 departamentos y certificación HQAI 2025 en Suramérica."
+        path="/historia"
+      />
       <Navbar />
 
       {/* Hero */}
