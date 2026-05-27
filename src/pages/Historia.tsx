@@ -2,6 +2,9 @@ import { Award } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import hqaiLogo from "@/assets/hqai-logo.png";
+import historia1 from "@/assets/historia-1.webp";
+import historia2 from "@/assets/historia-2.webp";
+import historia3 from "@/assets/historia-3.webp";
 
 const Historia = () => {
   return (
@@ -27,8 +30,8 @@ const Historia = () => {
         </p>
 
         <img
-          src="https://placehold.co/600x400"
-          alt="Imagen ilustrativa de historia"
+          src={historia1}
+          alt="Trabajo de Halü con sistemas de filtración de agua en comunidades"
           className="w-full h-64 md:h-80 object-cover rounded-xl shadow-md"
         />
 
@@ -38,13 +41,13 @@ const Historia = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <img
-            src="https://placehold.co/600x400"
-            alt="Imagen ilustrativa de historia"
+            src={historia2}
+            alt="Espacio comunitario construido con la comunidad"
             className="w-full h-64 object-cover rounded-xl shadow-md"
           />
           <img
-            src="https://placehold.co/600x400"
-            alt="Imagen ilustrativa de historia"
+            src={historia3}
+            alt="Jornada comunitaria con familias acompañadas por la Fundación"
             className="w-full h-64 object-cover rounded-xl shadow-md"
           />
         </div>
