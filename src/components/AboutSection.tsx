@@ -1,26 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import HaluEsSection from "./HaluEsSection";
+import acompanamosImg from "@/assets/acompanamos-vidas.webp";
+import fortalecemosImg from "@/assets/fortalecemos-saberes.webp";
+import transformamosImg from "@/assets/transformamos-realidades.webp";
 
 const blocks = [
   {
     title: "Acompañamos vidas y territorios",
     text: "Desde 2009 caminamos junto a comunidades en más de 20 departamentos de Colombia. Estamos donde más se necesita: en territorios rurales, zonas de frontera y regiones afectadas por el conflicto, acompañando a miles de personas en su camino hacia una vida digna.",
-    image: "/0cb866d7-4956-4276-956c-37b0224500cd.jpg",
+    image: acompanamosImg,
     alt: "Comunidad reunida en territorio rural",
   },
   {
     title: "Fortalecemos saberes locales",
     text: "Creemos que las respuestas están en las comunidades. Por eso trabajamos de la mano con líderes y lideresas, reconociendo la diversidad étnica y cultural, fortaleciendo capacidades propias y tejiendo redes que transforman realidades desde lo local.",
-    image:
-      "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=800&q=80",
-    alt: "Personas compartiendo conocimientos en comunidad",
+    image: fortalecemosImg,
+    alt: "Huerta comunitaria con saberes locales",
   },
   {
     title: "Transformamos realidades juntos",
     text: "No llegamos con fórmulas predefinidas. Construimos con las personas modelos flexibles e inclusivos donde cada comunidad es protagonista de su propio cambio. Porque la transformación real nace del encuentro, la solidaridad y la acción colectiva.",
-    image: "/f806c465-9013-4717-bda7-7f303208cb1f.jpg",
-    alt: "Grupo de personas trabajando juntas por el cambio social",
+    image: transformamosImg,
+    alt: "Familia acompañada por el equipo de la fundación",
   },
 ];
 
