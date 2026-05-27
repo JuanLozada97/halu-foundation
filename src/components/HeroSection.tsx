@@ -1,12 +1,14 @@
 import { useState, useEffect, useCallback } from "react";
-const placeholder = "https://placehold.co/600x400";
+import carrousel1 from "@/assets/carrousel-1.webp";
+import carrousel2 from "@/assets/carrousel-2.webp";
+import carrousel3 from "@/assets/carrousel-3.webp";
+import carrousel4 from "@/assets/carrousel-4.webp";
 
 const slides = [
-  { src: placeholder, alt: "Imagen de la Fundación Halü" },
-  { src: placeholder, alt: "Imagen de la Fundación Halü" },
-  { src: placeholder, alt: "Imagen de la Fundación Halü" },
-  { src: placeholder, alt: "Imagen de la Fundación Halü" },
-  { src: placeholder, alt: "Imagen de la Fundación Halü" },
+  { src: carrousel1, alt: "Taller de Tapiz Wayuu — Comunidad Panerrakat" },
+  { src: carrousel2, alt: "Encuentro comunitario bajo el árbol" },
+  { src: carrousel3, alt: "Huerta comunitaria con plantas aromáticas" },
+  { src: carrousel4, alt: "Niños accediendo a agua limpia" },
 ];
 
 const HeroSection = () => {
