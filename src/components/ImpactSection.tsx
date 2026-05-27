@@ -318,14 +318,14 @@ const ImpactSection = () => {
       <div ref={bgLayerRef} className="absolute inset-0 z-0 pointer-events-none" />
 
       {/* Dark overlay for contrast */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-br from-[hsl(var(--halu-blue-dark))]/90 via-[#0a1e4a]/88 to-[hsl(var(--halu-blue))]/90 backdrop-blur-sm pointer-events-none" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-br from-[hsl(var(--halu-blue-dark))]/95 via-[#0a1e4a]/92 to-[hsl(var(--halu-blue))]/95 backdrop-blur-sm pointer-events-none" />
 
       {/* Header */}
-      <div className="absolute top-0 left-0 right-0 z-20 pt-10 md:pt-14 text-center px-6 pointer-events-none">
+      <div className="absolute top-0 left-0 right-0 z-20 pt-10 md:pt-14 text-center px-6 pointer-events-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
         <span className="inline-block text-xs md:text-sm font-semibold tracking-widest uppercase text-sky-300 mb-2">
           Cifras y resultados
         </span>
-        <h2 className="font-heading text-2xl md:text-4xl font-bold text-white">
+        <h2 className="font-heading text-2xl md:text-4xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]">
           Nuestro Impacto
         </h2>
       </div>
@@ -355,8 +355,8 @@ const ImpactSection = () => {
       </div>
 
       {/* Footer hint */}
-      <div className="absolute bottom-6 md:bottom-8 left-0 right-0 z-20 text-center pointer-events-none">
-        <span className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/50">
+      <div className="absolute bottom-2 md:bottom-3 left-0 right-0 z-20 text-center pointer-events-none">
+        <span className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/70 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
           Pasa el cursor sobre el círculo y desplázate para girar
         </span>
       </div>
