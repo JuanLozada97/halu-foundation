@@ -61,41 +61,17 @@ const NuestroEquipo = () => {
           </p>
         </section>
 
-        {/* Gráfico circular con lugares */}
+        {/* Imagen de equipo */}
         <section>
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-primary text-center mb-10">
-            Procedencia de nuestros equipos
-          </h2>
-
-          <div className="relative mx-auto w-full max-w-4xl aspect-square">
-            {/* Imagen circular central */}
-            <div className="absolute inset-[14%] rounded-full overflow-hidden bg-primary/5 flex items-center justify-center">
-              <img
-                src={equipoImg}
-                alt="Manos en círculo rodeadas de personas diversas de Colombia"
-                className="w-full h-full object-contain p-4"
-                width={1024}
-                height={1024}
-                loading="lazy"
-              />
-            </div>
-
-            {/* Etiquetas de lugares dispuestas en círculo */}
-            {lugares.map((lugar, i) => {
-              const angle = (i / lugares.length) * 2 * Math.PI - Math.PI / 2;
-              const radius = 48; // % desde el centro
-              const x = 50 + radius * Math.cos(angle);
-              const y = 50 + radius * Math.sin(angle);
-              return (
-                <span
-                  key={lugar}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-card border border-secondary/60 px-2.5 py-1 text-[10px] md:text-xs font-semibold text-primary shadow-sm hover:bg-secondary hover:text-halu-blue-dark transition-colors"
-                  style={{ left: `${x}%`, top: `${y}%` }}
-                >
-                  {lugar}
-                </span>
-              );
-            })}
+          <div className="mx-auto w-full max-w-2xl">
+            <img
+              src={equipoImg}
+              alt="Manos en círculo rodeadas de personas diversas de Colombia"
+              className="w-full h-auto rounded-3xl"
+              width={1024}
+              height={1024}
+              loading="lazy"
+            />
           </div>
         </section>
 
