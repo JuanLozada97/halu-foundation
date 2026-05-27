@@ -118,7 +118,16 @@ const Transparencia = () => {
               Certificaciones de Cumplimiento
             </AccordionTrigger>
             <AccordionContent>
-              {yearBlock("2024", ["Acta 028", "Art. 364 – 3", "Art. 364 – 5", "Cert. EEFF", "Cert. Exist y RL"])}
+              <div className="mb-4 last:mb-0">
+                <h4 className="font-heading font-semibold text-sm text-muted-foreground mb-1 px-3">2024</h4>
+                <div className="flex flex-col">
+                  {docLink("Acta 028", "/docs/certificaciones/2024/Acta_028.pdf")}
+                  {docLink("Art. 364 – 3", "/docs/certificaciones/2024/Articulo_364-3.pdf")}
+                  {docLink("Art. 364 – 5", "/docs/certificaciones/2024/Articulo_364-5.pdf")}
+                  {docLink("Cert. EEFF", "/docs/certificaciones/2024/Cert_EEFF.pdf")}
+                  {docLink("Cert. Exist y RL", "/docs/certificaciones/2024/Cert_Exist_RL.pdf")}
+                </div>
+              </div>
               {yearBlock("2023", ["Acta 025", "Art. 364 – 3", "Art. 364 – 5", "Cert. EEFF", "Cert. Exist y RL"])}
               {yearBlock("2022", ["Acta 023", "Art. 364 – 3", "Art. 364 – 5", "Cert. Honorarios", "Cert. Exist y RL"])}
               {yearBlock("2017", ["Art. 364"])}
