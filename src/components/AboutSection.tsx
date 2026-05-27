@@ -251,7 +251,7 @@ const AboutSection = () => {
   const active = blocks[activeIndex];
 
   return (
-    <section id="nosotros" className="bg-background">
+    <section id="nosotros" className="bg-background mt-12 md:mt-16">
       <HaluEsSection />
       {/* Encabezado emocional */}
       <div className="py-24 md:py-32 text-center">
