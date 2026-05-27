@@ -13,9 +13,10 @@ const Footer = () => (
       <div>
         <h4 className="font-heading font-bold mb-3 text-secondary">Enlaces</h4>
         <ul className="space-y-2 text-sm opacity-80">
-          <li><a href="/#inicio" className="hover:text-secondary transition-colors">Inicio</a></li>
-          <li><a href="/#nosotros" className="hover:text-secondary transition-colors">Nosotros</a></li>
-          <li><a href="/#impacto" className="hover:text-secondary transition-colors">Impacto</a></li>
+          <li><a href="/" className="hover:text-secondary transition-colors">Inicio</a></li>
+          <li><a href="/historia" className="hover:text-secondary transition-colors">Historia</a></li>
+          <li><a href="/nuestras-acciones" className="hover:text-secondary transition-colors">Nuestras Acciones</a></li>
+          <li><a href="/transparencia" className="hover:text-secondary transition-colors">Transparencia</a></li>
           <li><a href="/contacto" className="hover:text-secondary transition-colors">Contacto</a></li>
         </ul>
       </div>
