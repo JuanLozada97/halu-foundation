@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Handshake,
   HeartHandshake,
@@ -7,10 +9,12 @@ import {
   Users,
   Globe,
   ArrowRight,
-  ArrowUpRight,
   type LucideIcon,
 } from "lucide-react";
 import haluSymbol from "@/assets/halu-symbol.png";
+import { useIsMobile } from "@/hooks/use-mobile";
+
+gsap.registerPlugin(ScrollTrigger);
 
 type Item = {
   icon: LucideIcon;
@@ -114,217 +118,408 @@ const items: Item[] = [
   },
 ];
 
-const HaluEsSection = () => {
-  const [activeIndex, setActiveIndex] = useState<number>(0);
-  const active = items[activeIndex];
-
+const PilarCard = ({
+  item,
+  index,
+  isActive,
+  onClick,
+  innerRef,
+}: {
+  item: Item;
+  index: number;
+  isActive: boolean;
+  onClick?: () => void;
+  innerRef?: (el: HTMLButtonElement | null) => void;
+}) => {
+  const Icon = item.icon;
   return (
-    <section className="relative overflow-hidden bg-halu-blue-light/20 py-20 md:py-28">
-      {/* Background decorativo */}
-      <div className="pointer-events-none absolute inset-0 -z-0">
-        <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute -bottom-40 -right-24 w-[520px] h-[520px] rounded-full bg-secondary/20 blur-3xl" />
-        <svg
-          className="absolute inset-0 w-full h-full opacity-[0.04]"
-          xmlns="http://www.w3.org/2000/svg"
+    <button
+      ref={innerRef}
+      type="button"
+      onClick={onClick}
+      aria-pressed={isActive}
+      className={`group relative w-full h-full text-left rounded-2xl border bg-background p-5 flex flex-col transition-[box-shadow,border-color,transform] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+        isActive
+          ? "border-secondary shadow-2xl ring-2 ring-secondary"
+          : "border-primary/10 shadow-md hover:shadow-xl hover:border-primary/30"
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div
+          className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
+            isActive
+              ? "bg-secondary text-secondary-foreground"
+              : "bg-primary/10 text-primary"
+          }`}
         >
-          <defs>
-            <pattern
-              id="halu-grid"
-              width="32"
-              height="32"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M 32 0 L 0 0 0 32"
-                fill="none"
-                stroke="hsl(var(--primary))"
-                strokeWidth="1"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#halu-grid)" />
-        </svg>
+          <Icon size={22} />
+        </div>
+        <span className="font-mono text-[11px] font-semibold text-primary/40">
+          {String(index + 1).padStart(2, "0")}
+        </span>
       </div>
+      <h3 className="mt-4 font-heading text-base md:text-lg font-bold text-primary leading-snug">
+        {item.text}
+      </h3>
+      <div className="mt-auto pt-4 flex items-center gap-2">
+        <span
+          className={`h-1 flex-1 rounded-full transition-colors ${
+            isActive ? "bg-secondary" : "bg-primary/10"
+          }`}
+        />
+        <span
+          className={`text-[10px] font-mono uppercase tracking-wider ${
+            isActive ? "text-secondary-foreground" : "text-primary/40"
+          }`}
+        >
+          {isActive ? "Activo" : "Pilar"}
+        </span>
+      </div>
+    </button>
+  );
+};
 
-      <div className="container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
-          {/* LEFT — Identidad */}
-          <div className="lg:sticky lg:top-24">
-            <span className="inline-block text-xs font-heading font-semibold tracking-[0.18em] uppercase text-secondary-foreground bg-secondary px-3 py-1 rounded-full">
-              Quiénes somos
-            </span>
+const DetailPanel = ({
+  active,
+  activeIndex,
+}: {
+  active: Item;
+  activeIndex: number;
+}) => (
+  <div
+    key={`detail-${activeIndex}`}
+    className="max-w-5xl mx-auto bg-background rounded-3xl border border-primary/10 shadow-xl overflow-hidden animate-fade-in"
+  >
+    <div className="grid md:grid-cols-[320px_1fr]">
+      <div className="relative h-48 md:h-full overflow-hidden">
+        <img
+          src={active.image}
+          alt={active.text}
+          className="absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/10 to-transparent md:bg-gradient-to-r" />
+      </div>
+      <div className="p-6 md:p-8">
+        <div className="flex items-center gap-2 mb-3">
+          <div className="w-9 h-9 rounded-lg bg-secondary text-secondary-foreground flex items-center justify-center">
+            <active.icon size={18} />
+          </div>
+          <span className="font-mono text-xs font-semibold text-primary/50">
+            Pilar {String(activeIndex + 1).padStart(2, "0")}
+          </span>
+        </div>
+        <h3 className="font-heading text-2xl md:text-3xl font-bold text-primary leading-tight">
+          {active.text}
+        </h3>
+        <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">
+          {active.description}
+        </p>
+        <ul className="mt-5 space-y-2.5">
+          {active.details.map((d, k) => (
+            <li
+              key={k}
+              className="flex items-start gap-3 text-sm text-foreground/85 leading-relaxed"
+            >
+              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />
+              <span>{d}</span>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground bg-primary hover:bg-halu-blue-dark px-4 py-2.5 rounded-xl transition-colors"
+        >
+          Conoce más <ArrowRight size={14} />
+        </button>
+      </div>
+    </div>
+  </div>
+);
 
-            <div className="mt-8 flex items-center gap-5">
-              <div className="relative shrink-0">
-                <div className="absolute inset-0 rounded-full bg-secondary/40 blur-2xl scale-110" />
-                <div className="relative rounded-full bg-background shadow-xl p-2">
-                  <img
-                    src={haluSymbol}
-                    alt="Símbolo de la Fundación Halü"
-                    className="w-24 h-24 md:w-28 md:h-28 object-contain rounded-full"
+const BackgroundDecor = () => (
+  <div className="pointer-events-none absolute inset-0 -z-0">
+    <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-primary/10 blur-3xl" />
+    <div className="absolute -bottom-40 -right-24 w-[520px] h-[520px] rounded-full bg-secondary/20 blur-3xl" />
+    <svg
+      className="absolute inset-0 w-full h-full opacity-[0.04]"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <pattern
+          id="halu-grid"
+          width="32"
+          height="32"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M 32 0 L 0 0 0 32"
+            fill="none"
+            stroke="hsl(var(--primary))"
+            strokeWidth="1"
+          />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#halu-grid)" />
+    </svg>
+  </div>
+);
+
+const Identity = ({
+  active,
+  activeIndex,
+  align = "center",
+}: {
+  active: Item;
+  activeIndex: number;
+  align?: "center" | "left";
+}) => {
+  const isCenter = align === "center";
+  return (
+    <div className={isCenter ? "text-center" : "text-left"}>
+      <span className="inline-block text-xs font-heading font-semibold tracking-[0.18em] uppercase text-secondary-foreground bg-secondary px-3 py-1 rounded-full">
+        Quiénes somos
+      </span>
+      <div
+        className={`mt-6 flex items-center gap-4 ${
+          isCenter ? "justify-center" : ""
+        }`}
+      >
+        <div className="relative shrink-0">
+          <div className="absolute inset-0 rounded-full bg-secondary/40 blur-2xl scale-110" />
+          <div className="relative rounded-full bg-background shadow-xl p-2">
+            <img
+              src={haluSymbol}
+              alt="Símbolo de la Fundación Halü"
+              className="w-16 h-16 md:w-20 md:h-20 object-contain rounded-full"
+            />
+          </div>
+        </div>
+        <div className={isCenter ? "text-left" : ""}>
+          <p className="font-heading text-xs uppercase tracking-widest text-primary/60">
+            Fundación
+          </p>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-primary leading-none">
+            Halü es
+          </h2>
+        </div>
+      </div>
+      <div
+        className={`mt-6 relative ${
+          isCenter ? "max-w-2xl mx-auto" : "pl-6 border-l-2 border-secondary"
+        }`}
+      >
+        <p
+          key={activeIndex}
+          className="font-heading text-xl md:text-2xl font-semibold text-primary leading-snug animate-fade-in"
+        >
+          <span className="text-primary/60 font-normal">Halü es </span>
+          {active.supporting}
+        </p>
+      </div>
+      <div
+        className={`mt-6 flex items-center gap-3 text-sm text-primary/70 ${
+          isCenter ? "max-w-sm mx-auto" : ""
+        }`}
+      >
+        <span className="font-mono font-semibold">
+          {String(activeIndex + 1).padStart(2, "0")}
+          <span className="text-primary/30">
+            {" "}/ {String(items.length).padStart(2, "0")}
+          </span>
+        </span>
+        <div className="flex-1 h-px bg-primary/10" />
+        <span className="font-heading text-xs uppercase tracking-wider">
+          Pilar activo
+        </span>
+      </div>
+    </div>
+  );
+};
+
+const HaluEsSection = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = items[activeIndex];
+  const isMobile = useIsMobile();
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const cardsRef = useRef<Array<HTMLButtonElement | null>>([]);
+  const reducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // GSAP arc animation (desktop only)
+  useLayoutEffect(() => {
+    if (isMobile || reducedMotion) return;
+    const section = sectionRef.current;
+    const cards = cardsRef.current.filter(Boolean) as HTMLButtonElement[];
+    if (!section || cards.length === 0) return;
+
+    const stickyHeight = window.innerHeight * 5;
+    const totalCards = cards.length;
+    const arcAngle = Math.PI * 0.45;
+    const startAngle = Math.PI / 2 - arcAngle / 2;
+
+    const getRadius = () =>
+      window.innerWidth < 900
+        ? window.innerWidth * 6
+        : window.innerWidth * 2.2;
+
+    let lastActive = -1;
+    const positionCards = (progress = 0) => {
+      const radius = getRadius();
+      const cardSpacing = 0.16;
+      const initialOffset = -cardSpacing * (totalCards - 1);
+      const totalTravel = 1 - initialOffset;
+      const arcProgress = initialOffset + progress * totalTravel;
+
+      let bestIdx = 0;
+      let bestDist = Infinity;
+
+      cards.forEach((card, i) => {
+        const cardOffset = (totalCards - 1 - i) * cardSpacing;
+        const cardProgress = cardOffset + arcProgress;
+        const angle = startAngle + arcAngle * cardProgress;
+
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        const rotation = (angle - Math.PI / 2) * (180 / Math.PI);
+
+        gsap.set(card, {
+          x,
+          y: -y + radius,
+          rotation: -rotation,
+          transformOrigin: "center center",
+        });
+
+        const dist = Math.abs(rotation);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      });
+
+      if (bestIdx !== lastActive) {
+        lastActive = bestIdx;
+        setActiveIndex(bestIdx);
+      }
+    };
+
+    positionCards(0);
+
+    const trigger = ScrollTrigger.create({
+      trigger: section,
+      start: "top top",
+      end: `+=${stickyHeight}px`,
+      pin: true,
+      pinSpacing: true,
+      scrub: true,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => positionCards(self.progress),
+    });
+
+    const handleResize = () => positionCards(0);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      trigger.kill();
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isMobile, reducedMotion]);
+
+  // Reset cards ref when count changes
+  useEffect(() => {
+    cardsRef.current = cardsRef.current.slice(0, items.length);
+  }, []);
+
+  // ───── MOBILE / Reduced motion fallback ─────
+  if (isMobile || reducedMotion) {
+    return (
+      <section className="relative overflow-hidden bg-halu-blue-light/20 py-20 md:py-28">
+        <BackgroundDecor />
+        <div className="container relative z-10">
+          <Identity active={active} activeIndex={activeIndex} align="center" />
+
+          <div className="mt-10 -mx-4 px-4 overflow-x-auto snap-x snap-mandatory">
+            <div className="flex gap-4 pb-4">
+              {items.map((item, i) => (
+                <div
+                  key={i}
+                  className="snap-center shrink-0 w-[78vw] max-w-[300px] h-[200px]"
+                >
+                  <PilarCard
+                    item={item}
+                    index={i}
+                    isActive={activeIndex === i}
+                    onClick={() => setActiveIndex(i)}
                   />
                 </div>
-              </div>
-              <div>
-                <p className="font-heading text-sm uppercase tracking-widest text-primary/60">
-                  Fundación
-                </p>
-                <h2 className="font-heading text-4xl md:text-5xl font-bold text-primary leading-none">
-                  Halü es
-                </h2>
-                <div className="mt-3 w-14 h-1 rounded-full bg-secondary" />
-              </div>
-            </div>
-
-            <div className="mt-8 relative pl-6 border-l-2 border-secondary">
-              <p
-                key={activeIndex}
-                className="font-heading text-2xl md:text-3xl font-semibold text-primary leading-snug animate-fade-in"
-              >
-                <span className="text-primary/60 font-normal">Halü es </span>
-                {active.supporting}
-              </p>
-            </div>
-
-            <p className="mt-6 text-base text-muted-foreground leading-relaxed max-w-md">
-              Una organización colombiana que articula seis pilares para promover
-              el bienestar humano, el desarrollo sostenible y la transformación
-              social desde los territorios.
-            </p>
-
-            {/* Indicador del pilar activo */}
-            <div className="mt-8 flex items-center gap-3 text-sm text-primary/70">
-              <span className="font-mono font-semibold">
-                {String(activeIndex + 1).padStart(2, "0")}
-                <span className="text-primary/30"> / {String(items.length).padStart(2, "0")}</span>
-              </span>
-              <div className="flex-1 h-px bg-primary/10" />
-              <span className="font-heading text-xs uppercase tracking-wider">
-                Pilar activo
-              </span>
+              ))}
             </div>
           </div>
 
-          {/* RIGHT — Pilares */}
-          <div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 auto-rows-fr">
-              {items.map((item, i) => {
-                const Icon = item.icon;
-                const isActive = activeIndex === i;
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setActiveIndex(i)}
-                    aria-pressed={isActive}
-                    className={`group relative h-full text-left rounded-2xl border bg-background p-5 flex flex-col transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                      isActive
-                        ? "border-secondary shadow-xl -translate-y-1 ring-1 ring-secondary"
-                        : "border-primary/10 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-primary/30"
-                    }`}
-                  >
-                    <span
-                      className={`absolute left-0 top-5 bottom-5 w-1 rounded-r-full transition-all ${
-                        isActive ? "bg-secondary" : "bg-transparent"
-                      }`}
-                    />
-                    <div className="flex items-start justify-between gap-3">
-                      <div
-                        className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
-                          isActive
-                            ? "bg-secondary text-secondary-foreground"
-                            : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
-                        }`}
-                      >
-                        <Icon size={22} />
-                      </div>
-                      <span className="font-mono text-[11px] font-semibold text-primary/40">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <h3 className="mt-4 font-heading text-base font-bold text-primary leading-snug">
-                      {item.text}
-                    </h3>
-                    <span
-                      className={`mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider transition-colors ${
-                        isActive
-                          ? "text-secondary-foreground"
-                          : "text-primary/50 group-hover:text-primary"
-                      }`}
-                    >
-                      {isActive ? "Seleccionado" : "Ver pilar"}
-                      <ArrowUpRight
-                        size={12}
-                        className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="mt-10">
+            <DetailPanel active={active} activeIndex={activeIndex} />
           </div>
         </div>
+      </section>
+    );
+  }
 
-        {/* Detalle del pilar activo — centrado */}
+  // ───── DESKTOP — Arco con scroll ─────
+  return (
+    <>
+      <section
+        ref={sectionRef}
+        className="relative w-full h-screen overflow-hidden bg-halu-blue-light/20"
+      >
+        <BackgroundDecor />
+
+        {/* Identidad centrada */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-full max-w-2xl px-6 pointer-events-none">
+          <Identity active={active} activeIndex={activeIndex} align="center" />
+        </div>
+
+        {/* Hint scroll */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-primary/60 animate-pulse">
+          <span>Scroll</span>
+          <span className="w-8 h-px bg-primary/40" />
+        </div>
+
+        {/* Arco de cards */}
         <div
-          key={`detail-${activeIndex}`}
-          className="mt-12 max-w-5xl mx-auto bg-background rounded-3xl border border-primary/10 shadow-xl overflow-hidden animate-fade-in"
+          className="absolute left-1/2 -translate-x-1/2 z-[5]"
+          style={{
+            top: "18%",
+            width: "150vw",
+            height: "600px",
+          }}
         >
-          <div className="grid md:grid-cols-[320px_1fr]">
-            <div className="relative h-56 md:h-full overflow-hidden">
-              <img
-                src={active.image}
-                alt={active.text}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+          {items.map((item, i) => (
+            <div
+              key={i}
+              className="absolute left-1/2 top-1/2 -ml-[150px] w-[300px] h-[360px] will-change-transform"
+            >
+              <PilarCard
+                item={item}
+                index={i}
+                isActive={activeIndex === i}
+                onClick={() => setActiveIndex(i)}
+                innerRef={(el) => (cardsRef.current[i] = el)}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/10 to-transparent md:bg-gradient-to-r md:from-transparent md:to-background/0" />
-              <div className="absolute bottom-3 left-3 flex items-center gap-2 text-primary-foreground md:hidden">
-                <div className="w-8 h-8 rounded-md bg-secondary text-secondary-foreground flex items-center justify-center">
-                  <active.icon size={16} />
-                </div>
-                <span className="text-xs font-semibold">{active.text}</span>
-              </div>
             </div>
-            <div className="p-6 md:p-8">
-              <div className="hidden md:flex items-center gap-2 mb-3">
-                <div className="w-9 h-9 rounded-lg bg-secondary text-secondary-foreground flex items-center justify-center">
-                  <active.icon size={18} />
-                </div>
-                <span className="font-mono text-xs font-semibold text-primary/50">
-                  Pilar {String(activeIndex + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <h3 className="font-heading text-2xl md:text-3xl font-bold text-primary leading-tight">
-                {active.text}
-              </h3>
-              <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">
-                {active.description}
-              </p>
-
-              <ul className="mt-5 space-y-2.5">
-                {active.details.map((d, k) => (
-                  <li
-                    key={k}
-                    className="flex items-start gap-3 text-sm text-foreground/85 leading-relaxed"
-                  >
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />
-                    <span>{d}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <button
-                type="button"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground bg-primary hover:bg-halu-blue-dark px-4 py-2.5 rounded-xl transition-colors"
-              >
-                Conoce más <ArrowRight size={14} />
-              </button>
-            </div>
-          </div>
+          ))}
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Detalle del pilar activo (debajo del pin) */}
+      <section className="relative bg-halu-blue-light/20 py-16 md:py-20 overflow-hidden">
+        <BackgroundDecor />
+        <div className="container relative z-10">
+          <DetailPanel active={active} activeIndex={activeIndex} />
+        </div>
+      </section>
+    </>
   );
 };
 
