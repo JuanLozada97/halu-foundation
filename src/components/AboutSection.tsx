@@ -216,6 +216,7 @@ const AboutSection = () => {
         isWheelActive = true;
         wheelAccumulator = 0;
         handleSlideChange(direction);
+        restartAutoplay();
         setTimeout(() => {
           isWheelActive = false;
         }, 1200);
