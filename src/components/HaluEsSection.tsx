@@ -478,15 +478,15 @@ const HaluEsSection = () => {
     >
       <BackgroundDecor />
 
-      {/* Identidad centrada */}
-      <div className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-full max-w-2xl px-6 pointer-events-none">
+      {/* Identidad centrada — anclada al tercio superior */}
+      <div className="absolute top-[26%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-full max-w-2xl px-6 pointer-events-none">
         <Identity active={active} activeIndex={activeIndex} align="center" />
       </div>
 
       {/* Arco de cards */}
       <div
         className="absolute left-1/2 -translate-x-1/2 z-[5]"
-        style={{ top: "14%", width: "150vw", height: "600px" }}
+        style={{ top: "0%", width: "150vw", height: "600px" }}
       >
         {items.map((item, i) => (
           <div
