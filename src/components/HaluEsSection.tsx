@@ -308,27 +308,53 @@ const HaluEsSection = () => {
 
           {/* Panel expandible inferior */}
           {active && (
-            <div className="max-w-4xl mx-auto -mt-4 mb-4 animate-fade-in">
-              <div className="bg-background rounded-2xl border border-primary/15 shadow-lg overflow-hidden grid md:grid-cols-[200px_1fr] gap-0">
-                <img
-                  src={active.image}
-                  alt=""
-                  className="w-full h-40 md:h-full object-cover"
-                />
-                <div className="p-6">
-                  <h3 className="font-heading text-xl font-bold text-primary">
-                    {active.text}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                    {active.description}
-                  </p>
-                  <button
-                    type="button"
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary-foreground hover:bg-secondary px-3 py-2 rounded-lg transition-colors"
-                  >
-                    Conoce más <ArrowRight size={14} />
-                  </button>
+            <div className="max-w-4xl mx-auto mt-10 animate-fade-in">
+              <div className="bg-background rounded-2xl border border-primary/15 shadow-lg overflow-hidden">
+                <div className="grid md:grid-cols-[220px_1fr] gap-0">
+                  <img
+                    src={active.image}
+                    alt=""
+                    className="w-full h-44 md:h-full object-cover"
+                  />
+                  <div className="p-6">
+                    <h3 className="font-heading text-xl font-bold text-primary">
+                      {active.text}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                      {active.description}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setExpanded((v) => !v)}
+                      aria-expanded={expanded}
+                      className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary-foreground hover:bg-secondary px-3 py-2 rounded-lg transition-colors"
+                    >
+                      {expanded ? "Ocultar detalles" : "Conoce más"}
+                      <ArrowRight
+                        size={14}
+                        className={`transition-transform ${expanded ? "rotate-90" : ""}`}
+                      />
+                    </button>
+                  </div>
                 </div>
+                {expanded && (
+                  <div className="border-t border-primary/10 bg-halu-blue-light/10 p-6 animate-fade-in">
+                    <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-primary mb-3">
+                      Cómo lo vivimos
+                    </h4>
+                    <ul className="space-y-2">
+                      {active.details.map((d, i) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-3 text-sm text-foreground/85 leading-relaxed"
+                        >
+                          <span className="mt-1 w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />
+                          <span>{d}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </div>
           )}
