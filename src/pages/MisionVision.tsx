@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SEO from "@/components/SEO";
@@ -27,6 +27,23 @@ const collage = [
 const MisionVision = () => {
   const cardsRef = useRef<HTMLElement>(null);
   const collageRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [canAnimate, setCanAnimate] = useState(false);
+
+  useEffect(() => {
+    const update = () => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+      setCanAnimate(!reduce && isDesktop);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const shouldShift = canAnimate && isHovered;
+  const misionTransform = shouldShift ? "translateX(calc(100% + 2.5rem))" : "translateX(0)";
+  const visionTransform = shouldShift ? "translateX(calc(-100% - 2.5rem))" : "translateX(0)";
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -131,9 +148,16 @@ const MisionVision = () => {
             }}
           />
 
-          <div className="container max-w-6xl grid md:grid-cols-2 gap-8 md:gap-10 group">
+          <div
+            className="container max-w-6xl grid md:grid-cols-2 gap-8 md:gap-10"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+          >
             {/* Misión */}
-            <article className="mv-card rounded-3xl bg-card/80 backdrop-blur-sm border border-border shadow-sm hover:shadow-lg transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 motion-safe:md:group-hover:translate-x-[calc(100%+2.5rem)]">
+            <article
+              className="mv-card rounded-3xl bg-card/80 backdrop-blur-sm border border-border shadow-sm hover:shadow-lg transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 will-change-transform"
+              style={{ transform: misionTransform }}
+            >
               <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
                 <Target className="text-primary" size={26} />
               </div>
@@ -149,7 +173,10 @@ const MisionVision = () => {
             </article>
 
             {/* Visión */}
-            <article className="mv-card rounded-3xl bg-primary text-primary-foreground shadow-md hover:shadow-xl transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 motion-safe:md:group-hover:-translate-x-[calc(100%+2.5rem)]">
+            <article
+              className="mv-card rounded-3xl bg-primary text-primary-foreground shadow-md hover:shadow-xl transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 will-change-transform"
+              style={{ transform: visionTransform }}
+            >
               <div className="w-14 h-14 rounded-2xl bg-secondary/20 flex items-center justify-center">
                 <Eye className="text-secondary" size={26} />
               </div>
