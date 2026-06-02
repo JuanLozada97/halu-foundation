@@ -34,6 +34,8 @@ const AboutSection = () => {
   const textRef = useRef<HTMLDivElement>(null);
   const frontIndexRef = useRef(0);
   const animatingRef = useRef(false);
+  const slideChangeRef = useRef<((dir: "down" | "up") => void) | null>(null);
+  const restartAutoplayRef = useRef<(() => void) | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -181,6 +183,9 @@ const AboutSection = () => {
       stopAutoplay();
       if (!isHovering) startAutoplay();
     };
+
+    slideChangeRef.current = handleSlideChange;
+    restartAutoplayRef.current = restartAutoplay;
 
     let isHovering = false;
     const onMouseEnter = () => {
@@ -332,16 +337,31 @@ const AboutSection = () => {
                 {active.text}
               </p>
               <div className="flex gap-2 pt-2">
-                {blocks.map((_, i) => (
-                  <span
-                    key={i}
-                    className={`h-1.5 rounded-full transition-all duration-500 ${
-                      i === activeIndex
-                        ? "w-8 bg-halu-orange"
-                        : "w-3 bg-muted-foreground/30"
-                    }`}
-                  />
-                ))}
+                {blocks.map((_, i) => {
+                  const isActive = i === activeIndex;
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => {
+                        if (isActive || animatingRef.current) return;
+                        const diff =
+                          (i - activeIndex + blocks.length) % blocks.length;
+                        const dir: "down" | "up" =
+                          diff <= blocks.length / 2 ? "down" : "up";
+                        slideChangeRef.current?.(dir);
+                        restartAutoplayRef.current?.();
+                      }}
+                      aria-label={`Ir al bloque ${i + 1}`}
+                      aria-current={isActive ? "true" : undefined}
+                      className={`h-1.5 rounded-full transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-halu-orange ${
+                        isActive
+                          ? "w-8 bg-halu-orange cursor-default"
+                          : "w-3 bg-muted-foreground/30 hover:bg-muted-foreground/60 cursor-pointer"
+                      }`}
+                    />
+                  );
+                })}
               </div>
             </div>
           </div>
