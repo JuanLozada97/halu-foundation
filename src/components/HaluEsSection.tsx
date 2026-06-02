@@ -18,6 +18,7 @@ type Item = {
   description: string;
   supporting: string;
   image: string;
+  details: string[];
 };
 
 const items: Item[] = [
@@ -30,6 +31,11 @@ const items: Item[] = [
       "una organización que cree en la fuerza del trabajo conjunto y la solidaridad.",
     image:
       "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=70",
+    details: [
+      "Construimos alianzas estratégicas con organizaciones públicas, privadas y comunitarias.",
+      "Promovemos redes de cooperación de largo plazo basadas en la confianza y la corresponsabilidad.",
+      "Compartimos saberes, recursos y aprendizajes para fortalecer el tejido social.",
+    ],
   },
   {
     icon: HeartHandshake,
@@ -40,6 +46,11 @@ const items: Item[] = [
       "un equipo comprometido con el bienestar humano y la dignidad de cada persona.",
     image:
       "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=70",
+    details: [
+      "Ponemos a las personas y comunidades en el centro de cada proyecto.",
+      "Actuamos con ética, transparencia y rendición de cuentas en cada intervención.",
+      "Sostenemos relaciones de largo plazo, no acciones puntuales.",
+    ],
   },
   {
     icon: GraduationCap,
@@ -50,6 +61,11 @@ const items: Item[] = [
       "un espacio donde la educación y la comunicación se vuelven motor de transformación.",
     image:
       "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=70",
+    details: [
+      "Creamos contenidos y experiencias educativas con enfoque crítico y creativo.",
+      "Usamos la comunicación como herramienta para visibilizar realidades e inspirar acción.",
+      "Acompañamos procesos formativos con docentes, jóvenes y líderes comunitarios.",
+    ],
   },
   {
     icon: Sprout,
@@ -60,6 +76,11 @@ const items: Item[] = [
       "una apuesta por modelos de desarrollo más justos, sostenibles y humanos.",
     image:
       "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=800&q=70",
+    details: [
+      "Cuestionamos modelos extractivos y proponemos alternativas sostenibles.",
+      "Integramos perspectivas ambientales, sociales y culturales en cada propuesta.",
+      "Apostamos por economías solidarias y soluciones basadas en lo local.",
+    ],
   },
   {
     icon: Users,
@@ -70,6 +91,11 @@ const items: Item[] = [
       "una organización que celebra la diversidad y construye puentes entre saberes.",
     image:
       "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=70",
+    details: [
+      "Articulamos sectores —educación, salud, cultura, ambiente— en una sola mirada.",
+      "Reconocemos y valoramos los saberes ancestrales, comunitarios y científicos.",
+      "Garantizamos enfoques diferenciales de género, generación y diversidad.",
+    ],
   },
   {
     icon: Globe,
@@ -80,6 +106,11 @@ const items: Item[] = [
       "un puente entre las realidades locales y los grandes desafíos globales.",
     image:
       "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=70",
+    details: [
+      "Llevamos las realidades de los territorios a espacios nacionales e internacionales.",
+      "Aportamos al cumplimiento de los Objetivos de Desarrollo Sostenible.",
+      "Tendemos puentes entre comunidades, gobiernos y cooperación internacional.",
+    ],
   },
 ];
 
