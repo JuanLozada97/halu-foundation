@@ -208,25 +208,22 @@ const HaluEsSection = () => {
 
           {/* RIGHT — Pilares */}
           <div>
-            {/* Grid de pilares */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 auto-rows-fr">
               {items.map((item, i) => {
                 const Icon = item.icon;
                 const isActive = activeIndex === i;
-                const isStaggered = i % 2 === 1; // alterna verticalmente
                 return (
                   <button
                     key={i}
                     type="button"
                     onClick={() => setActiveIndex(i)}
                     aria-pressed={isActive}
-                    className={`group relative text-left rounded-2xl border bg-background p-5 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    className={`group relative h-full text-left rounded-2xl border bg-background p-5 flex flex-col transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       isActive
                         ? "border-secondary shadow-xl -translate-y-1 ring-1 ring-secondary"
                         : "border-primary/10 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-primary/30"
-                    } ${isStaggered ? "sm:mt-8" : ""}`}
+                    }`}
                   >
-                    {/* Acento activo */}
                     <span
                       className={`absolute left-0 top-5 bottom-5 w-1 rounded-r-full transition-all ${
                         isActive ? "bg-secondary" : "bg-transparent"
@@ -250,7 +247,7 @@ const HaluEsSection = () => {
                       {item.text}
                     </h3>
                     <span
-                      className={`mt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider transition-colors ${
+                      className={`mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider transition-colors ${
                         isActive
                           ? "text-secondary-foreground"
                           : "text-primary/50 group-hover:text-primary"
@@ -266,63 +263,63 @@ const HaluEsSection = () => {
                 );
               })}
             </div>
+          </div>
+        </div>
 
-            {/* Detalle del pilar activo */}
-            <div
-              key={`detail-${activeIndex}`}
-              className="mt-8 bg-background rounded-3xl border border-primary/10 shadow-xl overflow-hidden animate-fade-in"
-            >
-              <div className="grid md:grid-cols-[260px_1fr]">
-                <div className="relative h-48 md:h-full overflow-hidden">
-                  <img
-                    src={active.image}
-                    alt={active.text}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/10 to-transparent md:bg-gradient-to-r md:from-transparent md:to-background/0" />
-                  <div className="absolute bottom-3 left-3 flex items-center gap-2 text-primary-foreground md:hidden">
-                    <div className="w-8 h-8 rounded-md bg-secondary text-secondary-foreground flex items-center justify-center">
-                      <active.icon size={16} />
-                    </div>
-                    <span className="text-xs font-semibold">{active.text}</span>
-                  </div>
+        {/* Detalle del pilar activo — centrado */}
+        <div
+          key={`detail-${activeIndex}`}
+          className="mt-12 max-w-5xl mx-auto bg-background rounded-3xl border border-primary/10 shadow-xl overflow-hidden animate-fade-in"
+        >
+          <div className="grid md:grid-cols-[320px_1fr]">
+            <div className="relative h-56 md:h-full overflow-hidden">
+              <img
+                src={active.image}
+                alt={active.text}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/10 to-transparent md:bg-gradient-to-r md:from-transparent md:to-background/0" />
+              <div className="absolute bottom-3 left-3 flex items-center gap-2 text-primary-foreground md:hidden">
+                <div className="w-8 h-8 rounded-md bg-secondary text-secondary-foreground flex items-center justify-center">
+                  <active.icon size={16} />
                 </div>
-                <div className="p-6 md:p-8">
-                  <div className="hidden md:flex items-center gap-2 mb-3">
-                    <div className="w-9 h-9 rounded-lg bg-secondary text-secondary-foreground flex items-center justify-center">
-                      <active.icon size={18} />
-                    </div>
-                    <span className="font-mono text-xs font-semibold text-primary/50">
-                      Pilar {String(activeIndex + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <h3 className="font-heading text-2xl font-bold text-primary leading-tight">
-                    {active.text}
-                  </h3>
-                  <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">
-                    {active.description}
-                  </p>
-
-                  <ul className="mt-5 space-y-2.5">
-                    {active.details.map((d, k) => (
-                      <li
-                        key={k}
-                        className="flex items-start gap-3 text-sm text-foreground/85 leading-relaxed"
-                      >
-                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />
-                        <span>{d}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <button
-                    type="button"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground bg-primary hover:bg-halu-blue-dark px-4 py-2.5 rounded-xl transition-colors"
-                  >
-                    Conoce más <ArrowRight size={14} />
-                  </button>
-                </div>
+                <span className="text-xs font-semibold">{active.text}</span>
               </div>
+            </div>
+            <div className="p-6 md:p-8">
+              <div className="hidden md:flex items-center gap-2 mb-3">
+                <div className="w-9 h-9 rounded-lg bg-secondary text-secondary-foreground flex items-center justify-center">
+                  <active.icon size={18} />
+                </div>
+                <span className="font-mono text-xs font-semibold text-primary/50">
+                  Pilar {String(activeIndex + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h3 className="font-heading text-2xl md:text-3xl font-bold text-primary leading-tight">
+                {active.text}
+              </h3>
+              <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">
+                {active.description}
+              </p>
+
+              <ul className="mt-5 space-y-2.5">
+                {active.details.map((d, k) => (
+                  <li
+                    key={k}
+                    className="flex items-start gap-3 text-sm text-foreground/85 leading-relaxed"
+                  >
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                type="button"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground bg-primary hover:bg-halu-blue-dark px-4 py-2.5 rounded-xl transition-colors"
+              >
+                Conoce más <ArrowRight size={14} />
+              </button>
             </div>
           </div>
         </div>
