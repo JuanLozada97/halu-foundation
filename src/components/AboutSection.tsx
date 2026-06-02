@@ -162,12 +162,34 @@ const AboutSection = () => {
       else handleScrollUp();
     };
 
+    // Autoplay: rotate every 2s, pause on hover or manual interaction
+    let autoplayId: ReturnType<typeof setInterval> | null = null;
+    const startAutoplay = () => {
+      if (autoplayId !== null) return;
+      autoplayId = setInterval(() => {
+        if (animatingRef.current) return;
+        handleSlideChange("down");
+      }, 2000);
+    };
+    const stopAutoplay = () => {
+      if (autoplayId !== null) {
+        clearInterval(autoplayId);
+        autoplayId = null;
+      }
+    };
+    const restartAutoplay = () => {
+      stopAutoplay();
+      if (!isHovering) startAutoplay();
+    };
+
     let isHovering = false;
     const onMouseEnter = () => {
       isHovering = true;
+      stopAutoplay();
     };
     const onMouseLeave = () => {
       isHovering = false;
+      startAutoplay();
     };
 
     const isPinnedOrHover = () => {
