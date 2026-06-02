@@ -203,7 +203,7 @@ const EnfoquesArc = () => {
     const positionCards = (progress = 0) => {
       const radius = getRadius();
       const cardSpacing = 0.14;
-      const initialOffset = -cardSpacing * (totalCards - 1);
+      const initialOffset = -cardSpacing * (totalCards - 1) * 0.5;
       const totalTravel = 1 - initialOffset;
       const arcProgress = initialOffset + progress * totalTravel;
 
