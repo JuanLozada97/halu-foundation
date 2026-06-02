@@ -327,27 +327,78 @@ const NuestrasAcciones = () => {
             </header>
 
             <div className="grid md:grid-cols-2 gap-6">
-              {lineasEstrategicas.map((l) => (
-                <article
-                  key={l.titulo}
-                  className="acc-linea-card relative rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
-                >
-                  <span
-                    className="absolute left-0 top-0 bottom-0 w-1.5"
-                    style={{ backgroundColor: l.color }}
-                    aria-hidden
-                  />
-                  <h3
-                    className="font-heading text-lg md:text-xl font-bold mb-3 uppercase tracking-wide pl-3"
-                    style={{ color: l.color }}
+              {lineasEstrategicas.map((l, idx) => {
+                if (idx === 0) {
+                  return (
+                    <article
+                      key={l.titulo}
+                      className="acc-linea-card relative rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden min-h-[260px]"
+                    >
+                      <span
+                        className="absolute left-0 top-0 bottom-0 w-1.5"
+                        style={{ backgroundColor: l.color }}
+                        aria-hidden
+                      />
+                      <h3
+                        className="font-heading text-lg md:text-xl font-bold mb-3 uppercase tracking-wide pl-3"
+                        style={{ color: l.color }}
+                      >
+                        {l.titulo}
+                      </h3>
+                      <p className="text-muted-foreground leading-relaxed text-sm md:text-base pl-3">
+                        {l.texto}
+                      </p>
+                    </article>
+                  );
+                }
+
+                return (
+                  <div
+                    key={l.titulo}
+                    tabIndex={0}
+                    className="acc-linea-card group relative min-h-[260px] outline-none [perspective:1200px] focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
                   >
-                    {l.titulo}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed text-sm md:text-base pl-3">
-                    {l.texto}
-                  </p>
-                </article>
-              ))}
+                    <div className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)]">
+                      {/* Front */}
+                      <article
+                        className="absolute inset-0 rounded-2xl bg-card border border-border shadow-sm overflow-hidden flex items-center justify-center text-center p-6 md:p-8 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]"
+                      >
+                        <span
+                          className="absolute left-0 top-0 bottom-0 w-1.5"
+                          style={{ backgroundColor: l.color }}
+                          aria-hidden
+                        />
+                        <h3
+                          className="font-heading text-xl md:text-2xl font-bold uppercase tracking-wide"
+                          style={{ color: l.color }}
+                        >
+                          {l.titulo}
+                        </h3>
+                      </article>
+
+                      {/* Back */}
+                      <article
+                        className="absolute inset-0 rounded-2xl bg-card border border-border shadow-md overflow-hidden p-6 md:p-8 [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)]"
+                      >
+                        <span
+                          className="absolute left-0 top-0 bottom-0 w-1.5"
+                          style={{ backgroundColor: l.color }}
+                          aria-hidden
+                        />
+                        <h3
+                          className="font-heading text-lg md:text-xl font-bold mb-3 uppercase tracking-wide pl-3"
+                          style={{ color: l.color }}
+                        >
+                          {l.titulo}
+                        </h3>
+                        <p className="text-muted-foreground leading-relaxed text-sm md:text-base pl-3">
+                          {l.texto}
+                        </p>
+                      </article>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
           </div>
