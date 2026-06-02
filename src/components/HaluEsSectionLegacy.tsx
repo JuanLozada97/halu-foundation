@@ -114,7 +114,7 @@ const items: Item[] = [
   },
 ];
 
-const HaluEsSection = () => {
+const HaluEsSectionLegacy = () => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(false);
 
@@ -476,4 +476,4 @@ const HaluEsSection = () => {
   );
 };
 
-export default HaluEsSection;
+export default HaluEsSectionLegacy;
