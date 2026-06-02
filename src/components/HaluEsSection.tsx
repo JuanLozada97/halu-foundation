@@ -434,10 +434,29 @@ const HaluEsSection = () => {
                       </p>
                       <button
                         type="button"
+                        onClick={() => setExpanded((v) => !v)}
+                        aria-expanded={expanded}
                         className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary"
                       >
-                        Conoce más <ArrowRight size={14} />
+                        {expanded ? "Ocultar detalles" : "Conoce más"}
+                        <ArrowRight
+                          size={14}
+                          className={`transition-transform ${expanded ? "rotate-90" : ""}`}
+                        />
                       </button>
+                      {expanded && (
+                        <ul className="mt-3 space-y-2 animate-fade-in">
+                          {item.details.map((d, k) => (
+                            <li
+                              key={k}
+                              className="flex items-start gap-2 text-sm text-foreground/85 leading-relaxed"
+                            >
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-secondary shrink-0" />
+                              <span>{d}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   )}
                 </div>
