@@ -268,18 +268,21 @@ const HaluEsSection = () => {
                         </span>
                       </div>
 
-                      {/* Back */}
+                      {/* Back - imagen */}
                       <div
-                        className="absolute inset-0 bg-primary text-primary-foreground rounded-2xl shadow-xl p-4 flex flex-col gap-2 overflow-hidden"
+                        className="absolute inset-0 rounded-2xl shadow-xl overflow-hidden"
                         style={{
                           backfaceVisibility: "hidden",
                           transform: "rotateY(180deg)",
                         }}
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="w-9 h-9 rounded-lg bg-secondary text-secondary-foreground flex items-center justify-center shrink-0">
-                            <Icon size={18} />
-                          </div>
+                        <img
+                          src={item.image}
+                          alt={item.text}
+                          className="absolute inset-0 w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/30 to-transparent" />
+                        <div className="absolute top-2 right-2">
                           <span
                             role="button"
                             aria-label="Cerrar"
@@ -287,17 +290,21 @@ const HaluEsSection = () => {
                               e.stopPropagation();
                               setActiveIndex(null);
                             }}
-                            className="text-primary-foreground/70 hover:text-secondary transition-colors"
+                            className="flex items-center justify-center w-7 h-7 rounded-full bg-background/90 text-primary hover:bg-secondary hover:text-secondary-foreground transition-colors"
                           >
-                            <X size={16} />
+                            <X size={14} />
                           </span>
                         </div>
-                        <p className="text-[12px] leading-snug text-primary-foreground/90 line-clamp-4">
-                          {item.description}
-                        </p>
-                        <span className="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-secondary">
-                          Conoce más <ArrowRight size={12} />
-                        </span>
+                        <div className="absolute bottom-0 left-0 right-0 p-3">
+                          <div className="flex items-center gap-2 text-primary-foreground">
+                            <div className="w-7 h-7 rounded-md bg-secondary text-secondary-foreground flex items-center justify-center shrink-0">
+                              <Icon size={14} />
+                            </div>
+                            <p className="text-xs font-semibold leading-tight">
+                              {item.text}
+                            </p>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </button>
