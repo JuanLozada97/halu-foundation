@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EnfoquesArc from "@/components/nuestras-acciones/EnfoquesArc";
 import AreasProgramaticasDiagram from "@/components/nuestras-acciones/AreasProgramaticasDiagram";
+import enfoquesImage from "@/assets/enfoques.jpeg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -228,6 +229,17 @@ const NuestrasAcciones = () => {
                 en cada territorio. Desplázate para recorrer cada uno.
               </p>
             </header>
+          </div>
+
+          <div className="container max-w-4xl pb-12 md:pb-16">
+            <div className="rounded-3xl overflow-hidden border border-border shadow-sm bg-card">
+              <img
+                src={enfoquesImage}
+                alt="Diagrama de los enfoques de la Fundación Halü"
+                className="w-full h-auto object-contain"
+                loading="lazy"
+              />
+            </div>
           </div>
 
           <EnfoquesArc />
