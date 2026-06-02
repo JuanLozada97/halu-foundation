@@ -1,21 +1,25 @@
-## Animación de intercambio en hover — Misión y Visión
+## Arreglar animación de intercambio Misión ↔ Visión
 
-En `src/pages/MisionVision.tsx`, sección de las dos cards (Misión a la izquierda, Visión a la derecha):
+**Problema actual:** Las clases `motion-safe:md:group-hover:translate-x-[calc(100%+2.5rem)]` no están funcionando: Tailwind JIT no compila bien el `calc()` con `+` dentro de un arbitrary value combinado con varios variants apilados (`motion-safe:md:group-hover:`), por lo que el efecto no se aplica (o se ve raro).
 
-### Comportamiento
-- Al pasar el mouse sobre **cualquiera** de las dos cards, ambas se deslizan horizontalmente intercambiando posiciones: la izquierda viaja a la derecha y la derecha a la izquierda.
-- Al sacar el mouse, vuelven suavemente a su posición original.
-- En mobile (`md:` y abajo) el efecto se desactiva (las cards quedan apiladas como ahora, sin movimiento) para no romper la usabilidad táctil.
-- Respeta `prefers-reduced-motion`: si está activo, no hay desplazamiento.
+**Solución:** Reemplazar el approach 100% Tailwind por uno con estado React + `style` inline, que es más robusto y predecible.
 
-### Implementación técnica
-- Envolver las dos `<article>` en un contenedor `group` que detecta el hover global.
-- A cada card aplicar `transition-transform duration-700 ease-in-out`.
-- Card Misión (izquierda): `md:group-hover:translate-x-[calc(100%+2.5rem)]` (el `2.5rem` corresponde al `gap-10` del grid).
-- Card Visión (derecha): `md:group-hover:-translate-x-[calc(100%+2.5rem)]`.
-- Mantener `z-index` neutro para que no se solapen visualmente durante el viaje (se cruzan en el centro, lo cual aporta el dinamismo deseado); opcionalmente añadir un ligero `scale-[0.98]` durante el cruce para suavizar.
-- Conservar los colores, tipografías, tamaños, sombras y el `mv-card` con su animación de entrada GSAP existente.
+### Cambios en `src/pages/MisionVision.tsx`
+
+1. Añadir `useState` para `isHovered` en el componente.
+2. El contenedor del grid (`div.container...grid`) recibe `onMouseEnter` / `onMouseLeave` que actualizan el estado. Se elimina `group`.
+3. Detectar `prefers-reduced-motion` y desktop (`md` ≥ 768px) con un pequeño hook/efecto, para no animar en mobile ni si el usuario lo desactiva.
+4. Cada `<article>` recibe:
+   - `className`: se quitan las clases `motion-safe:md:group-hover:translate-x-...`. Se deja `transition-transform duration-700 ease-in-out` (junto con shadow/colors).
+   - `style={{ transform: shouldAnimate && isHovered ? 'translateX(<sign>calc(100% + 2.5rem))' : 'translateX(0)' }}`
+     - Misión: signo `+`
+     - Visión: signo `-`
+
+### Resultado esperado
+- En desktop, al pasar el mouse por cualquiera de las dos cards (o por el contenedor), Misión se desliza a la derecha y Visión a la izquierda, cruzándose suavemente en 700ms.
+- Al sacar el mouse vuelven a su sitio.
+- En mobile y con `prefers-reduced-motion`, no hay desplazamiento.
+- Se conservan colores, tipografías, sombras, íconos y la animación de entrada GSAP (`mv-card`).
 
 ### Alcance
-- Solo cambios visuales/CSS en `src/pages/MisionVision.tsx`.
-- No se toca contenido, estructura de íconos, ni el resto de la página (hero, collage).
+Solo `src/pages/MisionVision.tsx`. No se toca el resto de la página ni otros componentes.
