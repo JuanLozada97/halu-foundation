@@ -116,6 +116,7 @@ const items: Item[] = [
 
 const HaluEsSection = () => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
 
   const positions = [
     { x: 30, y: 13 },
