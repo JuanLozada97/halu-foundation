@@ -249,6 +249,7 @@ const AboutSection = () => {
         if (atEndDown || atEndUp) return;
         isTouchActive = true;
         handleSlideChange(direction);
+        restartAutoplay();
         setTimeout(() => {
           isTouchActive = false;
         }, 1200);
@@ -261,7 +262,10 @@ const AboutSection = () => {
     container.addEventListener("mouseenter", onMouseEnter);
     container.addEventListener("mouseleave", onMouseLeave);
 
+    startAutoplay();
+
     return () => {
+      stopAutoplay();
       container.removeEventListener("wheel", onWheel);
       container.removeEventListener("touchstart", onTouchStart);
       container.removeEventListener("touchend", onTouchEnd);
