@@ -162,12 +162,34 @@ const AboutSection = () => {
       else handleScrollUp();
     };
 
+    // Autoplay: rotate every 2s, pause on hover or manual interaction
+    let autoplayId: ReturnType<typeof setInterval> | null = null;
+    const startAutoplay = () => {
+      if (autoplayId !== null) return;
+      autoplayId = setInterval(() => {
+        if (animatingRef.current) return;
+        handleSlideChange("down");
+      }, 2000);
+    };
+    const stopAutoplay = () => {
+      if (autoplayId !== null) {
+        clearInterval(autoplayId);
+        autoplayId = null;
+      }
+    };
+    const restartAutoplay = () => {
+      stopAutoplay();
+      if (!isHovering) startAutoplay();
+    };
+
     let isHovering = false;
     const onMouseEnter = () => {
       isHovering = true;
+      stopAutoplay();
     };
     const onMouseLeave = () => {
       isHovering = false;
+      startAutoplay();
     };
 
     const isPinnedOrHover = () => {
@@ -194,6 +216,7 @@ const AboutSection = () => {
         isWheelActive = true;
         wheelAccumulator = 0;
         handleSlideChange(direction);
+        restartAutoplay();
         setTimeout(() => {
           isWheelActive = false;
         }, 1200);
@@ -226,6 +249,7 @@ const AboutSection = () => {
         if (atEndDown || atEndUp) return;
         isTouchActive = true;
         handleSlideChange(direction);
+        restartAutoplay();
         setTimeout(() => {
           isTouchActive = false;
         }, 1200);
@@ -238,7 +262,10 @@ const AboutSection = () => {
     container.addEventListener("mouseenter", onMouseEnter);
     container.addEventListener("mouseleave", onMouseLeave);
 
+    startAutoplay();
+
     return () => {
+      stopAutoplay();
       container.removeEventListener("wheel", onWheel);
       container.removeEventListener("touchstart", onTouchStart);
       container.removeEventListener("touchend", onTouchEnd);
