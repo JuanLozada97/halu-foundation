@@ -131,9 +131,9 @@ const MisionVision = () => {
             }}
           />
 
-          <div className="container max-w-6xl grid md:grid-cols-2 gap-8 md:gap-10">
+          <div className="container max-w-6xl grid md:grid-cols-2 gap-8 md:gap-10 group">
             {/* Misión */}
-            <article className="mv-card rounded-3xl bg-card/80 backdrop-blur-sm border border-border shadow-sm hover:shadow-lg transition-shadow duration-500 p-8 md:p-10 flex flex-col gap-5">
+            <article className="mv-card rounded-3xl bg-card/80 backdrop-blur-sm border border-border shadow-sm hover:shadow-lg transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 motion-safe:md:group-hover:translate-x-[calc(100%+2.5rem)]">
               <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
                 <Target className="text-primary" size={26} />
               </div>
@@ -149,7 +149,7 @@ const MisionVision = () => {
             </article>
 
             {/* Visión */}
-            <article className="mv-card rounded-3xl bg-primary text-primary-foreground shadow-md hover:shadow-xl transition-shadow duration-500 p-8 md:p-10 flex flex-col gap-5">
+            <article className="mv-card rounded-3xl bg-primary text-primary-foreground shadow-md hover:shadow-xl transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 motion-safe:md:group-hover:-translate-x-[calc(100%+2.5rem)]">
               <div className="w-14 h-14 rounded-2xl bg-secondary/20 flex items-center justify-center">
                 <Eye className="text-secondary" size={26} />
               </div>
