@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import HaluEsSection from "./HaluEsSection";
+import HaluEsSection from "./HaluEsSectionLegacy";
 import acompanamosImg from "@/assets/acompanamos-vidas.webp";
 import fortalecemosImg from "@/assets/fortalecemos-saberes.webp";
 import transformamosImg from "@/assets/transformamos-realidades.webp";
