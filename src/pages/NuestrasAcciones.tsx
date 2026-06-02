@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import EnfoquesGraph from "@/components/nuestras-acciones/EnfoquesGraph";
+import EnfoquesArc from "@/components/nuestras-acciones/EnfoquesArc";
 import AreasProgramaticasDiagram from "@/components/nuestras-acciones/AreasProgramaticasDiagram";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -216,21 +216,21 @@ const NuestrasAcciones = () => {
         </nav>
 
         {/* 01 — Horizonte ético */}
-        <section id="horizonte" className="py-20 md:py-24 scroll-mt-44">
-          <div className="container max-w-6xl">
-            <header className="acc-header mb-10 max-w-2xl">
+        <section id="horizonte" className="scroll-mt-44">
+          <div className="container max-w-6xl pt-20 md:pt-24 pb-10">
+            <header className="acc-header max-w-2xl">
               <span className="text-sm font-bold tracking-widest text-halu-orange">01</span>
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
                 Horizonte ético
               </h2>
               <p className="mt-4 text-muted-foreground leading-relaxed">
                 Los enfoques que orientan nuestra forma de pensar, decidir y actuar
-                en cada territorio. Pulsa cada uno para conocer su definición.
+                en cada territorio. Desplázate para recorrer cada uno.
               </p>
             </header>
-
-            <EnfoquesGraph />
           </div>
+
+          <EnfoquesArc />
         </section>
 
         {/* 02 — Enfoque pedagógico */}
