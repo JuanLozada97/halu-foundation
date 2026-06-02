@@ -332,7 +332,7 @@ const NuestrasAcciones = () => {
                   return (
                     <article
                       key={l.titulo}
-                      className="acc-linea-card relative rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden min-h-[260px]"
+                      className="acc-linea-card relative rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden min-h-[380px]"
                     >
                       <span
                         className="absolute left-0 top-0 bottom-0 w-1.5"
@@ -356,7 +356,7 @@ const NuestrasAcciones = () => {
                   <div
                     key={l.titulo}
                     tabIndex={0}
-                    className="acc-linea-card group relative min-h-[260px] outline-none [perspective:1200px] focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
+                    className="acc-linea-card group relative min-h-[380px] outline-none [perspective:1200px] focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
                   >
                     <div className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)]">
                       {/* Front */}
