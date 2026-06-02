@@ -1,56 +1,71 @@
-# Animaciones consistentes en Historia, Nuestro Equipo y Nuestras Acciones
+## Rediseño "Halü es" — Pilares en arco con scroll
 
-Objetivo: aplicar el mismo lenguaje de animación que tiene `MisionVision.tsx` a las páginas Historia, Nuestro Equipo y Nuestras Acciones, manteniendo el contenido y estructura actuales.
+Adaptaremos el concepto del componente `Team` (arco de cartas animado con GSAP + ScrollTrigger pin) a la sección **"Halü es"**, manteniendo el contenido actual (6 pilares, Halü logo, paleta azul/amarillo) e integrándolo con la identidad de la fundación.
 
-## Lenguaje de animación a replicar (de Misión y Visión)
+### Concepto visual
 
-1. **Hero animado** con fondo en gradiente (`gradient-shift`) y dos blobs flotantes (`blob-float`) detrás del título.
-2. **Título, divisor y subtítulo** con `animate-fade-in-up` y delays escalonados (0s / 0.15s / 0.3s).
-3. **Bloques de contenido** (tarjetas / imágenes / secciones) con GSAP + ScrollTrigger: `opacity 0 → 1`, `y: 30-40 → 0`, `stagger` y `ease: power2/3.out` al entrar en el viewport.
-4. **Respeto a `prefers-reduced-motion`**: si está activo, no se ejecuta GSAP.
-5. **Hover suave** en imágenes/tarjetas: `transition-shadow duration-500` y `group-hover:scale-110` en imágenes.
+```text
+       ╭───────────────────────────────╮
+       │   QUIÉNES SOMOS · Halü es     │
+       │                               │
+       │     [ logo Halü centrado ]    │
+       │   "Halü es {frase activa}"    │
+       │                               │
+       │   ◜ ◜ ◜ [card] ◝ ◝ ◝         │  ← arco de 6 cards
+       │       que rota con scroll     │
+       ╰───────────────────────────────╯
+   01 / 06 · Pilar activo        scroll ↓
+```
 
-## Cambios por página
+- Sección con `position: relative`, altura `100svh`, fondo `bg-halu-blue-light/20` + blobs y grid sutil (se reutilizan los actuales).
+- Logo Halü + título "Halü es" + frase dinámica (`active.supporting`) **centrados** en el medio de la sección.
+- Las 6 cards de pilares se distribuyen en un arco inferior y se deslizan horizontalmente a medida que el usuario hace scroll (sección "pinneada" durante ~5–7 viewports).
+- Cada card mantiene el estilo institucional actual: fondo blanco, borde sutil, número monoespaciado, ícono Lucide en chip azul, título del pilar. Hover: leve saturación de imagen + lift.
+- La card más cercana al centro del arco se considera "activa": se resalta con `ring-secondary` + chip amarillo, y actualiza la frase dinámica y un panel de detalle debajo (descripción + lista "Cómo lo vivimos" + CTA "Conoce más").
 
-### 1. `src/pages/Historia.tsx`
-- Reemplazar el hero plano `bg-halu-blue-dark` por el mismo patrón animado (gradiente + 2 blobs + título con fade-in-up escalonado). Mantener los textos actuales ("Nuestra Historia" / "Sueños y Aspiraciones").
-- Envolver los párrafos y las 3 imágenes (`historia1`, `historia2`, `historia3`) en un `ref` y animarlos con GSAP (`.hist-block` con stagger al hacer scroll).
-- Animar el recuadro HQAI con el mismo fade+slide al entrar al viewport.
-- Añadir `group` + `group-hover:scale-110` con `overflow-hidden rounded-xl` a las imágenes para el hover suave.
+### Comportamiento de scroll (desktop)
 
-### 2. `src/pages/NuestroEquipo.tsx`
-- Reemplazar el hero plano por el mismo hero animado (gradiente + blobs + título fade-in-up escalonado).
-- Animar con GSAP:
-  - Párrafo introductorio: fade-in-up al scroll.
-  - Imagen del equipo: fade + ligero scale (igual que collage de MV).
-  - Tarjeta gradiente de "características": fade-up del contenedor, y `stagger` en cada `<li>` (`.equipo-item`).
-- Quitar el `useEffect` manual que escribe `document.title` y `meta description` (ya lo hace `<SEO />`), reemplazándolo por el `useEffect` de GSAP con `gsap.context` y cleanup.
+1. Al llegar la sección al top, se hace `pin` con `ScrollTrigger` por `window.innerHeight * 6`.
+2. `scrub: true` mapea el progreso (0 → 1) a la posición angular de las cards en el arco (mismo cálculo que el ejemplo: `arcAngle = Math.PI * 0.4`, `radius` dependiente del ancho).
+3. En cada `onUpdate` se calcula qué card está más cerca del centro del arco y se setea `activeIndex` (con throttle por igualdad para no re-renderizar de más).
+4. El panel inferior de detalle hace `animate-fade-in` cuando cambia `activeIndex`.
 
-### 3. `src/pages/NuestrasAcciones.tsx`
-- Reemplazar el hero actual (`bg-gradient-to-b from-primary/5 ...`) por el mismo hero animado de MV (gradiente animado + blobs + título/divisor/subtítulo con `animate-fade-in-up` escalonado). Conservar el texto actual.
-- Añadir GSAP + ScrollTrigger para animar al entrar al viewport:
-  - Encabezados de cada sección (01–05): fade-up.
-  - Tarjetas de Áreas programáticas (`article` dentro de `#areas`): stagger fade-up (`.acc-area-card`).
-  - Tarjetas de Líneas estratégicas (`article` dentro de `#lineas`): stagger fade-up (`.acc-linea-card`).
-  - Bloque del enfoque pedagógico y bloque de participación: fade-up.
-- Conservar la barra sticky de tabs y los diagramas existentes sin cambios.
+### Comportamiento responsive (mobile, <900px)
 
-## Detalles técnicos
+- Se desactiva el pin/arco. En su lugar:
+  - Logo + título + intro arriba.
+  - Carrusel horizontal con `snap-x snap-mandatory` y las 6 cards (misma estética).
+  - Al hacer tap en una card, se selecciona y se muestra el detalle debajo (igual que hoy).
+- Se usa `useIsMobile()` para condicionar el efecto GSAP.
 
-- Importar en cada página:
-  ```ts
-  import { useEffect, useRef } from "react";
-  import { gsap } from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  gsap.registerPlugin(ScrollTrigger);
-  ```
-- Patrón GSAP idéntico al de MV: usar `gsap.context(() => { ... }, rootRef)` y `return () => ctx.revert()` para cleanup.
-- Comprobar `prefers-reduced-motion` y salir temprano si aplica.
-- No tocar lógica de datos, rutas, SEO ni los componentes `EnfoquesGraph` / `AreasProgramaticasDiagram`.
-- No introducir nuevas dependencias (GSAP y ScrollTrigger ya se usan en MV).
-- Mantener tokens semánticos (`primary`, `secondary`, `halu-blue`, etc.) — no colores hardcodeados.
+### Accesibilidad y motion
 
-## Fuera de alcance
-- Cambios de copy.
-- Rediseño de secciones o nueva estructura.
-- Animaciones en Contacto, Valores, Transparencia o Home.
+- Respetar `prefers-reduced-motion`: si el usuario lo prefiere, se renderiza el layout actual (grid 2 columnas + detalle centrado) sin pin ni animación de arco.
+- Cards son `<button>` con `aria-pressed` y foco visible (`focus-visible:ring-primary`).
+- Imágenes con `alt` descriptivo y `loading="lazy"`.
+
+### Cambios de archivos
+
+- **Editar** `src/components/HaluEsSection.tsx`:
+  - Mantener el array `items` (sin cambios de contenido).
+  - Reemplazar el layout actual (grid sticky + panel) por la nueva estructura: header centrado + contenedor de arco + panel de detalle.
+  - Añadir `useLayoutEffect` con `gsap.registerPlugin(ScrollTrigger)` y `positionCards(progress)` adaptado (origen del arco en la parte inferior para que las cards "asomen" desde abajo hacia el centro).
+  - Cleanup correcto (`trigger.kill()`, `removeEventListener`).
+- **No tocar** ningún otro componente ni `AboutSection.tsx` (`HaluEsSection` ya está montado dentro de él).
+- `HaluEsSectionLegacy.tsx` se conserva como fallback (ya existe).
+- `gsap` ya es dependencia del proyecto (usada en `NuestroEquipo.tsx`), no se instala nada nuevo.
+
+### Detalles técnicos (resumen)
+
+- Hook: `useIsMobile()` para bifurcar la rama móvil/desktop.
+- Estado: `const [activeIndex, setActiveIndex] = useState(0)` actualizado tanto por scroll (desktop) como por tap (mobile).
+- GSAP: `ScrollTrigger.create({ trigger, start: "top top", end: "+=600%", pin: true, scrub: true, onUpdate })`.
+- Cálculo del activo: `Math.round(progress * (items.length - 1))`.
+- Tokens del design system: `text-primary`, `bg-secondary`, `border-primary/10`, `bg-halu-blue-light/20`, `font-heading`, `font-mono` (sin colores hardcoded).
+- Tipografías y estilo de chips/numeración se mantienen iguales al diseño actual para preservar identidad.
+
+### Validación
+
+- Verificar en preview a 1783px (actual) que el pin funciona y las cards recorren el arco suavemente.
+- Verificar en <900px que aparece el carrusel y desaparece el pin.
+- Verificar que `prefers-reduced-motion` cae al fallback estático.
