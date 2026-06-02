@@ -418,6 +418,9 @@ const HaluEsSection = () => {
       onUpdate: (self) => positionCards(self.progress),
     });
 
+    // Refresh tras montar para evitar offsets fantasma al liberar el pin
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+
     const handleResize = () => positionCards(0);
     window.addEventListener("resize", handleResize);
 
@@ -466,60 +469,86 @@ const HaluEsSection = () => {
     );
   }
 
-  // ───── DESKTOP — Arco con scroll ─────
+  // ───── DESKTOP — Arco con scroll (single section, pin se libera limpio) ─────
+  const Icon = active.icon;
   return (
-    <>
-      <section
-        ref={sectionRef}
-        className="relative w-full h-screen overflow-hidden bg-halu-blue-light/20"
+    <section
+      ref={sectionRef}
+      className="relative w-full h-screen overflow-hidden bg-halu-blue-light/20"
+    >
+      <BackgroundDecor />
+
+      {/* Identidad centrada */}
+      <div className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-full max-w-2xl px-6 pointer-events-none">
+        <Identity active={active} activeIndex={activeIndex} align="center" />
+      </div>
+
+      {/* Arco de cards */}
+      <div
+        className="absolute left-1/2 -translate-x-1/2 z-[5]"
+        style={{ top: "14%", width: "150vw", height: "600px" }}
       >
-        <BackgroundDecor />
+        {items.map((item, i) => (
+          <div
+            key={i}
+            className="absolute left-1/2 top-1/2 -ml-[150px] w-[300px] h-[360px] will-change-transform"
+          >
+            <PilarCard
+              item={item}
+              index={i}
+              isActive={activeIndex === i}
+              onClick={() => setActiveIndex(i)}
+              innerRef={(el) => (cardsRef.current[i] = el)}
+            />
+          </div>
+        ))}
+      </div>
 
-        {/* Identidad centrada */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-full max-w-2xl px-6 pointer-events-none">
-          <Identity active={active} activeIndex={activeIndex} align="center" />
-        </div>
-
-        {/* Hint scroll */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-primary/60 animate-pulse">
-          <span>Scroll</span>
-          <span className="w-8 h-px bg-primary/40" />
-        </div>
-
-        {/* Arco de cards */}
+      {/* Panel compacto del pilar activo (dentro del pin) */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 w-[min(92vw,720px)] px-4">
         <div
-          className="absolute left-1/2 -translate-x-1/2 z-[5]"
-          style={{
-            top: "18%",
-            width: "150vw",
-            height: "600px",
-          }}
+          key={`compact-${activeIndex}`}
+          className="flex items-center gap-4 bg-background/95 backdrop-blur-sm border border-primary/10 shadow-xl rounded-2xl p-3 md:p-4 animate-fade-in"
         >
-          {items.map((item, i) => (
-            <div
-              key={i}
-              className="absolute left-1/2 top-1/2 -ml-[150px] w-[300px] h-[360px] will-change-transform"
-            >
-              <PilarCard
-                item={item}
-                index={i}
-                isActive={activeIndex === i}
-                onClick={() => setActiveIndex(i)}
-                innerRef={(el) => (cardsRef.current[i] = el)}
-              />
+          <div className="relative w-20 h-20 md:w-24 md:h-24 shrink-0 rounded-xl overflow-hidden">
+            <img
+              src={active.image}
+              alt={active.text}
+              className="absolute inset-0 w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
+            <div className="absolute bottom-1 left-1 w-7 h-7 rounded-md bg-secondary text-secondary-foreground flex items-center justify-center">
+              <Icon size={14} />
             </div>
-          ))}
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[11px] font-semibold text-primary/50">
+                Pilar {String(activeIndex + 1).padStart(2, "0")}
+              </span>
+              <span className="h-px flex-1 bg-primary/10" />
+              <span className="hidden md:inline text-[10px] font-mono uppercase tracking-widest text-primary/40">
+                Scroll
+              </span>
+            </div>
+            <h4 className="mt-1 font-heading text-sm md:text-base font-bold text-primary leading-snug truncate">
+              {active.text}
+            </h4>
+            <p className="hidden md:block text-xs text-muted-foreground leading-snug line-clamp-1">
+              {active.description}
+            </p>
+          </div>
+          <button
+            type="button"
+            className="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-foreground bg-primary hover:bg-halu-blue-dark px-3 py-2 rounded-lg transition-colors"
+          >
+            <span className="hidden sm:inline">Conoce más</span>
+            <ArrowRight size={14} />
+          </button>
         </div>
-      </section>
-
-      {/* Detalle del pilar activo (debajo del pin) */}
-      <section className="relative bg-halu-blue-light/20 py-16 md:py-20 overflow-hidden">
-        <BackgroundDecor />
-        <div className="container relative z-10">
-          <DetailPanel active={active} activeIndex={activeIndex} />
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
 
