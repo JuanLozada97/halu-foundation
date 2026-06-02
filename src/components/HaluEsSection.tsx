@@ -418,6 +418,9 @@ const HaluEsSection = () => {
       onUpdate: (self) => positionCards(self.progress),
     });
 
+    // Refresh tras montar para evitar offsets fantasma al liberar el pin
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+
     const handleResize = () => positionCards(0);
     window.addEventListener("resize", handleResize);
 
