@@ -133,8 +133,10 @@ const HaluEsSection = () => {
 
   const active = activeIndex !== null ? items[activeIndex] : null;
 
-  const toggle = (i: number) =>
+  const toggle = (i: number) => {
+    setExpanded(false);
     setActiveIndex((prev) => (prev === i ? null : i));
+  };
 
   return (
     <section className="bg-halu-blue-light/20 py-20 md:py-28">
