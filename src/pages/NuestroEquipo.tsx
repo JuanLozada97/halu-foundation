@@ -139,27 +139,6 @@ const NuestroEquipo = () => {
           </div>
         </section>
 
-        {/* Recuadro informativo */}
-        <section className="eq-caract eq-block rounded-3xl bg-gradient-to-br from-primary to-halu-blue-dark text-primary-foreground p-8 md:p-12 shadow-xl">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-center mb-2">
-            En nuestros equipos priman estas características
-          </h2>
-          <div className="w-16 h-1 bg-secondary rounded-full mx-auto mb-10" />
-
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
-            {caracteristicas.map(({ icon: Icon, text }) => (
-              <li
-                key={text}
-                className="eq-item flex items-start gap-4 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 md:p-5"
-              >
-                <span className="shrink-0 flex items-center justify-center w-11 h-11 rounded-full bg-secondary text-halu-blue-dark">
-                  <Icon size={22} />
-                </span>
-                <p className="text-base md:text-lg leading-snug pt-1.5">{text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
       </main>
 
       <Footer />
