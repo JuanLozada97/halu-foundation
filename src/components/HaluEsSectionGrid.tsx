@@ -134,7 +134,8 @@ const BackgroundDecor = () => (
   </div>
 );
 
-const Identity = ({ active, activeIndex }: { active: Item; activeIndex: number }) => (
+const Identity = ({ active, activeIndex }: { active: Item; activeIndex: number }) => {
+  const navigate = useNavigate();
   <div className="text-left">
     <span className="inline-block text-xs font-heading font-semibold tracking-[0.18em] uppercase text-secondary-foreground bg-secondary px-3 py-1 rounded-full">
       Quiénes somos
