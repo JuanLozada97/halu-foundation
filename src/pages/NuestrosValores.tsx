@@ -1,43 +1,55 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, Heart, HandHeart, Sparkles, Award, ShieldCheck, FileCheck2 } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import valoresCirculo from "@/assets/valores-circulo.jpg";
+import imgIgualdad from "@/assets/valores/igualdad.jpg";
+import imgEmpatia from "@/assets/valores/empatia.jpg";
+import imgGratitud from "@/assets/valores/gratitud.jpg";
+import imgExcelencia from "@/assets/valores/excelencia.jpg";
+import imgPulcritud from "@/assets/valores/pulcritud.jpg";
+import imgRendicion from "@/assets/valores/rendicion.jpg";
 
 const valores = [
   {
-    icon: Heart,
+    image: imgIgualdad,
+    alt: "Manos diversas unidas en círculo representando la igualdad e inclusión",
     title: "Igualdad de derechos e inclusión",
     description:
       "Consideramos que la dignidad humana es la base fundamental de nuestro relacionamiento con personas y comunidades, sin discriminación de etnia, género, procedencia, ideología y condición social, económica y cultural.",
   },
   {
-    icon: HandHeart,
+    image: imgEmpatia,
+    alt: "Mujer escuchando con atención a una persona mayor de la comunidad",
     title: "Sensibilidad y empatía",
     description:
       "Somos sensibles a necesidades y aspiraciones de las comunidades; reconocemos la importancia de sus saberes, ideas, sentimientos y prioridades.",
   },
   {
-    icon: Sparkles,
+    image: imgGratitud,
+    alt: "Familias de la comunidad sonriendo durante un encuentro cultural",
     title: "Gratitud",
     description:
       "Apreciamos las oportunidades que se nos brindan de relacionarnos e interactuar en contextos de diversidad cultural, generando aprendizajes, conocimiento y realización personal.",
   },
   {
-    icon: Award,
+    image: imgExcelencia,
+    alt: "Equipo Halü trabajando con dedicación en terreno, manos sembrando",
     title: "Excelencia en el servicio",
     description:
       "Damos lo mejor de nuestras capacidades, buscando hacer lo máximo posible, asumiendo retos, con pasión y amor por lo que hacemos.",
   },
   {
-    icon: ShieldCheck,
+    image: imgPulcritud,
+    alt: "Recursos comunitarios organizados con cuidado sobre una mesa",
     title: "Pulcritud en el manejo de recursos",
     description:
       "Somos conscientes de la responsabilidad de gestionar y administrar recursos cuyo destino es proteger y atender a las comunidades con mayor desventaja social.",
   },
   {
-    icon: FileCheck2,
+    image: imgRendicion,
+    alt: "Reunión comunitaria al aire libre con documentos visibles",
     title: "Rendición de Cuentas",
     description:
       "Asumimos con responsabilidad y transparencia, las decisiones, acciones y resultados de la ejecución de nuestras acciones y hacemos públicos nuestros informes.",
@@ -88,29 +100,42 @@ const NuestrosValores = () => {
         </div>
       </section>
 
-      {/* Valores: tarjetas desplegables */}
-      <main className="flex-1 container py-12 md:py-20 max-w-4xl">
+      {/* Valores: acordeón con imagen lateral */}
+      <main className="flex-1 container py-12 md:py-20 max-w-5xl">
         <p className="text-center text-muted-foreground mb-10 md:mb-14 text-base md:text-lg">
-          Pulsa cada valor para conocer su significado.
+          Pulsa cada valor para descubrir su significado a través de imágenes y palabras.
         </p>
 
         <ul className="space-y-4">
           {valores.map((valor, i) => {
-            const Icon = valor.icon;
             const isOpen = openIndex === i;
+            const panelId = `valor-panel-${i}`;
             return (
               <li
                 key={valor.title}
-                className="bg-card border border-border rounded-2xl shadow-sm overflow-hidden transition-shadow hover:shadow-md"
+                className={`bg-card border border-border rounded-2xl shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md ${
+                  isOpen
+                    ? "border-l-4 border-l-halu-yellow bg-halu-blue-light/20"
+                    : ""
+                }`}
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-center gap-4 p-5 md:p-6 text-left"
+                  aria-controls={panelId}
+                  className="group w-full flex items-center gap-4 p-4 md:p-5 text-left"
                 >
-                  <span className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-primary/10 text-primary shrink-0">
-                    <Icon size={26} />
+                  <span className="relative w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden ring-2 ring-halu-blue-light shrink-0 shadow-sm">
+                    <img
+                      src={valor.image}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      width={1024}
+                      height={768}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
                   </span>
                   <span className="flex-1 font-heading text-lg md:text-xl font-bold text-foreground">
                     {valor.title}
@@ -123,14 +148,29 @@ const NuestrosValores = () => {
                   />
                 </button>
                 <div
-                  className={`grid transition-all duration-300 ease-in-out ${
+                  id={panelId}
+                  className={`grid transition-all duration-500 ease-in-out ${
                     isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 md:px-6 pb-6 pl-[4.5rem] md:pl-[5.5rem] text-foreground/85 leading-relaxed">
-                      {valor.description}
-                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-[40%_1fr] gap-6 md:gap-8 px-4 md:px-6 pb-6 pt-2">
+                      <div className="overflow-hidden rounded-xl shadow-md ring-1 ring-border">
+                        <img
+                          src={valor.image}
+                          alt={valor.alt}
+                          loading="lazy"
+                          width={1024}
+                          height={768}
+                          className={`w-full h-full object-cover aspect-[4/3] transition-transform duration-700 ${
+                            isOpen ? "scale-100" : "scale-105"
+                          }`}
+                        />
+                      </div>
+                      <p className="text-foreground/85 leading-relaxed text-base md:text-lg self-center">
+                        {valor.description}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </li>
