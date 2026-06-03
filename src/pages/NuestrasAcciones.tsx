@@ -369,8 +369,7 @@ const NuestrasAcciones = () => {
                           aria-hidden
                         />
                         <h3
-                          className="font-heading text-xl md:text-2xl font-bold uppercase tracking-wide"
-                          style={{ color: l.color }}
+                          className="font-heading text-xl md:text-2xl font-bold uppercase tracking-wide text-white"
                         >
                           {l.titulo}
                         </h3>
