@@ -105,36 +105,54 @@ const Historia = () => {
           La <strong>Fundación Halü Bienestar Humano</strong> es una organización colombiana, sin ánimo de lucro, que nace en el año <strong>2009</strong>, inspirada por las vidas de seres humanos comprometidos con la justicia social, la vida digna y la convivencia armónica entre todas las especies de la tierra. Con presencia en más de <strong>20 departamentos</strong>, Halü ha acompañado a miles de personas y comunidades en contextos de crisis, emergencias y desigualdades sociales.
         </p>
 
-        <div className="hist-block group overflow-hidden rounded-xl shadow-md">
-          <img
-            src={historia1}
-            alt="Trabajo de Halü con sistemas de filtración de agua en comunidades"
-            className="w-full h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110"
-            loading="lazy"
-          />
-        </div>
+        <figure className="hist-block">
+          <div className="group overflow-hidden rounded-xl shadow-md">
+            <img
+              src={historia1}
+              alt="Trabajo de Halü con sistemas de filtración de agua en comunidades"
+              className="w-full h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            />
+          </div>
+          <figcaption className="mt-3 text-sm md:text-base text-muted-foreground italic leading-relaxed border-l-2 border-secondary pl-4">
+            <span className="font-semibold not-italic text-foreground">Agua segura para comunidades rurales.</span>{" "}
+            La instalación de sistemas de filtración marcó uno de los primeros hitos de Halü, llevando acceso a agua potable a familias en territorios apartados y consolidando nuestro compromiso con el bienestar humano desde lo esencial.
+          </figcaption>
+        </figure>
 
         <p className="hist-block">
           <strong>Como organización</strong>, nuestra apuesta está situada en el desarrollo de capacidades individuales y colectivas, en la transformación de realidades sociales, la inclusión de los saberes, la construcción de conocimientos, la preservación de las culturas en su diversidad étnica y el cuidado de la biodiversidad.
         </p>
 
-        <div className="hist-block grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="group overflow-hidden rounded-xl shadow-md">
-            <img
-              src={historia2}
-              alt="Espacio comunitario construido con la comunidad"
-              className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
-              loading="lazy"
-            />
-          </div>
-          <div className="group overflow-hidden rounded-xl shadow-md">
-            <img
-              src={historia3}
-              alt="Jornada comunitaria con familias acompañadas por la Fundación"
-              className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
-              loading="lazy"
-            />
-          </div>
+        <div className="hist-block grid grid-cols-1 md:grid-cols-2 gap-6">
+          <figure>
+            <div className="group overflow-hidden rounded-xl shadow-md">
+              <img
+                src={historia2}
+                alt="Espacio comunitario construido con la comunidad"
+                className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="mt-3 text-sm text-muted-foreground italic leading-relaxed border-l-2 border-secondary pl-4">
+              <span className="font-semibold not-italic text-foreground">Espacios construidos con la gente.</span>{" "}
+              Cada espacio comunitario levantado junto a las familias representa la apuesta de Halü por procesos participativos, donde las comunidades son protagonistas de su propio desarrollo.
+            </figcaption>
+          </figure>
+          <figure>
+            <div className="group overflow-hidden rounded-xl shadow-md">
+              <img
+                src={historia3}
+                alt="Jornada comunitaria con familias acompañadas por la Fundación"
+                className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="mt-3 text-sm text-muted-foreground italic leading-relaxed border-l-2 border-secondary pl-4">
+              <span className="font-semibold not-italic text-foreground">Jornadas que tejen confianza.</span>{" "}
+              Los encuentros con familias en los territorios han sido fundamentales para comprender realidades locales y construir relaciones de largo plazo basadas en el respeto y los saberes propios.
+            </figcaption>
+          </figure>
         </div>
 
         <p className="hist-block">
