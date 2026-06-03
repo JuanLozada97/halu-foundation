@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
   Handshake,
   HeartHandshake,
@@ -132,8 +134,10 @@ const BackgroundDecor = () => (
   </div>
 );
 
-const Identity = ({ active, activeIndex }: { active: Item; activeIndex: number }) => (
-  <div className="text-left">
+const Identity = ({ active, activeIndex }: { active: Item; activeIndex: number }) => {
+  const navigate = useNavigate();
+  return (
+    <div className="text-left">
     <span className="inline-block text-xs font-heading font-semibold tracking-[0.18em] uppercase text-secondary-foreground bg-secondary px-3 py-1 rounded-full">
       Quiénes somos
     </span>
@@ -288,6 +292,7 @@ const DetailPanel = ({ active, activeIndex }: { active: Item; activeIndex: numbe
           </ul>
           <button
             type="button"
+            onClick={() => navigate("/nuestra-historia")}
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground bg-primary hover:bg-halu-blue-dark px-4 py-2.5 rounded-xl transition-colors"
           >
             Conoce más <ArrowRight size={14} />
