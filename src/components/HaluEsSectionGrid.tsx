@@ -292,6 +292,7 @@ const DetailPanel = ({ active, activeIndex }: { active: Item; activeIndex: numbe
           </ul>
           <button
             type="button"
+            onClick={() => navigate("/nuestra-historia")}
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-foreground bg-primary hover:bg-halu-blue-dark px-4 py-2.5 rounded-xl transition-colors"
           >
             Conoce más <ArrowRight size={14} />
