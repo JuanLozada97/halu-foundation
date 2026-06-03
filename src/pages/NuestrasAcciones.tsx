@@ -361,7 +361,7 @@ const NuestrasAcciones = () => {
                     <div className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)]">
                       {/* Front */}
                       <article
-                        className="absolute inset-0 rounded-2xl bg-card border border-border shadow-sm overflow-hidden flex items-center justify-center text-center p-6 md:p-8 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]"
+                        className="absolute inset-0 rounded-2xl bg-card border border-border shadow-sm overflow-hidden flex items-center justify-center text-center p-6 md:p-8 [backface-visibility:hidden] [-webkit-backface-visibility:hidden] text-primary-foreground py-12 bg-[#01359d]"
                       >
                         <span
                           className="absolute left-0 top-0 bottom-0 w-1.5"
@@ -369,8 +369,7 @@ const NuestrasAcciones = () => {
                           aria-hidden
                         />
                         <h3
-                          className="font-heading text-xl md:text-2xl font-bold uppercase tracking-wide"
-                          style={{ color: l.color }}
+                          className="font-heading text-xl md:text-2xl font-bold uppercase tracking-wide text-white"
                         >
                           {l.titulo}
                         </h3>
