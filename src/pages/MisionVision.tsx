@@ -155,16 +155,16 @@ const MisionVision = () => {
           >
             {/* Misión */}
             <article
-              className="mv-card rounded-3xl bg-primary text-primary-foreground shadow-md hover:shadow-xl transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 will-change-transform text-[#01359d] bg-slate-50"
+              className="mv-card rounded-3xl shadow-md hover:shadow-xl transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 will-change-transform bg-[#01359d] text-white"
               style={{ transform: misionTransform }}
             >
-              <div className="w-14 h-14 rounded-2xl bg-[#01359d] flex items-center justify-center">
+              <div className="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center">
                 <Target className="text-white" size={26} />
               </div>
-              <h2 className="font-heading text-2xl md:text-3xl font-bold">
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-white">
                 Nuestra Misión
               </h2>
-              <p className="text-base md:text-lg leading-relaxed">
+              <p className="text-base md:text-lg leading-relaxed text-white">
                 Acompañar a personas y comunidades en su camino hacia el bienestar humano,
                 promoviendo el acceso a salud, agua segura, educación y desarrollo
                 comunitario, desde el respeto por los saberes locales y la diversidad
@@ -174,14 +174,14 @@ const MisionVision = () => {
 
             {/* Visión */}
             <article
-              className="mv-card rounded-3xl bg-primary text-primary-foreground shadow-md hover:shadow-xl transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 will-change-transform text-[#01359d] bg-slate-50"
+              className="mv-card rounded-3xl shadow-md hover:shadow-xl transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 will-change-transform bg-white border border-slate-200 text-[#01359d]"
               style={{ transform: visionTransform }}
             >
               <div className="w-14 h-14 rounded-2xl bg-[#01359d] flex items-center justify-center">
-                <Eye className="text-secondary" size={26} />
+                <Eye className="text-white" size={26} />
               </div>
-              <h2 className="font-heading text-2xl md:text-3xl font-bold">Nuestra Visión</h2>
-              <p className="text-base md:text-lg leading-relaxed">
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#01359d]">Nuestra Visión</h2>
+              <p className="text-base md:text-lg leading-relaxed text-[#01359d]">
                 Soñamos con comunidades fortalecidas, autónomas y resilientes, donde cada
                 persona pueda ejercer plenamente sus derechos y construir, junto a otras,
                 una vida digna y en paz con su territorio.
