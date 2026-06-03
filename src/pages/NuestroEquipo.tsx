@@ -57,7 +57,7 @@ const NuestroEquipo = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-halu-gray-light">
       <SEO
         title="Nuestro Equipo | Fundación Halü"
         description="Conoce al equipo de la Fundación Halü: profesionales y comunidades con saberes diversos desde más de 25 territorios de Colombia."
@@ -71,7 +71,7 @@ const NuestroEquipo = () => {
           className="absolute inset-0 -z-10"
           style={{
             background:
-              "linear-gradient(120deg, hsl(var(--halu-blue-light) / 0.35), hsl(var(--background)) 40%, hsl(var(--halu-blue) / 0.18))",
+              "linear-gradient(120deg, hsl(var(--halu-blue-light) / 0.45), hsl(var(--background)) 40%, hsl(var(--halu-blue) / 0.22))",
             backgroundSize: "200% 200%",
             animation: "gradient-shift 18s ease-in-out infinite",
           }}
@@ -104,7 +104,7 @@ const NuestroEquipo = () => {
             style={{ animationDelay: "0.15s" }}
           />
           <p
-            className="mt-6 text-lg text-muted-foreground leading-relaxed animate-fade-in-up"
+            className="mt-6 text-lg md:text-xl font-medium text-halu-gray-dark leading-relaxed animate-fade-in-up"
             style={{ animationDelay: "0.3s" }}
           >
             Diversidad, saberes y territorio.
@@ -112,30 +112,48 @@ const NuestroEquipo = () => {
         </div>
       </section>
 
+      {/* Divider sutil */}
+      <div
+        aria-hidden
+        className="h-px w-full"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, hsl(var(--border)), transparent)",
+        }}
+      />
+
       <main
         ref={mainRef}
         className="flex-1 container py-12 md:py-20 max-w-6xl space-y-16 md:space-y-24"
       >
         {/* Texto introductorio */}
-        <section className="eq-block max-w-3xl mx-auto text-center">
-          <p className="text-lg md:text-xl text-foreground leading-relaxed">
-            A lo largo de nuestra historia, nuestros equipos proceden de distintas partes del país,
-            que se caracterizan por la diversidad de saberes técnicos, profesionales con experiencias
-            de vida tejidas en los territorios.
-          </p>
+        <section className="eq-block max-w-3xl mx-auto">
+          <article className="relative bg-card border border-border rounded-3xl shadow-sm p-8 md:p-12 text-center overflow-hidden">
+            <div
+              aria-hidden
+              className="absolute top-0 left-0 right-0 h-1.5 bg-secondary"
+            />
+            <p className="text-lg md:text-xl font-medium text-foreground leading-relaxed">
+              A lo largo de nuestra historia, nuestros equipos proceden de distintas partes del país,
+              que se caracterizan por la diversidad de saberes técnicos, profesionales con experiencias
+              de vida tejidas en los territorios.
+            </p>
+          </article>
         </section>
 
         {/* Imagen de equipo */}
         <section>
-          <div className="eq-img mx-auto w-full max-w-4xl group overflow-hidden rounded-3xl">
-            <img
-              src={equipoImg}
-              alt="Manos en círculo rodeadas de personas diversas de Colombia"
-              className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
-              width={1024}
-              height={1024}
-              loading="lazy"
-            />
+          <div className="mx-auto w-full max-w-4xl rounded-[2rem] p-3 md:p-5 bg-gradient-to-br from-halu-blue-light/40 via-background to-halu-yellow/25">
+            <div className="eq-img group overflow-hidden rounded-3xl ring-1 ring-border shadow-lg">
+              <img
+                src={equipoImg}
+                alt="Manos en círculo rodeadas de personas diversas de Colombia"
+                className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
+                width={1024}
+                height={1024}
+                loading="lazy"
+              />
+            </div>
           </div>
         </section>
 
