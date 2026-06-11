@@ -1,50 +1,58 @@
-## Objetivo
+## Refactor: Sección "Halü es"
 
-Hacer la sección "Cooperantes" (`PartnersStrip`) más llamativa y aumentar su tamaño para que las marcas se vean correctamente, sin alterar la lista de aliados ni el comportamiento de scroll.
+Reemplazar el componente actual `src/components/HaluEsSectionGrid.tsx` por un layout radial centrado en el símbolo de Halü, eliminando toda la lógica e interactividad de pilares (selección, panel de detalle, imágenes, descripciones largas, estado activo).
 
-## Cambios en `src/components/PartnersStrip.tsx`
-
-1. **Sección más grande y con contraste**
-   - Reemplazar `bg-background py-6` por un fondo con gradiente sutil de la paleta: `bg-gradient-to-b from-background via-primary/5 to-background`, con `py-16 md:py-20`.
-   - Añadir un encabezado centrado dentro del `container`:
-     - Eyebrow: línea + texto "Aliados y cooperantes" en `text-primary` con `tracking-[0.2em]` (Montserrat).
-     - Título h2: "Trabajamos de la mano con" en `font-heading font-bold text-3xl md:text-4xl text-halu-dark-blue`.
-     - Subrayado amarillo (acento `#FACC15`) corto bajo el título.
-   - Padding inferior de aire antes del carrusel (`mt-10 md:mt-12`).
-
-2. **Carrusel más alto y legible**
-   - Cambiar el contenedor del item:
-     - `w-48 md:w-56 h-16` → `w-56 md:w-72 h-28 md:h-32`.
-     - Logos: `h-10 md:h-14` → `h-16 md:h-20`.
-   - Aumentar gap del track: `gap-12` → `gap-10 md:gap-16`.
-   - Envolver cada item en una "tarjeta" sutil: `rounded-2xl bg-white/70 backdrop-blur border border-border/60 shadow-sm` con hover `shadow-lg border-primary/40 -translate-y-1`.
-   - Logos en escala de grises atenuada por defecto (`grayscale opacity-80`) y a color en hover (`group-hover:grayscale-0 group-hover:opacity-100`) para un efecto "wow" coherente con sitios NGO modernos.
-   - Para los partners sin logo (PAHNAL, Observatorio): badge con tipografía más grande (`text-base md:text-lg`), borde `border-primary/30`, fondo `bg-primary/5`, hover `bg-primary text-primary-foreground`.
-
-3. **Acento visual**
-   - Añadir dos blobs decorativos absolutos detrás del carrusel:
-     - Izquierda: círculo `bg-primary/10 blur-3xl`.
-     - Derecha: círculo `bg-halu-yellow/20 blur-3xl`.
-   - La sección pasa a `relative overflow-hidden` para contenerlos.
-   - Mantener las máscaras laterales (`maskImage`) del track.
-
-4. **Mantener intacto**
-   - Lista de `partners` y enlaces.
-   - Lógica de `framer-motion`, `DURATION`, pausa en hover, soporte `prefers-reduced-motion`.
-   - En modo reducido: mostrar `partners` (todos, no solo los 3 primeros) en grid centrado `flex flex-wrap justify-center gap-10`.
-
-## Detalles técnicos
-
-- Todos los colores vía tokens de Tailwind ya definidos (`primary`, `halu-dark-blue`, `halu-yellow`, `border`, `muted-foreground`). Sin colores hardcodeados.
-- No se tocan otros archivos ni el `index.css`.
-- Accesibilidad: se conserva `aria-label="Cooperantes"`, `alt` de imágenes y `title` en los enlaces; el nuevo h2 mejora la jerarquía semántica de la home.
+### Estructura visual
 
 ```text
-┌──────────────────────────────────────────────┐
-│  ─── Aliados y cooperantes                   │
-│  Trabajamos de la mano con                   │
-│  ▂▂▂  (acento amarillo)                      │
-│                                              │
-│  [logo] [logo] [logo] [logo] [PAHNAL] [Obs] →│  ← tarjetas más altas
-└──────────────────────────────────────────────┘
+            ◦ Acción colaborativa
+                 y solidaria
+       ◦                              ◦
+  Incidencia                      Compromiso
+  local en la                       social
+  agenda global
+                  ┌────────┐
+                  │  LOGO  │
+                  │ Halü   │
+                  │  es:   │
+                  └────────┘
+       ◦                              ◦
+  Acción                          Educación y
+  intersectorial,                 comunicación
+  intercultural                   para el cambio
+  e inclusiva
+            ◦ Apuestas alternativas
+                 al desarrollo
 ```
+
+- Centro: símbolo `haluSymbol` (existente, `@/assets/halu-symbol.png`) dentro de un círculo con halo suave (reutilizando estilo actual del `Identity`: glow `bg-secondary/40 blur-2xl` + `rounded-full bg-background shadow-xl`). Debajo del logo, el texto destacado `Halü es:` en `font-heading` tamaño grande.
+- Alrededor: 6 viñetas, cada una con un punto/ícono pequeño + el texto del concepto, posicionadas radialmente alrededor del centro en desktop (md+) mediante coordenadas absolutas. En mobile, fallback a lista vertical centrada (grid o flex column) para legibilidad.
+- Líneas guía sutiles opcionales (SVG `stroke-primary/10`) conectando el centro con cada viñeta para reforzar la metáfora radial. Decoración de fondo (`BackgroundDecor` actual con blobs + grid) se mantiene.
+
+### Contenido (al pie de la letra)
+
+Las 6 viñetas, en este orden:
+
+1. Acción colaborativa y solidaria
+2. Compromiso social
+3. Educación y comunicación para el cambio
+4. Apuestas alternativas al desarrollo
+5. Acción intersectorial, intercultural e inclusiva
+6. Incidencia local en la agenda global
+
+### Cambios técnicos
+
+- Reescribir `src/components/HaluEsSectionGrid.tsx`:
+  - Eliminar: `useState`, array `items` con `icon/description/supporting/image/details`, componentes `Identity`, `PilarCard`, `DetailPanel`, imports de íconos Lucide y `ArrowRight/ArrowUpRight`.
+  - Mantener: import de `haluSymbol`, `BackgroundDecor`, `<section>` wrapper con `bg-halu-blue-light/20` y padding.
+  - Nuevo array simple `const concepts: string[]` con los 6 textos.
+  - Nuevo render: contenedor cuadrado relativo (ej. `aspect-square max-w-3xl mx-auto`) con el centro absolutamente posicionado y las 6 viñetas distribuidas en 6 ángulos (0°, 60°, 120°, 180°, 240°, 300°) usando `top/left` con `transform: translate(-50%,-50%)`.
+  - Mobile (`< md`): renderizar viñetas como lista en columna debajo del logo central; ocultar la versión absoluta.
+- No tocar `AboutSection.tsx` ni otros archivos: el componente se sigue invocando igual en línea 287.
+- Sin nuevas dependencias.
+
+### Accesibilidad
+
+- `<h2>` con "Halü es" sigue presente para jerarquía semántica.
+- Las viñetas como `<ul><li>` para que lectores de pantalla las anuncien como lista; el posicionamiento radial es puramente visual.
+- `alt` del logo: "Símbolo de la Fundación Halü".
