@@ -139,8 +139,8 @@ const ProgramsSection = () => {
           </h2>
           <div className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary" />
           <p className="mt-6 text-muted-foreground leading-relaxed">
-            Cinco frentes con los que generamos impacto duradero en las comunidades
-            más vulnerables de Colombia y América Latina. Desplázate para conocerlos.
+            Cinco áreas de acción con las que generamos impacto duradero en las comunidades
+            más vulnerables de Colombia. Desplázate para conocerlas.
           </p>
         </div>
       </div>
