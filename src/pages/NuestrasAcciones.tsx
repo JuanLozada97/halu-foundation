@@ -355,30 +355,6 @@ const NuestrasAcciones = () => {
 
             <div className="grid md:grid-cols-2 gap-6">
               {lineasEstrategicas.map((l, idx) => {
-                if (idx === 0) {
-                  return (
-                    <article
-                      key={l.titulo}
-                      className="acc-linea-card relative rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden min-h-[380px]"
-                    >
-                      <span
-                        className="absolute left-0 top-0 bottom-0 w-1.5"
-                        style={{ backgroundColor: l.color }}
-                        aria-hidden
-                      />
-                      <h3
-                        className="font-heading text-lg md:text-xl font-bold mb-3 uppercase tracking-wide pl-3"
-                        style={{ color: l.color }}
-                      >
-                        {l.titulo}
-                      </h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm md:text-base pl-3">
-                        {l.texto}
-                      </p>
-                    </article>
-                  );
-                }
-
                 return (
                   <article
                     key={l.titulo}
