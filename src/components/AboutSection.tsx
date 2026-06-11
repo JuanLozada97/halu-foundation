@@ -293,10 +293,12 @@ const AboutSection = () => {
           </h2>
           <div className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary" />
           <p className="mt-8 text-lg md:text-xl text-muted-foreground leading-relaxed">
-            Somos una fundación colombiana que acompaña a personas y territorios
-            en su camino hacia una vida más justa. Trabajamos desde la cercanía,
-            el respeto por los saberes locales y la convicción de que el cambio
-            se construye en comunidad.
+            En la Fundación Halü Bienestar Humano gestionamos alternativas de
+            respuesta humanitaria y superación de las crisis de personas y
+            comunidades, con acciones colectivas, participativas y de
+            intercambio de saberes, que contribuyen a recuperar y mejorar las
+            condiciones de vida digna, desarrollar capacidades, fortalecer
+            organizaciones de base y proteger el planeta.
           </p>
         </div>
       </div>
