@@ -52,8 +52,8 @@ const HeroSection = () => {
           className="text-lg sm:text-xl md:text-2xl max-w-2xl mx-auto mb-10 opacity-90 animate-fade-in-up"
           style={{ animationDelay: "0.15s" }}
         >
-          Bienestar Humano — Construimos juntos un futuro donde cada comunidad
-          tenga acceso a educación, salud y oportunidades.
+          Construimos juntos un futuro donde cada comunidad tenga acceso a
+          educación, salud y oportunidades.
         </p>
         <a
           href="/historia"
