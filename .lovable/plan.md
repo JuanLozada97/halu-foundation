@@ -1,54 +1,50 @@
-# Rediseño de la página Sueños y Aspiraciones
+## Objetivo
 
-Aplico la dirección **Editorial asimétrico** al archivo `src/pages/Historia.tsx`, preservando **palabra por palabra** todo el copy existente (párrafos, captions de imágenes, título y cuerpo del bloque HQAI). Solo cambia el layout, los colores de marca y el movimiento de entrada.
+Hacer la sección "Cooperantes" (`PartnersStrip`) más llamativa y aumentar su tamaño para que las marcas se vean correctamente, sin alterar la lista de aliados ni el comportamiento de scroll.
 
-## Estructura nueva (mismo contenido, nueva composición)
+## Cambios en `src/components/PartnersStrip.tsx`
 
-1. **Hero asimétrico**
-   - H1 "Sueños y Aspiraciones" en Montserrat extrabold gigante con el `<br/>` partiendo "Sueños y" / "Aspiraciones".
-   - Subrayado amarillo translúcido detrás de "Aspiraciones".
-   - Blob amarillo difuso decorativo.
+1. **Sección más grande y con contraste**
+   - Reemplazar `bg-background py-6` por un fondo con gradiente sutil de la paleta: `bg-gradient-to-b from-background via-primary/5 to-background`, con `py-16 md:py-20`.
+   - Añadir un encabezado centrado dentro del `container`:
+     - Eyebrow: línea + texto "Aliados y cooperantes" en `text-primary` con `tracking-[0.2em]` (Montserrat).
+     - Título h2: "Trabajamos de la mano con" en `font-heading font-bold text-3xl md:text-4xl text-halu-dark-blue`.
+     - Subrayado amarillo (acento `#FACC15`) corto bajo el título.
+   - Padding inferior de aire antes del carrusel (`mt-10 md:mt-12`).
 
-2. **Bloque 2009 (zig-zag izq. texto / der. imagen)**
-   - Texto: párrafo 1 íntegro ("La Fundación Halü Bienestar Humano…").
-   - Imagen `historia1` con marco azul desplazado `-top-6 -left-6`, "2009" gigante en azul translúcido detrás.
-   - Caption original "Agua segura para comunidades rurales…" debajo, conservada.
+2. **Carrusel más alto y legible**
+   - Cambiar el contenedor del item:
+     - `w-48 md:w-56 h-16` → `w-56 md:w-72 h-28 md:h-32`.
+     - Logos: `h-10 md:h-14` → `h-16 md:h-20`.
+   - Aumentar gap del track: `gap-12` → `gap-10 md:gap-16`.
+   - Envolver cada item en una "tarjeta" sutil: `rounded-2xl bg-white/70 backdrop-blur border border-border/60 shadow-sm` con hover `shadow-lg border-primary/40 -translate-y-1`.
+   - Logos en escala de grises atenuada por defecto (`grayscale opacity-80`) y a color en hover (`group-hover:grayscale-0 group-hover:opacity-100`) para un efecto "wow" coherente con sitios NGO modernos.
+   - Para los partners sin logo (PAHNAL, Observatorio): badge con tipografía más grande (`text-base md:text-lg`), borde `border-primary/30`, fondo `bg-primary/5`, hover `bg-primary text-primary-foreground`.
 
-3. **Pull-quote band azul oscuro**
-   - Fondo `#0F2A5A`, rounded `[4rem]`.
-   - Reutiliza el párrafo 2 íntegro ("Como organización, nuestra apuesta está situada…") tipografiado grande en blanco, con la coma amarilla "‟" decorativa.
-   - Sin agregar texto nuevo.
+3. **Acento visual**
+   - Añadir dos blobs decorativos absolutos detrás del carrusel:
+     - Izquierda: círculo `bg-primary/10 blur-3xl`.
+     - Derecha: círculo `bg-halu-yellow/20 blur-3xl`.
+   - La sección pasa a `relative overflow-hidden` para contenerlos.
+   - Mantener las máscaras laterales (`maskImage`) del track.
 
-4. **Grid visual (zig-zag inverso)**
-   - Lado derecho: dos imágenes (`historia2` borde blanco, `historia3` borde amarillo) en cuadrado, una con offset vertical.
-   - Lado izquierdo: párrafo 3 íntegro ("Desde su creación…").
-   - Captions originales debajo de cada imagen, conservadas.
+4. **Mantener intacto**
+   - Lista de `partners` y enlaces.
+   - Lógica de `framer-motion`, `DURATION`, pausa en hover, soporte `prefers-reduced-motion`.
+   - En modo reducido: mostrar `partners` (todos, no solo los 3 primeros) en grid centrado `flex flex-wrap justify-center gap-10`.
 
-5. **Tarjeta HQAI 2025 rediseñada**
-   - Card blanca con borde azul `#1E3A8A`, franja amarilla derecha.
-   - Columna izquierda: "2025" Montserrat black + badge amarillo (texto del badge tomado del título existente "Certificación HQAI 2025" para no inventar copy → uso "Certificación HQAI 2025" en el título de la card, y dejo el `<h2>` existente "Certificación HQAI 2025" intacto arriba).
-   - Columna derecha: `<h2>` "Certificación HQAI 2025" y párrafo HQAI íntegros, junto al logo `hqaiLogo`.
+## Detalles técnicos
 
-6. **Footer accent**: tres barras (azul / amarillo / azul oscuro) como cierre visual.
+- Todos los colores vía tokens de Tailwind ya definidos (`primary`, `halu-dark-blue`, `halu-yellow`, `border`, `muted-foreground`). Sin colores hardcodeados.
+- No se tocan otros archivos ni el `index.css`.
+- Accesibilidad: se conserva `aria-label="Cooperantes"`, `alt` de imágenes y `title` en los enlaces; el nuevo h2 mejora la jerarquía semántica de la home.
 
-## Movimiento
-
-- Reemplazo el IntersectionObserver actual por la misma técnica pero soportando **clases direccionales**: `hist-reveal`, `hist-reveal-left`, `hist-reveal-right`. Cada bloque entra desde su lado correspondiente; las imágenes desde el opuesto al texto para crear el zig-zag animado.
-- Reduzco-motion: respetado (sin transición, contenido visible).
-
-## Cambios técnicos
-
-- `src/index.css`: sustituyo el bloque `.hist-block / .hist-hqai` por `.hist-reveal` + variantes `-left` / `-right` con transición.
-- `src/pages/Historia.tsx`: reescritura del JSX manteniendo SEO, Navbar, Footer, imports de imágenes y todo el texto literal. El `useEffect` con IntersectionObserver pasa a observar `.hist-reveal`.
-- No se tocan otras páginas, ni se añaden dependencias.
-
-## Texto preservado (verificación)
-
-- Párrafo 1: "La Fundación Halü Bienestar Humano…desigualdades sociales." ✓
-- Caption 1: "Agua segura para comunidades rurales. La instalación…" ✓
-- Párrafo 2: "Como organización, nuestra apuesta…biodiversidad." ✓
-- Caption 2: "Espacios construidos con la gente…" ✓
-- Caption 3: "Jornadas que tejen confianza…" ✓
-- Párrafo 3: "Desde su creación…desarrollo." ✓
-- HQAI título: "Certificación HQAI 2025" ✓
-- HQAI cuerpo: "En 2025 celebramos…prestigiosa distinción." ✓
+```text
+┌──────────────────────────────────────────────┐
+│  ─── Aliados y cooperantes                   │
+│  Trabajamos de la mano con                   │
+│  ▂▂▂  (acento amarillo)                      │
+│                                              │
+│  [logo] [logo] [logo] [logo] [PAHNAL] [Obs] →│  ← tarjetas más altas
+└──────────────────────────────────────────────┘
+```
