@@ -57,42 +57,26 @@ const MisionVision = () => {
         duration: 0.9,
         ease: "power3.out",
         stagger: 0.18,
-        scrollTrigger: {
-          trigger: cardsRef.current,
-          start: "top 95%",
-          toggleActions: "play none none none",
-        },
+        scrollTrigger: { trigger: cardsRef.current, start: "top 80%" },
       });
 
-      // Collage stagger (sin opacity para evitar quedar oculto si el trigger no dispara)
+      // Collage stagger
       gsap.from(".mv-collage-item", {
+        opacity: 0,
         y: 30,
         scale: 0.96,
         duration: 0.7,
         ease: "power2.out",
         stagger: 0.08,
-        scrollTrigger: {
-          trigger: collageRef.current,
-          start: "top 95%",
-          toggleActions: "play none none none",
-        },
+        scrollTrigger: { trigger: collageRef.current, start: "top 80%" },
       });
-
     });
 
-    const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 100);
-
-
-    return () => {
-      window.clearTimeout(refreshId);
-      ctx.revert();
-    };
-
+    return () => ctx.revert();
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-halu-blue-light/15 via-background to-halu-blue-light/10">
-
+    <div className="min-h-screen flex flex-col bg-background">
       <SEO
         title="Misión y Visión | Fundación Halü"
         description="Misión y visión de la Fundación Halü: promover el bienestar humano, la dignidad y el desarrollo comunitario con enfoque intercultural en Colombia."
@@ -115,7 +99,7 @@ const MisionVision = () => {
           {/* Blobs */}
           <div
             aria-hidden
-            className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full -z-10 opacity-65"
+            className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full -z-10 opacity-50"
             style={{
               background: "hsl(var(--halu-blue) / 0.45)",
               filter: "blur(90px)",
@@ -124,20 +108,11 @@ const MisionVision = () => {
           />
           <div
             aria-hidden
-            className="absolute -bottom-32 -right-20 w-[380px] h-[380px] rounded-full -z-10 opacity-55"
+            className="absolute -bottom-32 -right-20 w-[380px] h-[380px] rounded-full -z-10 opacity-40"
             style={{
               background: "hsl(var(--halu-yellow) / 0.5)",
               filter: "blur(100px)",
               animation: "blob-float 26s ease-in-out infinite reverse",
-            }}
-          />
-          <div
-            aria-hidden
-            className="absolute top-1/3 right-10 w-[220px] h-[220px] rounded-full -z-10 opacity-50"
-            style={{
-              background: "hsl(var(--halu-orange) / 0.35)",
-              filter: "blur(80px)",
-              animation: "blob-float 20s ease-in-out infinite",
             }}
           />
 
@@ -146,10 +121,9 @@ const MisionVision = () => {
               Misión y Visión
             </h1>
             <div
-              className="mx-auto mt-4 w-20 h-1.5 rounded-full bg-secondary animate-fade-in-up"
+              className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary animate-fade-in-up"
               style={{ animationDelay: "0.15s" }}
             />
-
             <p
               className="mt-6 text-lg text-muted-foreground leading-relaxed animate-fade-in-up"
               style={{ animationDelay: "0.3s" }}
@@ -162,17 +136,8 @@ const MisionVision = () => {
         {/* Misión + Visión */}
         <section
           ref={cardsRef}
-          className="relative overflow-hidden py-16 md:py-20 bg-halu-blue-light/20"
+          className="relative overflow-hidden py-16 md:py-20"
         >
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 opacity-[0.05]"
-            style={{
-              backgroundImage:
-                "radial-gradient(hsl(var(--halu-blue-dark)) 1px, transparent 1px)",
-              backgroundSize: "22px 22px",
-            }}
-          />
           <div
             aria-hidden
             className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full -z-10 opacity-25"
@@ -190,17 +155,9 @@ const MisionVision = () => {
           >
             {/* Misión */}
             <article
-              className="mv-card relative overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 will-change-transform bg-[#01359d] text-white ring-1 ring-white/15"
+              className="mv-card rounded-3xl shadow-md hover:shadow-xl transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 will-change-transform bg-[#01359d] text-white"
               style={{ transform: misionTransform }}
             >
-              <span
-                aria-hidden
-                className="absolute top-0 left-0 h-1.5 w-full bg-halu-yellow"
-              />
-              <span
-                aria-hidden
-                className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-halu-yellow/20 blur-2xl"
-              />
               <div className="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center">
                 <Target className="text-white" size={26} />
               </div>
@@ -219,22 +176,14 @@ const MisionVision = () => {
 
             {/* Visión */}
             <article
-              className="mv-card relative overflow-hidden rounded-3xl shadow-md hover:shadow-xl transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 will-change-transform bg-gradient-to-br from-white to-halu-blue-light/40 border-2 border-[#01359d]/15 text-[#01359d]"
+              className="mv-card rounded-3xl shadow-md hover:shadow-xl transition-all duration-700 ease-in-out p-8 md:p-10 flex flex-col gap-5 will-change-transform bg-white border border-slate-200 text-[#01359d]"
               style={{ transform: visionTransform }}
             >
-              <span
-                aria-hidden
-                className="absolute top-0 left-0 h-1.5 w-full bg-halu-orange"
-              />
-              <span
-                aria-hidden
-                className="absolute -bottom-12 -left-10 w-32 h-32 rounded-full bg-halu-blue/15 blur-2xl"
-              />
               <div className="w-14 h-14 rounded-2xl bg-[#01359d] flex items-center justify-center">
                 <Eye className="text-white" size={26} />
               </div>
               <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#01359d]">Nuestra Visión</h2>
-              <p className="text-base md:text-lg leading-relaxed text-[#01359d]/90 font-medium">
+              <p className="text-base md:text-lg leading-relaxed text-[#01359d]">
                 En 2027 la Fundación Halü Bienestar Humano será reconocida a nivel
                 nacional e internacional por su liderazgo, innovación y
                 excelencia en el desarrollo y fortalecimiento de capacidades
@@ -248,28 +197,9 @@ const MisionVision = () => {
           </div>
         </section>
 
-
         {/* Collage */}
-        <section className="relative overflow-hidden bg-[#01359d] py-20 md:py-24">
-          <div
-            aria-hidden
-            className="absolute -top-32 -left-20 w-[420px] h-[420px] rounded-full opacity-30"
-            style={{
-              background: "hsl(var(--halu-yellow) / 0.55)",
-              filter: "blur(110px)",
-              animation: "blob-float 24s ease-in-out infinite",
-            }}
-          />
-          <div
-            aria-hidden
-            className="absolute -bottom-32 -right-20 w-[420px] h-[420px] rounded-full opacity-30"
-            style={{
-              background: "hsl(var(--halu-blue-light) / 0.6)",
-              filter: "blur(110px)",
-              animation: "blob-float 28s ease-in-out infinite reverse",
-            }}
-          />
-          <div className="container max-w-6xl relative">
+        <section className="bg-muted/30 py-20 md:py-24">
+          <div className="container max-w-6xl">
 
             <div
               ref={collageRef}
@@ -278,7 +208,7 @@ const MisionVision = () => {
               {collage.map((img, i) => (
                 <div
                   key={i}
-                  className={`mv-collage-item relative overflow-hidden rounded-2xl shadow-lg ring-2 ring-white/20 hover:ring-halu-yellow transition-all group ${
+                  className={`mv-collage-item relative overflow-hidden rounded-2xl shadow-sm group ${
                     i === 0 ? "col-span-2 md:col-span-2 md:row-span-2" : ""
                   }`}
                 >
@@ -295,7 +225,6 @@ const MisionVision = () => {
             </div>
           </div>
         </section>
-
       </main>
 
       <Footer />
