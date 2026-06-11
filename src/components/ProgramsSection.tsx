@@ -89,13 +89,15 @@ const ProgramsSection = () => {
     const trigger = ScrollTrigger.create({
       trigger: sectionRef.current,
       start: "top top",
-      end: `+=${window.innerHeight * (totalCards * 0.6)}`,
+      end: `+=${window.innerHeight * ((totalCards - 1) * 0.5)}`,
       pin: true,
       pinSpacing: true,
       scrub: 1,
       onUpdate: (self) => {
         const progress = self.progress;
-        const activeIndex = Math.min(Math.floor(progress / segmentSize), totalCards - 1);
+        const transitions = Math.max(totalCards - 1, 1);
+        const segmentSize = 1 / transitions;
+        const activeIndex = Math.min(Math.floor(progress / segmentSize), transitions - 1);
         const segProgress = (progress - activeIndex * segmentSize) / segmentSize;
 
         cards.forEach((card, i) => {
@@ -196,17 +198,6 @@ const ProgramsSection = () => {
         ))}
       </div>
 
-      {/* Outro */}
-      <div className="bg-muted py-10 md:py-14 text-center">
-        <div className="container max-w-2xl">
-          <h3 className="font-heading text-2xl md:text-3xl font-bold text-halu-blue-dark">
-            Cinco frentes, una sola misión.
-          </h3>
-          <p className="mt-3 text-muted-foreground">
-            Construir bienestar con las comunidades, en cada territorio.
-          </p>
-        </div>
-      </div>
     </section>
   );
 };
