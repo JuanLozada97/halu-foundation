@@ -316,7 +316,7 @@ const NuestrasAcciones = () => {
               </p>
             </header>
 
-            <div className="acc-block rounded-3xl bg-card border border-border shadow-sm p-4 md:p-8 mb-12">
+            <div className="acc-areas-diagram rounded-3xl bg-card border border-border shadow-sm p-4 md:p-8 mb-12">
               <AreasProgramaticasDiagram />
             </div>
 
