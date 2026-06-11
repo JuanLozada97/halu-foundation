@@ -83,7 +83,11 @@ const MisionVision = () => {
     const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 100);
 
 
-    return () => ctx.revert();
+    return () => {
+      window.clearTimeout(refreshId);
+      ctx.revert();
+    };
+
   }, []);
 
   return (
