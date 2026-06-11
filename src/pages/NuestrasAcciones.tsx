@@ -136,10 +136,16 @@ const NuestrasAcciones = () => {
       ];
       gsap.utils.toArray<HTMLElement>(".acc-linea-card").forEach((el, i) => {
         const v = lineaVariants[i % lineaVariants.length];
-        gsap.from(el, {
-          ...v,
+        gsap.set(el, v);
+        gsap.to(el, {
+          x: 0,
+          y: 0,
+          scale: 1,
+          rotation: 0,
+          opacity: 1,
           duration: 0.9,
-          scrollTrigger: { trigger: el, start: "top 85%" },
+          ease: v.ease,
+          scrollTrigger: { trigger: el, start: "top 90%", once: true },
         });
       });
     }, mainRef);
