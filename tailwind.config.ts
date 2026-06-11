@@ -104,6 +104,30 @@ export default {
           "33%": { transform: "translate(40px, -30px) scale(1.08)" },
           "66%": { transform: "translate(-30px, 25px) scale(0.95)" },
         },
+        "slide-in-left": {
+          from: { opacity: "0", transform: "translateX(-80px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
+        },
+        "slide-in-right": {
+          from: { opacity: "0", transform: "translateX(80px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
+        },
+        "slide-in-down": {
+          from: { opacity: "0", transform: "translateY(-60px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "zoom-in-soft": {
+          from: { opacity: "0", transform: "scale(0.85)" },
+          to: { opacity: "1", transform: "scale(1)" },
+        },
+        "ken-burns": {
+          "0%": { transform: "scale(1) translate(0,0)" },
+          "100%": { transform: "scale(1.15) translate(-2%, -1%)" },
+        },
+        "shimmer": {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -112,6 +136,12 @@ export default {
         "fade-in-up": "fade-in-up 0.6s ease-out forwards",
         "gradient-shift": "gradient-shift 18s ease-in-out infinite",
         "blob-float": "blob-float 22s ease-in-out infinite",
+        "slide-in-left": "slide-in-left 0.9s cubic-bezier(0.22,1,0.36,1) forwards",
+        "slide-in-right": "slide-in-right 0.9s cubic-bezier(0.22,1,0.36,1) forwards",
+        "slide-in-down": "slide-in-down 0.8s cubic-bezier(0.22,1,0.36,1) forwards",
+        "zoom-in-soft": "zoom-in-soft 1s cubic-bezier(0.22,1,0.36,1) forwards",
+        "ken-burns": "ken-burns 8s ease-out forwards",
+        "shimmer": "shimmer 3s linear infinite",
       },
     },
   },
