@@ -26,7 +26,7 @@ const PartnerItem = ({ p }: { p: (typeof partners)[number] }) => (
       <img
         src={p.logo}
         alt={p.name}
-        className="h-16 md:h-20 w-auto object-contain grayscale opacity-80 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100 group-hover:drop-shadow-[0_6px_12px_hsl(var(--halu-blue)/0.35)]"
+        className="h-16 md:h-20 w-auto object-contain transition-all duration-300 group-hover:drop-shadow-[0_6px_12px_hsl(var(--halu-blue)/0.35)]"
       />
     ) : (
       <span className="font-heading font-bold text-base md:text-lg text-muted-foreground transition-colors px-4 py-2 border border-primary/30 bg-primary/5 rounded-md group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary text-center">
