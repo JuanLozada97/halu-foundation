@@ -100,7 +100,7 @@ const MisionVision = () => {
           {/* Blobs */}
           <div
             aria-hidden
-            className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full -z-10 opacity-50"
+            className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full -z-10 opacity-65"
             style={{
               background: "hsl(var(--halu-blue) / 0.45)",
               filter: "blur(90px)",
@@ -109,11 +109,20 @@ const MisionVision = () => {
           />
           <div
             aria-hidden
-            className="absolute -bottom-32 -right-20 w-[380px] h-[380px] rounded-full -z-10 opacity-40"
+            className="absolute -bottom-32 -right-20 w-[380px] h-[380px] rounded-full -z-10 opacity-55"
             style={{
               background: "hsl(var(--halu-yellow) / 0.5)",
               filter: "blur(100px)",
               animation: "blob-float 26s ease-in-out infinite reverse",
+            }}
+          />
+          <div
+            aria-hidden
+            className="absolute top-1/3 right-10 w-[220px] h-[220px] rounded-full -z-10 opacity-50"
+            style={{
+              background: "hsl(var(--halu-orange) / 0.35)",
+              filter: "blur(80px)",
+              animation: "blob-float 20s ease-in-out infinite",
             }}
           />
 
@@ -122,9 +131,10 @@ const MisionVision = () => {
               Misión y Visión
             </h1>
             <div
-              className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary animate-fade-in-up"
+              className="mx-auto mt-4 w-20 h-1.5 rounded-full bg-secondary animate-fade-in-up"
               style={{ animationDelay: "0.15s" }}
             />
+
             <p
               className="mt-6 text-lg text-muted-foreground leading-relaxed animate-fade-in-up"
               style={{ animationDelay: "0.3s" }}
