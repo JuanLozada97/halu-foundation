@@ -64,9 +64,8 @@ const MisionVision = () => {
         },
       });
 
-      // Collage stagger
+      // Collage stagger (sin opacity para evitar quedar oculto si el trigger no dispara)
       gsap.from(".mv-collage-item", {
-        opacity: 0,
         y: 30,
         scale: 0.96,
         duration: 0.7,
@@ -78,6 +77,7 @@ const MisionVision = () => {
           toggleActions: "play none none none",
         },
       });
+
     });
 
     const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 100);
