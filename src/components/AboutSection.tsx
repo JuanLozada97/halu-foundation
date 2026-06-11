@@ -286,7 +286,7 @@ const AboutSection = () => {
     <section id="nosotros" className="bg-background">
       <HaluEsSection />
       {/* Encabezado emocional */}
-      <div className="pt-24 md:pt-32 pb-8 md:pb-10 text-center">
+      <div className="pt-24 md:pt-32 pb-4 md:pb-6 text-center">
         <div className="container max-w-3xl">
           <h2 className="font-heading text-3xl md:text-5xl font-bold text-primary leading-tight">
             Creemos en el poder de las comunidades
