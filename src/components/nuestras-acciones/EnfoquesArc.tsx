@@ -189,10 +189,13 @@ const EnfoquesArc = () => {
     const cards = cardsRef.current.filter(Boolean) as HTMLButtonElement[];
     if (!section || cards.length === 0) return;
 
-    const stickyHeight = window.innerHeight * 5;
     const totalCards = cards.length;
     const arcAngle = Math.PI * 0.5;
     const startAngle = Math.PI / 2 - arcAngle / 2;
+    const cardSpacing = 0.14;
+    // Scroll length proportional to number of cards so it ends right
+    // when the last card reaches the center (no blank tail).
+    const stickyHeight = window.innerHeight * Math.max(2, (totalCards - 1) * 0.9);
 
     const getRadius = () =>
       window.innerWidth < 900
@@ -202,9 +205,10 @@ const EnfoquesArc = () => {
     let lastActive = -1;
     const positionCards = (progress = 0) => {
       const radius = getRadius();
-      const cardSpacing = 0.14;
-      const initialOffset = -cardSpacing * (totalCards - 1) * 0.5;
-      const totalTravel = 1 - initialOffset;
+      // Start: first card (cardOffset = (totalCards-1)*cardSpacing) centered (cardProgress = 0.5)
+      // End:   last card  (cardOffset = 0)                          centered (cardProgress = 0.5)
+      const initialOffset = 0.5 - (totalCards - 1) * cardSpacing;
+      const totalTravel = (totalCards - 1) * cardSpacing;
       const arcProgress = initialOffset + progress * totalTravel;
 
       let bestIdx = 0;
