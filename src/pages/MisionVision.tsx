@@ -165,10 +165,12 @@ const MisionVision = () => {
                 Nuestra Misión
               </h2>
               <p className="text-base md:text-lg leading-relaxed text-white">
-                Acompañar a personas y comunidades en su camino hacia el bienestar humano,
-                promoviendo el acceso a salud, agua segura, educación y desarrollo
-                comunitario, desde el respeto por los saberes locales y la diversidad
-                étnica y cultural de los territorios donde trabajamos.
+                En la Fundación Halü Bienestar Humano gestionamos alternativas de
+                respuesta humanitaria y superación de las crisis de personas y
+                comunidades, con acciones colectivas, participativas y de
+                intercambio de saberes, que contribuyen a recuperar y mejorar las
+                condiciones de vida digna, desarrollar capacidades, fortalecer
+                organizaciones de base y proteger el planeta.
               </p>
             </article>
 
