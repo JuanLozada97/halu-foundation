@@ -125,13 +125,22 @@ const NuestrasAcciones = () => {
         scrollTrigger: { trigger: "#areas", start: "top 75%" },
       });
 
-      gsap.from(".acc-linea-card", {
-        opacity: 0,
-        y: 30,
-        duration: 0.7,
-        ease: "power2.out",
-        stagger: 0.1,
-        scrollTrigger: { trigger: "#lineas", start: "top 75%" },
+      // Animaciones variadas por tarjeta de línea estratégica
+      const lineaVariants = [
+        { x: 80, opacity: 0, ease: "power3.out" },                 // 0 — slide desde la derecha
+        { x: -80, opacity: 0, ease: "power3.out" },                // 1 — slide desde la izquierda
+        { y: 60, opacity: 0, ease: "power3.out" },                 // 2 — sube con fade
+        { scale: 0.8, opacity: 0, ease: "back.out(1.6)" },         // 3 — zoom in
+        { y: -60, opacity: 0, ease: "power3.out" },                // 4 — cae desde arriba
+        { rotation: -6, x: 60, opacity: 0, ease: "power3.out" },   // 5 — entra girando
+      ];
+      gsap.utils.toArray<HTMLElement>(".acc-linea-card").forEach((el, i) => {
+        const v = lineaVariants[i % lineaVariants.length];
+        gsap.from(el, {
+          ...v,
+          duration: 0.9,
+          scrollTrigger: { trigger: el, start: "top 85%" },
+        });
       });
     }, mainRef);
 
@@ -353,49 +362,40 @@ const NuestrasAcciones = () => {
                 }
 
                 return (
-                  <div
+                  <article
                     key={l.titulo}
                     tabIndex={0}
-                    className="acc-linea-card group relative min-h-[380px] outline-none [perspective:1200px] focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
+                    className="acc-linea-card group relative min-h-[380px] rounded-2xl overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-sm hover:shadow-xl transition-shadow duration-500"
                   >
-                    <div className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)]">
-                      {/* Front */}
-                      <article
-                        className="absolute inset-0 rounded-2xl bg-card border border-border shadow-sm overflow-hidden flex items-center justify-center text-center p-6 md:p-8 [backface-visibility:hidden] [-webkit-backface-visibility:hidden] text-primary-foreground py-12 bg-[#01359d]"
-                      >
-                        <span
-                          className="absolute left-0 top-0 bottom-0 w-1.5"
-                          style={{ backgroundColor: l.color }}
-                          aria-hidden
-                        />
-                        <h3
-                          className="font-heading text-xl md:text-2xl font-bold uppercase tracking-wide text-white"
-                        >
-                          {l.titulo}
-                        </h3>
-                      </article>
-
-                      {/* Back */}
-                      <article
-                        className="absolute inset-0 rounded-2xl bg-card border border-border shadow-md overflow-hidden p-6 md:p-8 [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)]"
-                      >
-                        <span
-                          className="absolute left-0 top-0 bottom-0 w-1.5"
-                          style={{ backgroundColor: l.color }}
-                          aria-hidden
-                        />
-                        <h3
-                          className="font-heading text-lg md:text-xl font-bold mb-3 uppercase tracking-wide pl-3"
-                          style={{ color: l.color }}
-                        >
-                          {l.titulo}
-                        </h3>
-                        <p className="text-muted-foreground leading-relaxed text-sm md:text-base pl-3">
-                          {l.texto}
-                        </p>
-                      </article>
+                    {/* Fondo / portada */}
+                    <div
+                      className="absolute inset-0 flex items-center justify-center text-center p-6 md:p-8 transition-transform duration-500 group-hover:scale-105 group-focus-within:scale-105"
+                      style={{ backgroundColor: l.color }}
+                      aria-hidden
+                    />
+                    <span
+                      className="absolute left-0 top-0 bottom-0 w-1.5 bg-halu-yellow z-10"
+                      aria-hidden
+                    />
+                    <div className="relative z-10 flex h-full min-h-[380px] items-center justify-center p-6 md:p-8 text-center transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0">
+                      <h3 className="font-heading text-xl md:text-2xl font-bold uppercase tracking-wide text-white drop-shadow">
+                        {l.titulo}
+                      </h3>
                     </div>
-                  </div>
+
+                    {/* Contenido revelado */}
+                    <div className="absolute inset-0 z-20 bg-card p-6 md:p-8 translate-y-full opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                      <h3
+                        className="font-heading text-lg md:text-xl font-bold mb-3 uppercase tracking-wide pl-3"
+                        style={{ color: l.color }}
+                      >
+                        {l.titulo}
+                      </h3>
+                      <p className="text-muted-foreground leading-relaxed text-sm md:text-base pl-3">
+                        {l.texto}
+                      </p>
+                    </div>
+                  </article>
                 );
               })}
             </div>
