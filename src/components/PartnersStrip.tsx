@@ -20,16 +20,16 @@ const PartnerItem = ({ p }: { p: (typeof partners)[number] }) => (
   <a
     href={p.href}
     title={p.name}
-    className="group flex items-center justify-center shrink-0 w-48 md:w-56 h-16 transition-transform duration-300 ease-out hover:-translate-y-1 hover:scale-110"
+    className="group flex items-center justify-center shrink-0 w-56 md:w-72 h-28 md:h-32 rounded-2xl bg-white/70 backdrop-blur border border-border/60 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:border-primary/40"
   >
     {p.logo ? (
       <img
         src={p.logo}
         alt={p.name}
-        className="h-10 md:h-14 w-auto object-contain transition-all duration-300 group-hover:drop-shadow-[0_6px_12px_hsl(var(--halu-blue)/0.35)]"
+        className="h-16 md:h-20 w-auto object-contain grayscale opacity-80 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100 group-hover:drop-shadow-[0_6px_12px_hsl(var(--halu-blue)/0.35)]"
       />
     ) : (
-      <span className="font-heading font-bold text-sm md:text-base text-muted-foreground group-hover:text-primary transition-colors px-3 py-2 border border-border rounded-md group-hover:border-primary text-center">
+      <span className="font-heading font-bold text-base md:text-lg text-muted-foreground transition-colors px-4 py-2 border border-primary/30 bg-primary/5 rounded-md group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary text-center">
         {p.name}
       </span>
     )}
@@ -66,10 +66,33 @@ const PartnersStrip = () => {
   const loop = [...partners, ...partners];
 
   return (
-    <section className="bg-background border-b border-border py-6" aria-label="Cooperantes">
-      <div className="container px-4">
+    <section
+      className="relative overflow-hidden bg-gradient-to-b from-background via-primary/5 to-background border-b border-border py-16 md:py-20"
+      aria-label="Cooperantes"
+    >
+      {/* Decorative blobs */}
+      <div className="pointer-events-none absolute -top-16 -left-16 w-72 h-72 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-16 -right-16 w-72 h-72 rounded-full bg-halu-yellow/20 blur-3xl" aria-hidden="true" />
+
+      <div className="container px-4 relative">
+        {/* Heading */}
+        <div className="text-center max-w-2xl mx-auto">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <span className="h-px w-10 bg-primary/60" aria-hidden="true" />
+            <span className="font-heading text-xs md:text-sm font-semibold tracking-[0.2em] uppercase text-primary">
+              Aliados y cooperantes
+            </span>
+            <span className="h-px w-10 bg-primary/60" aria-hidden="true" />
+          </div>
+          <h2 className="font-heading font-bold text-3xl md:text-4xl text-halu-dark-blue">
+            Trabajamos de la mano con
+          </h2>
+          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-halu-yellow" aria-hidden="true" />
+        </div>
+
+        {/* Carousel */}
         <div
-          className="overflow-hidden"
+          className="overflow-hidden mt-10 md:mt-12"
           style={{
             WebkitMaskImage:
               "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
@@ -80,13 +103,13 @@ const PartnersStrip = () => {
           onMouseLeave={handleLeave}
         >
           {reduced ? (
-            <div className="flex justify-center gap-12">
-              {partners.slice(0, 3).map((p) => (
+            <div className="flex flex-wrap justify-center gap-10">
+              {partners.map((p) => (
                 <PartnerItem key={p.name} p={p} />
               ))}
             </div>
           ) : (
-            <motion.div className="flex gap-12 w-max" animate={controls}>
+            <motion.div className="flex gap-10 md:gap-16 w-max" animate={controls}>
               {loop.map((p, i) => (
                 <PartnerItem key={`${p.name}-${i}`} p={p} />
               ))}
