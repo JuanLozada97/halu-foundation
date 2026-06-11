@@ -116,13 +116,50 @@ const NuestrasAcciones = () => {
         });
       });
 
-      gsap.from(".acc-area-card", {
-        opacity: 0,
-        y: 30,
-        duration: 0.7,
-        ease: "power2.out",
-        stagger: 0.12,
-        scrollTrigger: { trigger: "#areas", start: "top 75%" },
+      // Animación de entrada para el diagrama de áreas programáticas
+      const diagramImg = document.querySelector<HTMLElement>(".acc-areas-diagram img");
+      if (diagramImg) {
+        gsap.fromTo(
+          diagramImg,
+          { scale: 0.92, opacity: 0, y: 40 },
+          {
+            scale: 1,
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: { trigger: ".acc-areas-diagram", start: "top 80%", once: true },
+          }
+        );
+      }
+
+      // Animaciones variadas para las cards de áreas programáticas
+      const areaCardVariants = [
+        { x: 60, opacity: 0, ease: "power3.out" },
+        { x: -60, opacity: 0, ease: "power3.out" },
+        { y: 50, opacity: 0, ease: "power3.out" },
+        { y: 50, x: 30, opacity: 0, ease: "power3.out" },
+      ];
+      gsap.utils.toArray<HTMLElement>(".acc-area-card").forEach((el, i) => {
+        const { ease, ...fromVars } = areaCardVariants[i % areaCardVariants.length];
+        gsap.fromTo(
+          el,
+          fromVars,
+          {
+            x: 0,
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease,
+            immediateRender: true,
+            scrollTrigger: {
+              trigger: el,
+              start: "top 90%",
+              once: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
       });
 
       // Animaciones variadas por tarjeta de línea estratégica
