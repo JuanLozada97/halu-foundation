@@ -131,7 +131,7 @@ const ProgramsSection = () => {
   return (
     <section id="programas" aria-label="Nuestros Programas">
       {/* Intro */}
-      <div className="bg-muted py-20 md:py-28">
+      <div className="bg-muted py-12 md:py-16">
         <div className="container max-w-3xl text-center">
           <p className="text-sm font-semibold tracking-widest uppercase text-halu-orange mb-4">
             Lo que hacemos
