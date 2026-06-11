@@ -57,7 +57,11 @@ const MisionVision = () => {
         duration: 0.9,
         ease: "power3.out",
         stagger: 0.18,
-        scrollTrigger: { trigger: cardsRef.current, start: "top 80%" },
+        scrollTrigger: {
+          trigger: cardsRef.current,
+          start: "top 95%",
+          toggleActions: "play none none none",
+        },
       });
 
       // Collage stagger
@@ -68,9 +72,16 @@ const MisionVision = () => {
         duration: 0.7,
         ease: "power2.out",
         stagger: 0.08,
-        scrollTrigger: { trigger: collageRef.current, start: "top 80%" },
+        scrollTrigger: {
+          trigger: collageRef.current,
+          start: "top 95%",
+          toggleActions: "play none none none",
+        },
       });
     });
+
+    const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 100);
+
 
     return () => ctx.revert();
   }, []);
