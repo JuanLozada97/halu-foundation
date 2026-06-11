@@ -43,7 +43,7 @@ const Historia = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
-        title="Nuestra Historia | Fundación Halü"
+        title="Sueños y Aspiraciones | Fundación Halü"
         description="Conoce la trayectoria de la Fundación Halü desde 2009: presencia en más de 20 departamentos y certificación HQAI 2025 en Suramérica."
         path="/historia"
       />
@@ -81,7 +81,7 @@ const Historia = () => {
 
         <div className="container max-w-3xl relative">
           <h1 className="font-heading text-4xl md:text-5xl font-bold text-primary leading-tight animate-fade-in-up">
-            Nuestra Historia
+            Sueños y Aspiraciones
           </h1>
           <div
             className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary animate-fade-in-up"
