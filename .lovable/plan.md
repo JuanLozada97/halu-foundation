@@ -1,58 +1,31 @@
-## Refactor: Sección "Halü es"
+## Objetivo
+Hacer el espaciado entre secciones consistente y responsive en la home, sin tocar contenido ni estilos visuales.
 
-Reemplazar el componente actual `src/components/HaluEsSectionGrid.tsx` por un layout radial centrado en el símbolo de Halü, eliminando toda la lógica e interactividad de pilares (selección, panel de detalle, imágenes, descripciones largas, estado activo).
+## Diagnóstico actual
 
-### Estructura visual
+| Sección | Padding actual | Problema |
+|---|---|---|
+| `PartnersStrip` | `py-16 md:py-20` | OK (referencia) |
+| `HaluEsSection` (dentro de `AboutSection`) | `py-20 md:py-28` | OK |
+| `AboutSection` intro ("Creemos en…") | `pt-24 md:pt-32 pb-4 md:pb-6` | Top excesivo tras Halü; bottom muy corto antes del slider |
+| `AboutSection` slider 3D | `h-screen` sin padding | OK (full-bleed) |
+| `ImpactSection` | `h-screen` full-bleed | OK |
+| `ProgramsSection` intro | `pt-6 pb-3 md:pt-8 md:pb-5` | Demasiado apretado; rompe el ritmo respecto al resto |
+| `ProgramsSection` sticky cards | `h-screen` | OK |
+| `ContactSection` | `py-28` | Sin variante responsive (muy alto en móvil) |
 
-```text
-            ◦ Acción colaborativa
-                 y solidaria
-       ◦                              ◦
-  Incidencia                      Compromiso
-  local en la                       social
-  agenda global
-                  ┌────────┐
-                  │  LOGO  │
-                  │ Halü   │
-                  │  es:   │
-                  └────────┘
-       ◦                              ◦
-  Acción                          Educación y
-  intersectorial,                 comunicación
-  intercultural                   para el cambio
-  e inclusiva
-            ◦ Apuestas alternativas
-                 al desarrollo
-```
+## Escala unificada (tokens implícitos)
 
-- Centro: símbolo `haluSymbol` (existente, `@/assets/halu-symbol.png`) dentro de un círculo con halo suave (reutilizando estilo actual del `Identity`: glow `bg-secondary/40 blur-2xl` + `rounded-full bg-background shadow-xl`). Debajo del logo, el texto destacado `Halü es:` en `font-heading` tamaño grande.
-- Alrededor: 6 viñetas, cada una con un punto/ícono pequeño + el texto del concepto, posicionadas radialmente alrededor del centro en desktop (md+) mediante coordenadas absolutas. En mobile, fallback a lista vertical centrada (grid o flex column) para legibilidad.
-- Líneas guía sutiles opcionales (SVG `stroke-primary/10`) conectando el centro con cada viñeta para reforzar la metáfora radial. Decoración de fondo (`BackgroundDecor` actual con blobs + grid) se mantiene.
+- Secciones de contenido estándar: `py-16 md:py-24`
+- Secciones de énfasis / con mucho aire (hero secundario, contacto): `py-20 md:py-28`
+- Bloques "intro" (eyebrow + título + bajada) antes de un módulo full-bleed: `pt-20 md:pt-28 pb-10 md:pb-14`
 
-### Contenido (al pie de la letra)
+## Cambios
 
-Las 6 viñetas, en este orden:
+1. **`src/components/ContactSection.tsx`** — `py-28` → `py-20 md:py-28`.
+2. **`src/components/ProgramsSection.tsx`** (intro, línea 134) — `pt-6 pb-3 md:pt-8 md:pb-5` → `pt-20 md:pt-28 pb-10 md:pb-14` para igualar el aire del intro de "Nosotros".
+3. **`src/components/AboutSection.tsx`** (intro, línea 289) — `pt-24 md:pt-32 pb-4 md:pb-6` → `pt-20 md:pt-28 pb-10 md:pb-14` (reduce el salto tras Halü y abre respiro antes del slider).
+4. No se tocan `HeroSection`, `PartnersStrip`, `HaluEsSection`, `ImpactSection` ni los bloques `h-screen` (ya están correctos).
 
-1. Acción colaborativa y solidaria
-2. Compromiso social
-3. Educación y comunicación para el cambio
-4. Apuestas alternativas al desarrollo
-5. Acción intersectorial, intercultural e inclusiva
-6. Incidencia local en la agenda global
-
-### Cambios técnicos
-
-- Reescribir `src/components/HaluEsSectionGrid.tsx`:
-  - Eliminar: `useState`, array `items` con `icon/description/supporting/image/details`, componentes `Identity`, `PilarCard`, `DetailPanel`, imports de íconos Lucide y `ArrowRight/ArrowUpRight`.
-  - Mantener: import de `haluSymbol`, `BackgroundDecor`, `<section>` wrapper con `bg-halu-blue-light/20` y padding.
-  - Nuevo array simple `const concepts: string[]` con los 6 textos.
-  - Nuevo render: contenedor cuadrado relativo (ej. `aspect-square max-w-3xl mx-auto`) con el centro absolutamente posicionado y las 6 viñetas distribuidas en 6 ángulos (0°, 60°, 120°, 180°, 240°, 300°) usando `top/left` con `transform: translate(-50%,-50%)`.
-  - Mobile (`< md`): renderizar viñetas como lista en columna debajo del logo central; ocultar la versión absoluta.
-- No tocar `AboutSection.tsx` ni otros archivos: el componente se sigue invocando igual en línea 287.
-- Sin nuevas dependencias.
-
-### Accesibilidad
-
-- `<h2>` con "Halü es" sigue presente para jerarquía semántica.
-- Las viñetas como `<ul><li>` para que lectores de pantalla las anuncien como lista; el posicionamiento radial es puramente visual.
-- `alt` del logo: "Símbolo de la Fundación Halü".
+## Verificación
+Revisar el preview en móvil (375), tablet (768) y desktop (1440) confirmando transiciones suaves entre Partners → Nosotros → Slider → Impact → Programas → Contacto → Footer.

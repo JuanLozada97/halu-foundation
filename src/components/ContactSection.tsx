@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 const ContactSection = () => {
   return (
-    <section id="contacto" className="py-28 bg-background">
+    <section id="contacto" className="py-20 md:py-28 bg-background">
       <div className="container max-w-4xl text-center">
         <h2 className="font-heading text-3xl md:text-5xl font-bold text-foreground mb-6">
           ¿Hablamos?
