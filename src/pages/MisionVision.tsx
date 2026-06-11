@@ -235,8 +235,26 @@ const MisionVision = () => {
 
 
         {/* Collage */}
-        <section className="bg-muted/30 py-20 md:py-24">
-          <div className="container max-w-6xl">
+        <section className="relative overflow-hidden bg-[#01359d] py-20 md:py-24">
+          <div
+            aria-hidden
+            className="absolute -top-32 -left-20 w-[420px] h-[420px] rounded-full opacity-30"
+            style={{
+              background: "hsl(var(--halu-yellow) / 0.55)",
+              filter: "blur(110px)",
+              animation: "blob-float 24s ease-in-out infinite",
+            }}
+          />
+          <div
+            aria-hidden
+            className="absolute -bottom-32 -right-20 w-[420px] h-[420px] rounded-full opacity-30"
+            style={{
+              background: "hsl(var(--halu-blue-light) / 0.6)",
+              filter: "blur(110px)",
+              animation: "blob-float 28s ease-in-out infinite reverse",
+            }}
+          />
+          <div className="container max-w-6xl relative">
 
             <div
               ref={collageRef}
@@ -245,7 +263,7 @@ const MisionVision = () => {
               {collage.map((img, i) => (
                 <div
                   key={i}
-                  className={`mv-collage-item relative overflow-hidden rounded-2xl shadow-sm group ${
+                  className={`mv-collage-item relative overflow-hidden rounded-2xl shadow-lg ring-2 ring-white/20 hover:ring-halu-yellow transition-all group ${
                     i === 0 ? "col-span-2 md:col-span-2 md:row-span-2" : ""
                   }`}
                 >
@@ -262,6 +280,7 @@ const MisionVision = () => {
             </div>
           </div>
         </section>
+
       </main>
 
       <Footer />
