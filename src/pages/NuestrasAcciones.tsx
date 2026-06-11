@@ -133,23 +133,24 @@ const NuestrasAcciones = () => {
         );
       }
 
-      // Animaciones variadas para las cards de áreas programáticas
+      // Animaciones de movimiento para las cards de áreas programáticas
+      // Las cards se desplazan hasta su posición desde diferentes direcciones (sin fade)
       const areaCardVariants = [
-        { x: 60, opacity: 0, ease: "power3.out" },
-        { x: -60, opacity: 0, ease: "power3.out" },
-        { y: 50, opacity: 0, ease: "power3.out" },
-        { y: 50, x: 30, opacity: 0, ease: "power3.out" },
+        { x: 220, y: 0, ease: "power4.out" },        // entra desde la derecha
+        { x: -220, y: 0, ease: "power4.out" },       // entra desde la izquierda
+        { x: 0, y: 180, ease: "power4.out" },        // sube desde abajo
+        { x: -180, y: -120, ease: "power4.out" },    // diagonal superior izquierda
       ];
       gsap.utils.toArray<HTMLElement>(".acc-area-card").forEach((el, i) => {
         const { ease, ...fromVars } = areaCardVariants[i % areaCardVariants.length];
         gsap.fromTo(
           el,
-          fromVars,
+          { ...fromVars, opacity: 1 },
           {
             x: 0,
             y: 0,
             opacity: 1,
-            duration: 0.85,
+            duration: 1,
             ease,
             immediateRender: true,
             scrollTrigger: {
