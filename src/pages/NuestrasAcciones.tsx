@@ -135,19 +135,31 @@ const NuestrasAcciones = () => {
         { rotation: -6, x: 60, opacity: 0, ease: "power3.out" },   // 5 — entra girando
       ];
       gsap.utils.toArray<HTMLElement>(".acc-linea-card").forEach((el, i) => {
-        const v = lineaVariants[i % lineaVariants.length];
-        gsap.set(el, v);
-        gsap.to(el, {
-          x: 0,
-          y: 0,
-          scale: 1,
-          rotation: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: v.ease,
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
-        });
+        const { ease, ...fromVars } = lineaVariants[i % lineaVariants.length];
+        gsap.fromTo(
+          el,
+          fromVars,
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            rotation: 0,
+            opacity: 1,
+            duration: 0.9,
+            ease,
+            immediateRender: true,
+            scrollTrigger: {
+              trigger: el,
+              start: "top 92%",
+              once: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
       });
+
+      // Recalcula posiciones tras el primer layout (otras animaciones desplazan el contenido)
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }, mainRef);
 
     return () => ctx.revert();
