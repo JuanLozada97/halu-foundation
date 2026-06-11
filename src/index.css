@@ -100,3 +100,17 @@
     font-family: 'Montserrat', sans-serif;
   }
 }
+
+/* Historia page reveal animations */
+.hist-block,
+.hist-hqai {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.215, 0.61, 0.355, 1),
+              transform 0.9s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.hist-block.is-visible,
+.hist-hqai.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

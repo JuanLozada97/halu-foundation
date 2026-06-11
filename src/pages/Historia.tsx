@@ -1,6 +1,4 @@
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Award } from "lucide-react";
 import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
@@ -10,34 +8,36 @@ import historia1 from "@/assets/historia-1.webp";
 import historia2 from "@/assets/historia-2.webp";
 import historia3 from "@/assets/historia-3.webp";
 
-gsap.registerPlugin(ScrollTrigger);
-
 const Historia = () => {
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    const blocks = mainRef.current?.querySelectorAll<HTMLElement>(".hist-block, .hist-hqai");
+    if (!blocks) return;
 
-    const ctx = gsap.context(() => {
-      gsap.from(".hist-block", {
-        opacity: 0,
-        y: 40,
-        duration: 0.9,
-        ease: "power3.out",
-        stagger: 0.15,
-        scrollTrigger: { trigger: mainRef.current, start: "top 80%" },
+    if (reduce) {
+      blocks.forEach((el) => {
+        el.style.opacity = "1";
+        el.style.transform = "none";
       });
-      gsap.from(".hist-hqai", {
-        opacity: 0,
-        y: 40,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".hist-hqai", start: "top 85%" },
-      });
-    });
+      return;
+    }
 
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
+    );
+
+    blocks.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   return (
