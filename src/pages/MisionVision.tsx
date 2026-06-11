@@ -76,7 +76,8 @@ const MisionVision = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-halu-blue-light/15 via-background to-halu-blue-light/10">
+
       <SEO
         title="Misión y Visión | Fundación Halü"
         description="Misión y visión de la Fundación Halü: promover el bienestar humano, la dignidad y el desarrollo comunitario con enfoque intercultural en Colombia."
