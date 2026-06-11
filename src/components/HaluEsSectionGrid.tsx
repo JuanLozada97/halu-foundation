@@ -73,15 +73,6 @@ const HaluEsSectionGrid = () => {
     <section className="relative overflow-hidden bg-halu-blue-light/20 py-20 md:py-28">
       <BackgroundDecor />
       <div className="container relative z-10">
-        <div className="text-center mb-12 md:mb-16">
-          <span className="inline-block text-xs font-heading font-semibold tracking-[0.18em] uppercase text-secondary-foreground bg-secondary px-3 py-1 rounded-full">
-            Quiénes somos
-          </span>
-          <p className="mt-6 max-w-2xl mx-auto text-base md:text-lg text-muted-foreground leading-relaxed">
-            Una organización colombiana que cree en la fuerza del trabajo
-            conjunto y la solidaridad, articulada en torno a estos pilares.
-          </p>
-        </div>
 
         {/* Desktop: radial layout */}
         <div className="hidden md:block">
