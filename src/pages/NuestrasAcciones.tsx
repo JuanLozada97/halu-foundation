@@ -125,13 +125,22 @@ const NuestrasAcciones = () => {
         scrollTrigger: { trigger: "#areas", start: "top 75%" },
       });
 
-      gsap.from(".acc-linea-card", {
-        opacity: 0,
-        y: 30,
-        duration: 0.7,
-        ease: "power2.out",
-        stagger: 0.1,
-        scrollTrigger: { trigger: "#lineas", start: "top 75%" },
+      // Animaciones variadas por tarjeta de línea estratégica
+      const lineaVariants = [
+        { x: 80, opacity: 0, ease: "power3.out" },                 // 0 — slide desde la derecha
+        { x: -80, opacity: 0, ease: "power3.out" },                // 1 — slide desde la izquierda
+        { y: 60, opacity: 0, ease: "power3.out" },                 // 2 — sube con fade
+        { scale: 0.8, opacity: 0, ease: "back.out(1.6)" },         // 3 — zoom in
+        { y: -60, opacity: 0, ease: "power3.out" },                // 4 — cae desde arriba
+        { rotation: -6, x: 60, opacity: 0, ease: "power3.out" },   // 5 — entra girando
+      ];
+      gsap.utils.toArray<HTMLElement>(".acc-linea-card").forEach((el, i) => {
+        const v = lineaVariants[i % lineaVariants.length];
+        gsap.from(el, {
+          ...v,
+          duration: 0.9,
+          scrollTrigger: { trigger: el, start: "top 85%" },
+        });
       });
     }, mainRef);
 
