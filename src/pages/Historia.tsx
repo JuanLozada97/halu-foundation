@@ -87,12 +87,6 @@ const Historia = () => {
             className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary animate-fade-in-up"
             style={{ animationDelay: "0.15s" }}
           />
-          <p
-            className="mt-6 text-lg text-muted-foreground leading-relaxed animate-fade-in-up"
-            style={{ animationDelay: "0.3s" }}
-          >
-            Sueños y Aspiraciones
-          </p>
         </div>
       </section>
 
