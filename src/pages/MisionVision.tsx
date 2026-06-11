@@ -184,9 +184,14 @@ const MisionVision = () => {
               </div>
               <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#01359d]">Nuestra Visión</h2>
               <p className="text-base md:text-lg leading-relaxed text-[#01359d]">
-                Soñamos con comunidades fortalecidas, autónomas y resilientes, donde cada
-                persona pueda ejercer plenamente sus derechos y construir, junto a otras,
-                una vida digna y en paz con su territorio.
+                En 2027 la Fundación Halü Bienestar Humano será reconocida a nivel
+                nacional e internacional por su liderazgo, innovación y
+                excelencia en el desarrollo y fortalecimiento de capacidades
+                comunitarias para la superación, recuperación y autogestión en
+                situaciones de crisis. Será referente en el accionar colectivo,
+                participativo, incluyente y solidario que conecta las
+                capacidades comunitarias con las ayudas del mundo hacia el logro
+                de los ODS y el bienestar humano.
               </p>
             </article>
           </div>
