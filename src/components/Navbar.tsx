@@ -8,7 +8,7 @@ const navLinks = [
   {
     label: "¿Quiénes somos?",
     dropdown: [
-      { label: "", href: "/historia" },
+      { label: "Sueños y Aspiraciones", href: "/historia" },
       { label: "Misión y Visión", href: "/mision-vision" },
       { label: "Nuestros Valores", href: "/nuestros-valores" },
       { label: "Nuestro Equipo", href: "/nuestro-equipo" },
