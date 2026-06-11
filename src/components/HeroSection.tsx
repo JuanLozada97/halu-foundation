@@ -46,20 +46,11 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-gradient-to-br from-halu-blue-dark/85 via-halu-blue-dark/65 to-halu-blue/70" />
 
       <div className="relative z-10 container text-center text-primary-foreground py-28 px-4">
-        <span
-          className="inline-block mb-6 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase bg-primary-foreground/10 backdrop-blur-md border border-primary-foreground/20 opacity-0 animate-slide-in-down"
-          style={{ animationDelay: "0.1s" }}
-        >
-          Fundación
-        </span>
-
         <h1
           className="font-heading font-extrabold leading-[0.95] mb-8 opacity-0 animate-zoom-in-soft text-[18vw] sm:text-[14vw] md:text-[11vw] lg:text-[10rem] xl:text-[12rem] tracking-tight drop-shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
           style={{ animationDelay: "0.25s" }}
         >
-          <span className="bg-gradient-to-r from-primary-foreground via-secondary to-primary-foreground bg-[length:200%_auto] bg-clip-text text-transparent animate-shimmer">
-            Fundación Halü
-          </span>
+          Fundación Halü
         </h1>
 
         <p
