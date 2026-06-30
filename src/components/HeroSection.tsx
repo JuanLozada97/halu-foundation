@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import TextureLayer from "@/components/decor/TextureLayer";
 import carrousel1 from "@/assets/carrousel-1.webp";
 import carrousel2 from "@/assets/carrousel-2.webp";
 import carrousel3 from "@/assets/carrousel-3.webp";
