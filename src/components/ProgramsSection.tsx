@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import TextureLayer from "@/components/decor/TextureLayer";
 import emergenciasImg from "@/assets/programs/emergencias.webp";
 import culturasImg from "@/assets/programs/culturas.webp";
 import envejecimientoImg from "@/assets/programs/envejecimiento.webp";
