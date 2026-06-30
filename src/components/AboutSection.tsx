@@ -286,6 +286,7 @@ const AboutSection = () => {
   return (
     <section id="nosotros" className="bg-background">
       <HaluEsSection />
+      <VideoSection />
       {/* Encabezado emocional */}
       <div className="pt-20 md:pt-28 pb-10 md:pb-14 text-center">
         <div className="container max-w-3xl">
