@@ -89,7 +89,7 @@ const ProgramsSection = () => {
     const trigger = ScrollTrigger.create({
       trigger: sectionRef.current,
       start: "top top",
-      end: `+=${window.innerHeight * ((totalCards - 1) * 0.5)}`,
+      end: `+=${window.innerHeight * ((totalCards - 1) * 0.35)}`,
       pin: true,
       pinSpacing: true,
       scrub: 1,
@@ -131,7 +131,7 @@ const ProgramsSection = () => {
   return (
     <section id="programas" aria-label="Nuestros Programas">
       {/* Intro */}
-      <div className="bg-muted pt-20 md:pt-28 pb-10 md:pb-14">
+      <div className="bg-muted pt-10 pb-5 md:pt-14 md:pb-7">
         <div className="container max-w-3xl text-center">
           <p className="text-sm font-semibold tracking-widest uppercase text-halu-orange mb-4">
             Lo que hacemos
@@ -159,7 +159,7 @@ const ProgramsSection = () => {
             ref={(el: HTMLDivElement | null) => {
               cardsRef.current[i] = el;
             }}
-            className="absolute top-1/2 left-1/2 w-[88%] md:w-[70%] h-[78%] md:h-[68%] flex flex-col md:flex-row gap-4 md:gap-6 p-6 md:p-10 rounded-2xl md:rounded-3xl shadow-2xl"
+            className="absolute top-1/2 left-1/2 w-[88%] md:w-[70%] h-[88%] md:h-[78%] flex flex-col md:flex-row gap-4 md:gap-6 p-6 md:p-10 rounded-2xl md:rounded-3xl shadow-2xl"
             style={{
               background: p.bg,
               color: p.text,
