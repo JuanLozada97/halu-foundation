@@ -1,4 +1,5 @@
 import haluSymbol from "@/assets/halu-symbol.png";
+import TextureLayer from "@/components/decor/TextureLayer";
 
 const concepts: string[] = [
   "Acción colaborativa y solidaria",
