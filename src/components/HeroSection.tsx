@@ -46,6 +46,10 @@ const HeroSection = () => {
       ))}
       <div className="absolute inset-0 bg-gradient-to-br from-halu-blue-dark/85 via-halu-blue-dark/65 to-halu-blue/70" />
 
+      {/* Decorative texture acentos */}
+      <TextureLayer variant="spiral" position="top-right" color="secondary" size="xl" opacity={0.18} />
+      <TextureLayer variant="dots" position="bottom-left" color="secondary" size="lg" opacity={0.18} />
+
       <div className="relative z-10 container text-center text-primary-foreground py-28 px-4">
         <h1
           className="font-heading font-extrabold leading-[0.95] mb-8 opacity-0 animate-zoom-in-soft text-[18vw] sm:text-[14vw] md:text-[11vw] lg:text-[10rem] xl:text-[12rem] tracking-tight drop-shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
