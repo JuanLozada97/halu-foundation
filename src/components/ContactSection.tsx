@@ -1,9 +1,13 @@
 import { Mail, Facebook, Instagram, Twitter, Youtube } from "lucide-react";
+import TextureLayer from "@/components/decor/TextureLayer";
 
 const ContactSection = () => {
   return (
-    <section id="contacto" className="py-20 md:py-28 bg-background">
-      <div className="container max-w-4xl text-center">
+    <section id="contacto" className="relative isolate overflow-hidden py-20 md:py-28 bg-background">
+      <TextureLayer variant="dots" position="top-right" color="secondary" size="lg" opacity={0.18} />
+      <TextureLayer variant="organic-shape" position="bottom-left" color="primary" size="lg" opacity={0.1} />
+      <TextureLayer variant="paper" position="full" color="primary" opacity={0.04} />
+      <div className="container max-w-4xl text-center relative z-10">
         <h2 className="font-heading text-3xl md:text-5xl font-bold text-foreground mb-6">
           ¿Hablamos?
         </h2>

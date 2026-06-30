@@ -1,4 +1,5 @@
 import haluSymbol from "@/assets/halu-symbol.png";
+import TextureLayer from "@/components/decor/TextureLayer";
 
 const concepts: string[] = [
   "Acción colaborativa y solidaria",
@@ -72,6 +73,8 @@ const HaluEsSectionGrid = () => {
   return (
     <section className="relative overflow-hidden bg-halu-blue-light/20 py-20 md:py-28">
       <BackgroundDecor />
+      <TextureLayer variant="dots" position="top-right" color="primary" size="sm" opacity={0.16} />
+      <TextureLayer variant="organic-shape" position="bottom-left" color="secondary" size="md" opacity={0.14} />
       <div className="container relative z-10">
 
         {/* Desktop: radial layout */}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import HaluEsSection from "./HaluEsSectionGrid";
 import VideoSection from "./VideoSection";
+import TextureLayer from "@/components/decor/TextureLayer";
 import acompanamosImg from "@/assets/acompanamos-vidas.webp";
 import fortalecemosImg from "@/assets/fortalecemos-saberes.webp";
 import transformamosImg from "@/assets/transformamos-realidades.webp";
@@ -293,9 +294,11 @@ const AboutSection = () => {
     <section id="nosotros" className="bg-background">
       <HaluEsSection />
       <VideoSection />
-      {/* Encabezado emocional */}
-      <div className="pt-20 md:pt-28 pb-10 md:pb-14 text-center">
-        <div className="container max-w-3xl">
+      <div className="relative isolate overflow-hidden pt-20 md:pt-28 pb-10 md:pb-14 text-center">
+        <TextureLayer variant="paper" position="full" color="primary" />
+        <TextureLayer variant="organic-shape" position="top-left" color="secondary" size="md" opacity={0.16} />
+        <TextureLayer variant="dots" position="bottom-right" color="primary" size="md" opacity={0.1} />
+        <div className="container max-w-3xl relative z-10">
           <h2 className="font-heading text-3xl md:text-5xl font-bold text-primary leading-tight">
             Creemos en el poder de las comunidades
           </h2>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import TextureLayer from "@/components/decor/TextureLayer";
 import carrousel1 from "@/assets/carrousel-1.webp";
 import carrousel2 from "@/assets/carrousel-2.webp";
 import carrousel3 from "@/assets/carrousel-3.webp";
@@ -44,6 +45,10 @@ const HeroSection = () => {
         />
       ))}
       <div className="absolute inset-0 bg-gradient-to-br from-halu-blue-dark/85 via-halu-blue-dark/65 to-halu-blue/70" />
+
+      {/* Decorative texture acentos */}
+      <TextureLayer variant="spiral" position="top-right" color="secondary" size="xl" opacity={0.18} />
+      <TextureLayer variant="dots" position="bottom-left" color="secondary" size="lg" opacity={0.18} />
 
       <div className="relative z-10 container text-center text-primary-foreground py-28 px-4">
         <h1
