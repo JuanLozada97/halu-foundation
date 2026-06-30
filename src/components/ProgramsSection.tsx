@@ -132,8 +132,11 @@ const ProgramsSection = () => {
   return (
     <section id="programas" aria-label="Nuestras Acciones">
       {/* Intro */}
-      <div className="bg-muted pt-10 pb-5 md:pt-14 md:pb-7">
-        <div className="container max-w-3xl text-center">
+      <div className="relative isolate overflow-hidden bg-muted pt-10 pb-5 md:pt-14 md:pb-7">
+        <TextureLayer variant="section-divider" edge="top" color="primary" opacity={0.1} />
+        <TextureLayer variant="spiral" position="top-right" color="primary" size="lg" opacity={0.08} />
+        <TextureLayer variant="dots" position="bottom-left" color="secondary" size="md" opacity={0.12} />
+        <div className="container max-w-3xl text-center relative z-10">
           <h2 className="font-heading text-3xl md:text-5xl font-bold leading-tight text-halu-blue-dark">
             Nuestras Acciones
           </h2>
