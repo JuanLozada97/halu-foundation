@@ -8,22 +8,28 @@ import transformamosImg from "@/assets/transformamos-realidades.webp";
 
 const blocks = [
   {
-    title: "Acompañamos vidas y territorios",
-    text: "Desde 2009 caminamos junto a comunidades en más de 20 departamentos de Colombia. Estamos donde más se necesita: en territorios rurales, zonas de frontera y regiones afectadas por el conflicto, acompañando a miles de personas en su camino hacia una vida digna.",
+    title: "Lorem ipsum dolor sit amet",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: acompanamosImg,
     alt: "Comunidad reunida en territorio rural",
   },
   {
-    title: "Fortalecemos saberes locales",
-    text: "Creemos que las respuestas están en las comunidades. Por eso trabajamos de la mano con líderes y lideresas, reconociendo la diversidad étnica y cultural, fortaleciendo capacidades propias y tejiendo redes que transforman realidades desde lo local.",
+    title: "Lorem ipsum dolor sit amet",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: fortalecemosImg,
     alt: "Huerta comunitaria con saberes locales",
   },
   {
-    title: "Transformamos realidades juntos",
-    text: "No llegamos con fórmulas predefinidas. Construimos con las personas modelos flexibles e inclusivos donde cada comunidad es protagonista de su propio cambio. Porque la transformación real nace del encuentro, la solidaridad y la acción colectiva.",
+    title: "Lorem ipsum dolor sit amet",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: transformamosImg,
     alt: "Familia acompañada por el equipo de la fundación",
+  },
+  {
+    title: "Lorem ipsum dolor sit amet",
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
+    image: acompanamosImg,
+    alt: "Comunidad reunida en territorio rural",
   },
 ];
 
@@ -295,12 +301,7 @@ const AboutSection = () => {
           </h2>
           <div className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary" />
           <p className="mt-8 text-lg md:text-xl text-muted-foreground leading-relaxed">
-            En la Fundación Halü Bienestar Humano gestionamos alternativas de
-            respuesta humanitaria y superación de las crisis de personas y
-            comunidades, con acciones colectivas, participativas y de
-            intercambio de saberes, que contribuyen a recuperar y mejorar las
-            condiciones de vida digna, desarrollar capacidades, fortalecer
-            organizaciones de base y proteger el planeta.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.      
           </p>
         </div>
       </div>

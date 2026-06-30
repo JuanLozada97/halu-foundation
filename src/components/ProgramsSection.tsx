@@ -12,50 +12,50 @@ gsap.registerPlugin(ScrollTrigger);
 const programs = [
   {
     id: "01",
-    eyebrow: "Acción humanitaria",
+    eyebrow: "Lorem ipsum dolor",
     title: "Respuesta Rápida a Emergencias",
     description:
-      "Activación inmediata ante desastres naturales y crisis humanitarias, brindando asistencia vital a las comunidades más afectadas.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: emergenciasImg,
     bg: "hsl(var(--halu-blue))",
     text: "#ffffff",
   },
   {
     id: "02",
-    eyebrow: "Diálogo y territorio",
+    eyebrow: "Lorem ipsum dolor",
     title: "Culturas, Desarrollo y Paz",
     description:
-      "Promoción del diálogo intercultural, la convivencia pacífica y el desarrollo comunitario a través del arte, la educación y la participación social.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: culturasImg,
     bg: "hsl(var(--halu-blue-dark))",
     text: "#ffffff",
   },
   {
     id: "03",
-    eyebrow: "Bienestar y dignidad",
+    eyebrow: "Lorem ipsum dolor",
     title: "Envejecimiento Digno",
     description:
-      "Acompañamiento integral a personas mayores para garantizar una vejez con dignidad, bienestar y participación activa en la sociedad.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: envejecimientoImg,
     bg: "hsl(var(--halu-orange))",
     text: "#ffffff",
   },
   {
     id: "04",
-    eyebrow: "Saberes situados",
+    eyebrow: "Lorem ipsum dolor",
     title: "Gestión del Conocimiento",
     description:
-      "Sistematización de experiencias, investigación aplicada y formación continua para fortalecer el impacto de nuestras intervenciones.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: conocimientoImg,
     bg: "hsl(var(--halu-blue-dark))",
     text: "hsl(var(--secondary))",
   },
   {
     id: "05",
-    eyebrow: "Capacidades locales",
+    eyebrow: "Lorem ipsum dolor",
     title: "Respuesta Localizada de la Ayuda Humanitaria",
     description:
-      "Fortalecimiento de capacidades locales para liderar la respuesta humanitaria desde las comunidades, con enfoque territorial y participativo.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: ayudaImg,
     bg: "hsl(var(--halu-blue))",
     text: "#ffffff",
@@ -129,20 +129,16 @@ const ProgramsSection = () => {
   }, []);
 
   return (
-    <section id="programas" aria-label="Nuestros Programas">
+    <section id="programas" aria-label="Nuestras Acciones">
       {/* Intro */}
       <div className="bg-muted pt-10 pb-5 md:pt-14 md:pb-7">
         <div className="container max-w-3xl text-center">
-          <p className="text-sm font-semibold tracking-widest uppercase text-halu-orange mb-4">
-            Lo que hacemos
-          </p>
           <h2 className="font-heading text-3xl md:text-5xl font-bold leading-tight text-halu-blue-dark">
-            Nuestros Programas
+            Nuestras Acciones
           </h2>
           <div className="mx-auto mt-4 w-16 h-1 rounded-full bg-secondary" />
           <p className="mt-6 text-muted-foreground leading-relaxed">
-            Cinco áreas de acción con las que generamos impacto duradero en las comunidades
-            más vulnerables de Colombia. Desplázate para conocerlas.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. 
           </p>
         </div>
       </div>

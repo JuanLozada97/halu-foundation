@@ -57,8 +57,7 @@ const HeroSection = () => {
           className="text-lg sm:text-xl md:text-2xl max-w-2xl mx-auto mb-10 opacity-0 animate-slide-in-left text-primary-foreground/90"
           style={{ animationDelay: "0.7s" }}
         >
-          Construimos juntos un futuro donde cada comunidad tenga acceso a
-          educación, salud y oportunidades.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.
         </p>
 
         <a
