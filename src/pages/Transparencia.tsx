@@ -65,7 +65,7 @@ const Transparencia = () => {
               Documentos Legales
             </AccordionTrigger>
             <AccordionContent>
-              {docLink("RUT")}
+              {docLink("RUT", "/docs/RUT.pdf")}
               {docLink("Cámara de Comercio", "/docs/Camara_de_Comercio.pdf")}
             </AccordionContent>
           </AccordionItem>
@@ -77,7 +77,7 @@ const Transparencia = () => {
             </AccordionTrigger>
             <AccordionContent>
               <div className="flex flex-col">
-                {[2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017].map((y) => (
+                {[2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017].map((y) => (
                   <div key={y}>{docLink(String(y), `/docs/informes-anuales/Informe_Anual_${y}.pdf`)}</div>
                 ))}
               </div>
@@ -91,7 +91,7 @@ const Transparencia = () => {
             </AccordionTrigger>
             <AccordionContent>
               <div className="flex flex-col">
-                {[2024, 2023, 2022, 2020, 2019, 2018, 2017, 2016, 2015].map((y) => (
+                {[2025, 2024, 2023, 2022, 2020, 2019, 2018, 2017, 2016, 2015].map((y) => (
                   <div key={y}>{docLink(String(y), `/docs/estados-financieros/Estados_Financieros_${y}.pdf`)}</div>
                 ))}
               </div>
@@ -105,7 +105,7 @@ const Transparencia = () => {
             </AccordionTrigger>
             <AccordionContent>
               <div className="flex flex-col">
-                {[2024, 2023, 2022, 2021, 2020, 2019, 2017, 2016, 2015].map((y) => (
+                {[2025, 2024, 2023, 2022, 2021, 2020, 2019, 2017, 2016, 2015].map((y) => (
                   <div key={y}>{docLink(String(y), `/docs/dictamenes/Dictamen_${y}.pdf`)}</div>
                 ))}
               </div>
@@ -119,7 +119,7 @@ const Transparencia = () => {
             </AccordionTrigger>
             <AccordionContent>
               <div className="flex flex-col">
-                {[2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017].map((y) => (
+                {[2025,2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017].map((y) => (
                   <div key={y}>{docLink(String(y), `/docs/declaraciones-renta/Declaracion_Renta_${y}.pdf`)}</div>
                 ))}
               </div>
@@ -132,6 +132,16 @@ const Transparencia = () => {
               Certificaciones de Cumplimiento
             </AccordionTrigger>
             <AccordionContent>
+              <div className="mb-4 last:mb-0">
+                <h4 className="font-heading font-semibold text-sm text-muted-foreground mb-1 px-3">2025</h4>
+                <div className="flex flex-col">
+                  {docLink("Acta 030", "/docs/certificaciones/2025/Acta_030.pdf")}
+                  {docLink("Art. 364 – 3", "/docs/certificaciones/2025/Articulo_364-3.pdf")}
+                  {docLink("Art. 364 – 5", "/docs/certificaciones/2025/Articulo_364-5.pdf")}
+                  {docLink("Cert. EEFF", "/docs/certificaciones/2025/Cert_EEFF.pdf")}
+                  {docLink("Cert. Exist y RL", "/docs/certificaciones/2025/Cert_Exist_RL.pdf")}
+                </div>
+              </div>
               <div className="mb-4 last:mb-0">
                 <h4 className="font-heading font-semibold text-sm text-muted-foreground mb-1 px-3">2024</h4>
                 <div className="flex flex-col">
