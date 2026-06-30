@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import HaluEsSection from "./HaluEsSectionGrid";
+import VideoSection from "./VideoSection";
 import acompanamosImg from "@/assets/acompanamos-vidas.webp";
 import fortalecemosImg from "@/assets/fortalecemos-saberes.webp";
 import transformamosImg from "@/assets/transformamos-realidades.webp";
@@ -285,6 +286,7 @@ const AboutSection = () => {
   return (
     <section id="nosotros" className="bg-background">
       <HaluEsSection />
+      <VideoSection />
       {/* Encabezado emocional */}
       <div className="pt-20 md:pt-28 pb-10 md:pb-14 text-center">
         <div className="container max-w-3xl">
