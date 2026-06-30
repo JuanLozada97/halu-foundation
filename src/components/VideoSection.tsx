@@ -1,7 +1,11 @@
+import TextureLayer from "@/components/decor/TextureLayer";
+
 const VideoSection = () => {
   return (
-    <section className="relative bg-background py-16 md:py-24">
-      <div className="container max-w-4xl mx-auto px-6">
+    <section className="relative isolate overflow-hidden bg-background py-16 md:py-24">
+      <TextureLayer variant="diagonal-circle" position="bottom-left" color="neutral" size="lg" opacity={0.14} />
+      <TextureLayer variant="organic-shape" position="top-right" color="secondary" size="sm" opacity={0.14} />
+      <div className="container max-w-4xl mx-auto px-6 relative z-10">
         <div className="text-center mb-10">
           <span className="inline-block font-mono text-xs tracking-widest uppercase text-secondary-foreground bg-secondary px-3 py-1 rounded-full mb-4">
             Conócenos
