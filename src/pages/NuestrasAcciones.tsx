@@ -1,11 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { RefreshCw } from "lucide-react";
 import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EnfoquesInteractivo from "@/components/nuestras-acciones/EnfoquesInteractivo";
 import AreasProgramaticasInteractivo from "@/components/nuestras-acciones/AreasProgramaticasInteractivo";
+import AreasProgramaticasDiagram from "@/components/nuestras-acciones/AreasProgramaticasDiagram";
 
 gsap.registerPlugin(ScrollTrigger);
 
