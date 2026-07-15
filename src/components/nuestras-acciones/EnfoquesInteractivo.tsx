@@ -378,7 +378,7 @@ const EnfoquesInteractivo = () => {
         </div>
 
         {/* Panel */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-6">
           {!interacted && (
             <p className="mb-3 text-xs md:text-sm font-medium uppercase tracking-widest text-halu-orange animate-fade-in">
               Selecciona uno de los enfoques para conocer su contenido.
