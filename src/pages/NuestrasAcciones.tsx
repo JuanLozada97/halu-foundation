@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { RefreshCw } from "lucide-react";
+import { Image as ImageIcon, Sparkles } from "lucide-react";
 import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -346,15 +346,47 @@ const NuestrasAcciones = () => {
                   pilares transversales en una sola mirada.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setModoInteractivo((v) => !v)}
-                aria-pressed={modoInteractivo}
-                className="shrink-0 inline-flex items-center gap-2 rounded-full border-2 border-primary/20 bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary text-primary px-5 py-2.5 text-sm font-semibold transition-all shadow-sm hover:shadow-md"
-              >
-                <RefreshCw className={`h-4 w-4 transition-transform duration-500 ${modoInteractivo ? "rotate-180" : ""}`} />
-                {modoInteractivo ? "Ver diagrama original" : "Explorar diagrama interactivo"}
-              </button>
+              <div className="shrink-0 flex flex-col items-center md:items-end gap-2">
+                <span className="text-[10px] uppercase tracking-[0.22em] font-bold text-muted-foreground">
+                  Cambiar vista
+                </span>
+                <div
+                  role="tablist"
+                  aria-label="Cambiar vista del diagrama"
+                  className="relative inline-flex items-center gap-1 rounded-full bg-muted/60 border border-border p-1 shadow-inner"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-pressed={!modoInteractivo}
+                    aria-selected={!modoInteractivo}
+                    onClick={() => setModoInteractivo(false)}
+                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                      !modoInteractivo
+                        ? "bg-primary text-primary-foreground shadow-md scale-[1.02]"
+                        : "text-muted-foreground hover:text-primary"
+                    }`}
+                  >
+                    <ImageIcon className="h-4 w-4" />
+                    Diagrama
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-pressed={modoInteractivo}
+                    aria-selected={modoInteractivo}
+                    onClick={() => setModoInteractivo(true)}
+                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                      modoInteractivo
+                        ? "bg-primary text-primary-foreground shadow-md scale-[1.02]"
+                        : "text-muted-foreground hover:text-primary"
+                    }`}
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    Interactivo
+                  </button>
+                </div>
+              </div>
             </header>
 
             <div className="acc-areas-diagram" key={modoInteractivo ? "interactivo" : "imagen"}>
