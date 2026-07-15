@@ -1,29 +1,58 @@
-## Mantener la imagen original y agregar toggle al diagrama interactivo
+## Diagrama interactivo más grande + toggle rediseñado + botones simétricos
 
-En la subsección "Áreas programáticas" de `src/pages/NuestrasAcciones.tsx`, la vista por defecto vuelve a ser la imagen `areas-programaticas.jpeg` (como estaba). Se agrega un botón "Explorar diagrama interactivo" que alterna hacia el `AreasProgramaticasInteractivo` construido en el paso anterior, y otro "Ver diagrama original" para volver.
+### 1. Diagrama interactivo mucho más grande y legible (`AreasProgramaticasInteractivo.tsx`)
 
-### Cambios
+**Layout de dos columnas → una columna ancha**
+- Cambiar `grid lg:grid-cols-12` (7/5) por layout apilado: el diagrama ocupa **todo el ancho** del contenedor (`max-w-6xl mx-auto`) y el panel informativo se muestra debajo en formato ancho (`grid md:grid-cols-[1fr_2fr]`: contador + título grande a la izquierda, texto a la derecha).
+- Esto libera casi el doble de ancho horizontal para el SVG.
 
-**`src/pages/NuestrasAcciones.tsx`**
-- Importar `useState` y `AreasProgramaticasDiagram` (además del interactivo, que ya está importado).
-- Estado local `modoInteractivo` (boolean, inicial `false`).
-- Bajo el header "03 / Áreas programáticas":
-  - Botón toggle alineado a la derecha, estilo pill con ícono de "flip/rotate" (lucide `RefreshCw` o `Repeat`), texto dinámico:
-    - `false` → "Explorar diagrama interactivo"
-    - `true` → "Ver diagrama original"
-  - Contenedor `.acc-areas-diagram` que renderiza condicionalmente `<AreasProgramaticasDiagram />` o `<AreasProgramaticasInteractivo />`.
-- Transición suave (fade) entre ambos usando `key={modoInteractivo}` + `animate-fade-in`.
-- No se toca ninguna otra subsección.
+**SVG**
+- Ampliar viewBox de `900×700` a `1200×760`.
+- Reubicar las 4 elipses centrales con más espacio y aumentar tamaño:
+  - Culturas: (460, 300) · Emergencias: (740, 300)
+  - Vejez: (460, 470) · Saberes: (740, 470)
+  - `rx=170`, `ry=110` (antes 145×95).
+- Texto interior de las áreas: subir a `18px` bold uppercase, con mejor line-height.
+- Etiqueta central "ÁREAS PROGRAMÁTICAS": `14px`.
+- Textos perimetrales: `15px` con headings "LÍNEAS ESTRATÉGICAS / PILARES TRANSVERSALES" a `13px` bold.
+- Reposicionar líneas estratégicas, pilares y cooperación en los nuevos márgenes (x≈80 izq, x≈1120 der, y≈50 arriba, y≈720 abajo).
+- Ajustar líneas conectoras para que salgan del borde más cercano de cada elipse (no todas al centro) para reducir el "spaghetti"; subir opacidad de `0.18` a `0.28`.
+- Añadir halo exterior en la elipse activa (segunda elipse translúcida detrás) para reforzar el estado seleccionado.
 
-### Diagrama de estado
+**Contenedor**
+- Card con `min-h-[560px] md:min-h-[680px]`, padding más generoso y fondo con gradiente muy sutil (`from-card via-card to-primary/[0.03]`).
+
+### 2. Rediseñar el toggle "cambiar vista" (`NuestrasAcciones.tsx`)
+
+Reemplazar el botón único "Explorar diagrama interactivo / Ver diagrama original" por un **switch segmentado tipo pill** más atractivo:
 
 ```text
-[Imagen original]  --(click "Explorar diagrama interactivo")-->  [Diagrama interactivo SVG]
-       ^                                                                    |
-       └──────────(click "Ver diagrama original")─────────────────────────┘
+CAMBIAR VISTA
+┌─────────────────────────────────────┐
+│ [ 🖼  Diagrama ] [ ✨ Interactivo ] │
+└─────────────────────────────────────┘
 ```
 
-### Notas técnicas
-- El componente `AreasProgramaticasDiagram.tsx` ya existe con la imagen; no requiere cambios.
-- El componente `AreasProgramaticasInteractivo.tsx` ya está listo; solo cambia cómo se monta.
-- Accesibilidad: el botón lleva `aria-pressed` para reflejar el modo activo.
+- Micro-header arriba: **"Cambiar vista"** en `text-xs uppercase tracking-widest text-muted-foreground`.
+- Contenedor `rounded-full bg-muted/60 border border-border p-1 inline-flex` con dos `<button>` internos.
+- Segmento activo: `bg-primary text-primary-foreground shadow-md` con transición suave.
+- Segmento inactivo: `text-muted-foreground hover:text-primary`.
+- Iconos lucide: `Image` (diagrama original) y `Sparkles` (interactivo). Etiquetas cortas: **"Diagrama"** y **"Interactivo"**.
+- Alineado a la derecha en desktop (junto al header "03 / Áreas programáticas"), centrado en móvil.
+- Accesibilidad: `role="tablist"` + `aria-pressed` por segmento.
+
+### 3. Botones de área simétricos (`AreasProgramaticasInteractivo.tsx`)
+
+La fila actual usa `flex-wrap` + `flex-1 min-w-[160px]`, y el título largo de "Gestión de Saberes y Conocimientos" hace que ese card sea más alto y el "04 / 04" quede en línea larga.
+
+- Cambiar a `grid grid-cols-2 md:grid-cols-4 gap-3` — cuatro columnas exactas del mismo ancho.
+- Fijar altura mínima uniforme: `min-h-[110px]` y `flex flex-col justify-between`.
+- El contador `01/04 … 04/04` en la parte superior, el título en la inferior, con `text-sm` y `leading-tight` para que quepan las dos líneas sin desbordarse; permitir 2–3 líneas con `line-clamp-3`.
+- Mantener el color de fondo del activo y bordes; solo cambia la grilla y la altura uniforme.
+
+### Archivos a modificar
+- `src/components/nuestras-acciones/AreasProgramaticasInteractivo.tsx` — SVG ampliado, layout apilado, grilla simétrica de tabs.
+- `src/pages/NuestrasAcciones.tsx` — reemplazar el botón `RefreshCw` por el switch segmentado con `Image` y `Sparkles`.
+
+### Validación
+Playwright a 1280 y 390 px: capturas del diagrama interactivo (áreas legibles, sin recortes), del switch en ambos estados, y de la fila de 4 tabs (misma altura y ancho, contadores en una sola línea).
