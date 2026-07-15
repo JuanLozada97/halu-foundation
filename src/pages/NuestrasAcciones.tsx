@@ -5,7 +5,7 @@ import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EnfoquesInteractivo from "@/components/nuestras-acciones/EnfoquesInteractivo";
-import AreasProgramaticasDiagram from "@/components/nuestras-acciones/AreasProgramaticasDiagram";
+import AreasProgramaticasInteractivo from "@/components/nuestras-acciones/AreasProgramaticasInteractivo";
 
 gsap.registerPlugin(ScrollTrigger);
 
