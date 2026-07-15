@@ -11,13 +11,14 @@ interface Area {
   texto: string[];
 }
 
-const AREAS: Area[] = [
+const AREAS: (Area & { related: string[] })[] = [
   {
     id: "culturas",
     titulo: "Culturas, Desarrollo y Paz",
     short: "Culturas,\ndesarrollo y paz",
     color: "hsl(var(--halu-blue))",
     colorSoft: "hsl(var(--halu-blue-light))",
+    related: ["Protección", "Participación", "Incidencia", "Cooperación al desarrollo"],
     texto: [
       "La diversidad étnica y cultural que caracteriza a nuestro país, constituye la base primordial de su desarrollo; la preservación de las culturas, los saberes y tradiciones en diálogo con los avances científicos y tecnológicos del mundo en un contexto global, exigen de actuaciones cada vez más conscientes del potencial que representan las capacidades locales en la transformación de los vínculos, las relaciones sociales y las interacciones con los ecosistemas. Desde esta área programática, en la Fundación fortalecemos…",
     ],
@@ -28,6 +29,7 @@ const AREAS: Area[] = [
     short: "Respuesta rápida\na emergencias",
     color: "hsl(25, 90%, 50%)",
     colorSoft: "hsl(25, 90%, 92%)",
+    related: ["Agua, saneamiento e higiene", "Salud", "Organización", "Cooperación humanitaria"],
     texto: [
       "Todos los desastres que ocurren en el mundo han dejado grandes pérdidas de vidas humanas, desplazamiento y migración forzada; impactos en la economía y los medios de producción, daños ambientales y sobre los ecosistemas, daños en la infraestructura y también han dejado aprendizajes para su prevención y manejo.",
       "Desde esta área programática, en la Fundación diseñamos e implementamos respuestas humanitarias centradas en salvar vidas, generando la participación de la comunidad en la construcción de acciones efectivas y pertinentes, que reconozcan la dignidad humana y en coherencia con los principios humanitarios.",
@@ -39,6 +41,7 @@ const AREAS: Area[] = [
     short: "Vejez y\nenvejecimiento digno",
     color: "hsl(200, 70%, 40%)",
     colorSoft: "hsl(200, 70%, 92%)",
+    related: ["Salud", "Medios de vida", "Transferencias monetarias", "Participación"],
     texto: [
       "Envejecer es una condición inherente a la vida; envejecer con dignidad debería convertirse en un derecho fundamental, que brinde oportunidades para desarrollar el máximo potencial con que nace cada persona, que fomente entornos protectores y redes de cuidado mutuo con enfoque solidario y comunitario.",
       "Desde esta área programática, la Fundación apuesta por el reconocimiento de los saberes y las trayectorias vitales de las personas, por la promoción de su bienestar físico, emocional y mental; y por el fomento de relaciones intergeneracionales de calidad respaldadas en políticas sensibles a la vejez y el envejecimiento.",
@@ -50,6 +53,7 @@ const AREAS: Area[] = [
     short: "Gestión de saberes\ny conocimientos",
     color: "hsl(35, 85%, 45%)",
     colorSoft: "hsl(35, 85%, 92%)",
+    related: ["Soberanía alimentaria y nutricional", "Incidencia", "Cooperación", "Cooperación al desarrollo"],
     texto: [
       "El conocimiento que emerge desde las vivencias y experiencias colectivas permite la comprensión de los contextos, la pertinencia de la acción y la apertura hacia otras formas de entender la vida en los territorios.",
       "En la Fundación Halü se reivindica el saber popular y se apuesta a la gestión de conocimientos situados en las realidades donde transcurre la vida de las personas y comunidades que hacen posible nuestra misión social.",
