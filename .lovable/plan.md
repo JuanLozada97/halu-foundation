@@ -1,58 +1,37 @@
-## Diagrama interactivo más grande + toggle rediseñado + botones simétricos
+## Ajustes al diagrama interactivo de "Áreas programáticas"
 
-### 1. Diagrama interactivo mucho más grande y legible (`AreasProgramaticasInteractivo.tsx`)
+Modificaciones puntuales sobre `src/components/nuestras-acciones/AreasProgramaticasInteractivo.tsx`:
 
-**Layout de dos columnas → una columna ancha**
-- Cambiar `grid lg:grid-cols-12` (7/5) por layout apilado: el diagrama ocupa **todo el ancho** del contenedor (`max-w-6xl mx-auto`) y el panel informativo se muestra debajo en formato ancho (`grid md:grid-cols-[1fr_2fr]`: contador + título grande a la izquierda, texto a la derecha).
-- Esto libera casi el doble de ancho horizontal para el SVG.
+### 1. Quitar el texto central "ÁREAS PROGRAMÁTICAS"
+El label central que actualmente aparece detrás de las elipses (y se ve borroso/cortado) se eliminará. Solo quedarán las 4 elipses de colores en el centro.
 
-**SVG**
-- Ampliar viewBox de `900×700` a `1200×760`.
-- Reubicar las 4 elipses centrales con más espacio y aumentar tamaño:
-  - Culturas: (460, 300) · Emergencias: (740, 300)
-  - Vejez: (460, 470) · Saberes: (740, 470)
-  - `rx=170`, `ry=110` (antes 145×95).
-- Texto interior de las áreas: subir a `18px` bold uppercase, con mejor line-height.
-- Etiqueta central "ÁREAS PROGRAMÁTICAS": `14px`.
-- Textos perimetrales: `15px` con headings "LÍNEAS ESTRATÉGICAS / PILARES TRANSVERSALES" a `13px` bold.
-- Reposicionar líneas estratégicas, pilares y cooperación en los nuevos márgenes (x≈80 izq, x≈1120 der, y≈50 arriba, y≈720 abajo).
-- Ajustar líneas conectoras para que salgan del borde más cercano de cada elipse (no todas al centro) para reducir el "spaghetti"; subir opacidad de `0.18` a `0.28`.
-- Añadir halo exterior en la elipse activa (segunda elipse translúcida detrás) para reforzar el estado seleccionado.
+### 2. Resaltar líneas conectoras al seleccionar un círculo
+Cada área programática está relacionada con un subconjunto de ítems del entorno (Líneas estratégicas, Pilares transversales, Cooperación humanitaria, Cooperación al desarrollo). Al hacer clic o hover sobre una elipse:
 
-**Contenedor**
-- Card con `min-h-[560px] md:min-h-[680px]`, padding más generoso y fondo con gradiente muy sutil (`from-card via-card to-primary/[0.03]`).
+- Las líneas conectoras que unen esa área con sus ítems relacionados pasarán de opacidad tenue (~0.2) y trazo delgado (1px) a **opacidad plena (1.0) y trazo grueso (2.5px)** en el color del área activa.
+- Las líneas no relacionadas se atenúan aún más (opacity 0.08) para dirigir la mirada.
+- Se añade una transición suave (`transition: all 0.4s ease`).
 
-### 2. Rediseñar el toggle "cambiar vista" (`NuestrasAcciones.tsx`)
+### 3. Resaltar los "Pilares transversales" relacionados
+Los ítems del entorno (labels de texto) vinculados al área seleccionada tendrán un tratamiento visual distinto:
 
-Reemplazar el botón único "Explorar diagrama interactivo / Ver diagrama original" por un **switch segmentado tipo pill** más atractivo:
+- **Pilares transversales relacionados**: fondo tipo "pill" con el color del área activa a baja opacidad + texto en color primario más oscuro + un pequeño glow (drop-shadow con el color del área) para que "brillen".
+- **Líneas estratégicas / cooperación relacionadas**: se resaltan con negrita y color del área activa.
+- Los no relacionados se mantienen en gris tenue (muted-foreground/60).
+
+### 4. Mapeo de relaciones
+Cada área tendrá un array `relatedLabels` que enumera qué ítems del entorno se resaltan al activarla. Por ejemplo:
 
 ```text
-CAMBIAR VISTA
-┌─────────────────────────────────────┐
-│ [ 🖼  Diagrama ] [ ✨ Interactivo ] │
-└─────────────────────────────────────┘
+Culturas, Desarrollo y Paz  → Protección, Participación, Incidencia, Cooperación al desarrollo
+Respuesta Rápida a Emergencias → Agua/saneamiento, Salud, Cooperación humanitaria, Organización
+Vejez y Envejecimiento Digno → Salud, Medios de vida, Transferencias monetarias, Participación
+Gestión de Saberes y Conocimientos → Soberanía alimentaria, Cooperación, Incidencia, Organización
 ```
 
-- Micro-header arriba: **"Cambiar vista"** en `text-xs uppercase tracking-widest text-muted-foreground`.
-- Contenedor `rounded-full bg-muted/60 border border-border p-1 inline-flex` con dos `<button>` internos.
-- Segmento activo: `bg-primary text-primary-foreground shadow-md` con transición suave.
-- Segmento inactivo: `text-muted-foreground hover:text-primary`.
-- Iconos lucide: `Image` (diagrama original) y `Sparkles` (interactivo). Etiquetas cortas: **"Diagrama"** y **"Interactivo"**.
-- Alineado a la derecha en desktop (junto al header "03 / Áreas programáticas"), centrado en móvil.
-- Accesibilidad: `role="tablist"` + `aria-pressed` por segmento.
+(Ajustable — se confirma el mapeo exacto al implementar según el texto oficial de cada área.)
 
-### 3. Botones de área simétricos (`AreasProgramaticasInteractivo.tsx`)
-
-La fila actual usa `flex-wrap` + `flex-1 min-w-[160px]`, y el título largo de "Gestión de Saberes y Conocimientos" hace que ese card sea más alto y el "04 / 04" quede en línea larga.
-
-- Cambiar a `grid grid-cols-2 md:grid-cols-4 gap-3` — cuatro columnas exactas del mismo ancho.
-- Fijar altura mínima uniforme: `min-h-[110px]` y `flex flex-col justify-between`.
-- El contador `01/04 … 04/04` en la parte superior, el título en la inferior, con `text-sm` y `leading-tight` para que quepan las dos líneas sin desbordarse; permitir 2–3 líneas con `line-clamp-3`.
-- Mantener el color de fondo del activo y bordes; solo cambia la grilla y la altura uniforme.
-
-### Archivos a modificar
-- `src/components/nuestras-acciones/AreasProgramaticasInteractivo.tsx` — SVG ampliado, layout apilado, grilla simétrica de tabs.
-- `src/pages/NuestrasAcciones.tsx` — reemplazar el botón `RefreshCw` por el switch segmentado con `Image` y `Sparkles`.
-
-### Validación
-Playwright a 1280 y 390 px: capturas del diagrama interactivo (áreas legibles, sin recortes), del switch en ambos estados, y de la fila de 4 tabs (misma altura y ancho, contadores en una sola línea).
+### Notas técnicas
+- Todo se resuelve con estado ya existente (`activeArea`) + clases condicionales / atributos SVG dinámicos.
+- No se toca la lógica del panel informativo ni los botones inferiores; solo estilos y el label central se retira.
+- Sin cambios en otras páginas ni componentes.
