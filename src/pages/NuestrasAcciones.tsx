@@ -84,6 +84,7 @@ const lineasEstrategicas = [
 
 const NuestrasAcciones = () => {
   const mainRef = useRef<HTMLElement>(null);
+  const [modoInteractivo, setModoInteractivo] = useState(false);
 
   useEffect(() => {
     document.documentElement.style.scrollBehavior = "smooth";
