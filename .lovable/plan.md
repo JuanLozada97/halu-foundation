@@ -1,104 +1,90 @@
 
-# Sistema de texturas decorativas — Fundación Halü
+# Rediseño interactivo — Horizonte ético
 
-Crear un sistema reutilizable de texturas y patrones decorativos, alineado con la identidad visual actual (azul #00339B + amarillo #FACC15 + beige neutro), aplicado de forma sutil en las secciones principales del Home.
+## Objetivo
+Reemplazar el arco animado de tarjetas (`EnfoquesArc`) y la imagen estática del diagrama por un componente único donde el gráfico de los 7 enfoques es el punto principal de interacción: al hacer clic sobre un sector, el contenido correspondiente aparece en un panel elegante, sin modales ni tarjetas duplicadas.
 
 ## Alcance
+- **Sí se toca:** subsección `#horizonte` de `src/pages/NuestrasAcciones.tsx` y creación de un nuevo componente `EnfoquesInteractivo`.
+- **No se toca:** hero, tabs sticky, y las subsecciones 02, 03, 04 y 05.
 
-- **Mantener** la paleta institucional vigente (azul/amarillo). No introducir terracota ni verde oliva.
-- **Aplicar** texturas únicamente al Home: `HeroSection`, `AboutSection`, `HaluEsSectionGrid`, `VideoSection`, `ProgramsSection`, `ContactSection`.
-- **No tocar** páginas internas en esta iteración.
-- **No rediseñar** ningún componente: solo añadir capas decorativas detrás del contenido.
+## Estructura visual
 
-## Componente reutilizable
-
-Nuevo: `src/components/decor/TextureLayer.tsx`
-
-```ts
-type Variant =
-  | "paper"           // textura base de papel, ruido SVG sutil
-  | "dots"            // halftone de puntos (radial-gradient CSS)
-  | "spiral"          // círculo grande parcial inspirado en el símbolo Halü
-  | "diagonal-circle" // círculo con líneas diagonales internas
-  | "organic-shape"   // blob suave con formas curvas
-  | "section-divider";// separador orgánico ondulado top/bottom
-
-type Position =
-  | "top-left" | "top-right" | "top-center"
-  | "bottom-left" | "bottom-right" | "bottom-center"
-  | "center-left" | "center-right" | "center"
-  | "full";           // cubre toda la sección (paper)
-
-interface Props {
-  variant: Variant;
-  position?: Position;          // default "top-right"
-  color?: "primary" | "secondary" | "muted" | "neutral"; // mapea a tokens HSL
-  opacity?: number;             // 0–1, default 0.08–0.15 según variante
-  size?: "sm" | "md" | "lg" | "xl"; // default "md"
-  className?: string;
-}
+```text
+Desktop (≥ lg)                          Tablet / Mobile
+┌──────────────────────────────┐        ┌──────────────────────────┐
+│  Gráfico SVG interactivo     │        │  Gráfico SVG interactivo │
+│  (7 sectores clickeables)    │        │  (o lista de 7 botones)  │
+│                              │        ├──────────────────────────┤
+│         ⇢ activo             │        │  Panel del enfoque       │
+├──────────────────────────────┤        │  seleccionado            │
+│  Panel del enfoque activo    │        │                          │
+│  (título + descripción)      │        │                          │
+└──────────────────────────────┘        └──────────────────────────┘
+        Split 5 / 7                            Stack vertical
 ```
 
-Reglas técnicas:
-- Render como `<div aria-hidden className="pointer-events-none absolute ... -z-0">` con SVG inline.
-- Padre de la sección recibe `relative overflow-hidden isolate`; contenido sube a `relative z-10`.
-- 100% SVG/CSS, sin imágenes binarias.
-- Responsive (usa `%`, `vw`, `rem`).
-- Respeta `prefers-reduced-motion` (sin animaciones obligatorias).
+## Nuevo componente `src/components/nuestras-acciones/EnfoquesInteractivo.tsx`
 
-### Variantes — detalle visual
+1. **Gráfico interactivo (SVG inline)**
+   - SVG circular replicando el diagrama actual: 7 sectores dispuestos radialmente alrededor de un círculo central azul institucional con la palabra **ENFOQUES**.
+   - Cada sector es un `<button>` (o `<g role="button" tabIndex={0}>`) con:
+     - `aria-label` = "Enfoque de derechos", etc.
+     - `aria-pressed` según selección.
+     - Estados: hover (elevación suave + saturación), focus visible (anillo `--halu-yellow`), active (fill `--halu-blue`, texto blanco), inactivos (opacidad ~0.55, sin desaparecer).
+   - Transición `fill`/`opacity` 250 ms `ease-out`. Se respeta `prefers-reduced-motion`: la transición se reduce a 0 ms.
+   - El SVG usa `viewBox` para no deformarse; `max-w` acotado en cada breakpoint.
 
-1. **paper** — `<feTurbulence baseFrequency="0.9" numOctaves="2">` + `<feColorMatrix>` muy desaturado, mezclado a `mix-blend-multiply` con opacidad 4-6%. Aplicable como fondo de sección o del body.
-2. **dots** — Cuadrícula de puntos con `radial-gradient(currentColor 1px, transparent 1.5px) 0 0 / 14px 14px`, recortada con `mask-image` en forma de arco o bloque. Variantes `sm` (8px) y `lg` (20px).
-3. **spiral** — Círculo grande SVG (480-720px) con anillos concéntricos abiertos, inspirado en la curvatura del símbolo Halü. Visible parcialmente (50% fuera del borde).
-4. **diagonal-circle** — Círculo recortado con `<pattern>` SVG de líneas a 45° (stroke 1px, gap 6px). Tonos `--halu-blue-light` o gris claro.
-5. **organic-shape** — Blob SVG (curvas Bézier) abstracto, evocando manos/comunidad sin copiar el logo. 120-240px, acento puntual.
-6. **section-divider** — SVG ondulado de borde superior o inferior (110% width, h~80px), con textura paper opcional encima.
+2. **Panel informativo**
+   - `role="region"` con `aria-live="polite"` para anunciar el cambio.
+   - Contiene: badge "Enfoque activo", `h3` con el nombre, párrafos con el texto **exacto** provisto por el usuario (incluida la variante extendida del enfoque de ocupación humana con sus tres párrafos).
+   - Cambio de contenido con `fade-in` suave (opacity 0 → 1 en 200 ms) sin desplazamientos bruscos.
+   - Fondo semiopaco (`bg-card/90 backdrop-blur`) para asegurar contraste sobre la marca de agua.
 
-### Tokens y paleta
+3. **Fallback accesible**
+   - Debajo del gráfico, siempre visible en móvil y como respaldo en desktop: lista de 7 `<button>` con los nombres de los enfoques (chips). Sincronizados con el estado del gráfico.
+   - Permiten navegar entre enfoques con teclado (Tab + Enter/Space) y con flechas dentro del grupo (`role="radiogroup"` opcional).
 
-Reutilizar tokens existentes en `index.css`:
-- Primario: `hsl(var(--primary))` — azul institucional.
-- Secundario: `hsl(var(--secondary))` — amarillo.
-- Neutro: `hsl(var(--halu-gray-light))` y `hsl(var(--halu-blue-light))`.
-- Sin colores hardcodeados en componentes.
+4. **Estado inicial**
+   - `activeId = "derechos"` (Enfoque de derechos seleccionado por defecto).
+   - Encima del panel se muestra la instrucción: *"Selecciona uno de los enfoques para conocer su contenido."* (visible solo hasta la primera interacción del usuario, luego se atenúa).
 
-## Aplicación en el Home
+5. **Marca de agua**
+   - Capa de fondo `absolute inset-0 -z-10 pointer-events-none` con `opacity: 0.06–0.09`.
+   - Patrón SVG generado inline compuesto por siluetas iconográficas que representan diversidad poblacional/territorial: figuras afrodescendientes, campesinas, personas mayores con bastón, silla de ruedas, persona gestante, siluetas urbanas y rurales (montañas + edificios), diversidades de género (símbolos ⚧).
+   - Se coloca detrás del gráfico y del panel; los textos siempre sobre superficie con backdrop-blur para conservar legibilidad (WCAG AA).
 
-| Sección              | Texturas aplicadas |
-| -------------------- | ------------------ |
-| `HeroSection`        | `spiral` top-right (azul, opacity 0.10) + `dots` bottom-left (amarillo, opacity 0.15) — detrás del overlay, encima de la imagen |
-| `AboutSection`       | `paper` full (opacity 0.05) + `organic-shape` cerca del título |
-| `HaluEsSectionGrid`  | Mantiene blobs actuales; añadir `dots` `sm` en top-right como acento |
-| `VideoSection`       | `diagonal-circle` bottom-left detrás del marco del iframe |
-| `ProgramsSection`    | `section-divider` superior + `spiral` decorativo en el intro |
-| `ContactSection`     | `dots` `lg` top-right (amarillo) + `organic-shape` bottom-left (azul) |
+## Cambios en `src/pages/NuestrasAcciones.tsx`
 
-Todas las texturas con `opacity ≤ 0.18`, detrás del contenido (`-z-0`), sin afectar legibilidad ni interacciones (`pointer-events-none`).
+1. Eliminar el import y uso de `EnfoquesArc`.
+2. Eliminar el bloque `<div className="container max-w-4xl pb-12 md:pb-16">` que muestra la imagen estática `enfoquesImage` (queda reemplazado por el gráfico interactivo).
+3. Eliminar el import ahora sin uso: `enfoquesImage`.
+4. Insertar `<EnfoquesInteractivo />` dentro de la sección `#horizonte`, después del `<header className="acc-header">`.
+5. No modificar el título, la introducción ni las tabs sticky.
 
-## Archivos a crear/modificar
+## Contenido (textos exactos que se usarán en el nuevo componente)
 
-**Nuevos**
-- `src/components/decor/TextureLayer.tsx` — componente principal con switch por variante.
-- `src/components/decor/patterns.tsx` — sub-componentes SVG (`PaperNoise`, `DotsHalftone`, `SpiralRings`, `DiagonalCircle`, `OrganicBlob`, `WaveDivider`).
-- `src/components/decor/README.md` — guía corta de uso y props.
+Se incorporan literales, respetando la versión completa del enfoque de ocupación humana con sus tres párrafos y las correcciones menores de puntuación indicadas en el mensaje. No se resume ni se reescribe.
 
-**Modificados** (solo añadir `<TextureLayer />` y asegurar `relative overflow-hidden` donde falte)
-- `src/components/HeroSection.tsx`
-- `src/components/AboutSection.tsx`
-- `src/components/HaluEsSectionGrid.tsx`
-- `src/components/VideoSection.tsx`
-- `src/components/ProgramsSection.tsx`
-- `src/components/ContactSection.tsx`
+## Accesibilidad
+- Botones semánticos (`<button>` reales dentro del SVG o wrappers).
+- Teclado: Tab entre sectores, Enter/Space selecciona, flechas ← → opcionales para recorrer.
+- `focus-visible` con anillo amarillo `--halu-yellow` sobre azul institucional.
+- Contraste ≥ 4.5:1 en textos, ≥ 3:1 en bordes de sectores.
+- `prefers-reduced-motion`: se anulan las transiciones (`transition-none`).
+- Panel con `aria-live="polite"` y `aria-atomic="true"`.
+
+## Responsividad
+- **≥ 1024 px:** grid `lg:grid-cols-12` — gráfico `col-span-5`, panel `col-span-7`, ambos sticky-alineados.
+- **768–1023 px:** stack vertical, gráfico centrado (`max-w-md`), panel debajo.
+- **< 768 px:** gráfico reducido (`max-w-xs`); si es demasiado pequeño para tocar cómodamente, se oculta con `sr-only` alternativo y quedan los 7 botones-lista como control principal. Panel a ancho completo.
 
 ## Validación
+- Revisar en escritorio (1440), tablet (834) y móvil (390) con Playwright.
+- Verificar que ningún texto se corta y que el panel crece con contenido largo (enfoque de ocupación humana).
+- Confirmar que las tabs sticky y las secciones 02–05 no cambian.
 
-- Verificar build sin errores de tipos.
-- Captura Playwright del Home en 1280×1800 para confirmar que las texturas se ven sutiles y no compiten con el contenido.
-- Confirmar contraste de textos sobre las nuevas capas (debe permanecer WCAG AA).
-
-## Fuera de alcance
-
-- No se modifica el logo ni los tokens de marca.
-- No se aplican texturas en páginas internas ni en Navbar/Footer.
-- No se introducen colores nuevos (terracota/oliva) — queda como posible iteración futura.
+## Archivos afectados
+- **Nuevo:** `src/components/nuestras-acciones/EnfoquesInteractivo.tsx`
+- **Modificado:** `src/pages/NuestrasAcciones.tsx` (imports + sección #horizonte)
+- **Sin cambios pero queda huérfano:** `src/components/nuestras-acciones/EnfoquesArc.tsx` y `EnfoquesGraph.tsx` — se pueden dejar en el repo por seguridad o eliminar. Propongo **eliminarlos** para mantener el código limpio.
