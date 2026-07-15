@@ -335,20 +335,34 @@ const NuestrasAcciones = () => {
         {/* 03 — Áreas programáticas */}
         <section id="areas" className="py-20 md:py-24 scroll-mt-44">
           <div className="container max-w-6xl">
-            <header className="acc-header mb-10 max-w-2xl">
-              <span className="text-sm font-bold tracking-widest text-halu-orange">03</span>
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
-                Áreas programáticas
-              </h2>
-              <p className="mt-4 text-muted-foreground leading-relaxed">
-                Las interrelaciones entre nuestras áreas, líneas estratégicas y
-                pilares transversales en una sola mirada.
-              </p>
+            <header className="acc-header mb-10 max-w-3xl flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+              <div>
+                <span className="text-sm font-bold tracking-widest text-halu-orange">03</span>
+                <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mt-2">
+                  Áreas programáticas
+                </h2>
+                <p className="mt-4 text-muted-foreground leading-relaxed">
+                  Las interrelaciones entre nuestras áreas, líneas estratégicas y
+                  pilares transversales en una sola mirada.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setModoInteractivo((v) => !v)}
+                aria-pressed={modoInteractivo}
+                className="shrink-0 inline-flex items-center gap-2 rounded-full border-2 border-primary/20 bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary text-primary px-5 py-2.5 text-sm font-semibold transition-all shadow-sm hover:shadow-md"
+              >
+                <RefreshCw className={`h-4 w-4 transition-transform duration-500 ${modoInteractivo ? "rotate-180" : ""}`} />
+                {modoInteractivo ? "Ver diagrama original" : "Explorar diagrama interactivo"}
+              </button>
             </header>
 
-            <div className="acc-areas-diagram">
-              <AreasProgramaticasInteractivo />
+            <div className="acc-areas-diagram" key={modoInteractivo ? "interactivo" : "imagen"}>
+              <div className="animate-fade-in">
+                {modoInteractivo ? <AreasProgramaticasInteractivo /> : <AreasProgramaticasDiagram />}
+              </div>
             </div>
+
 
 
           </div>
