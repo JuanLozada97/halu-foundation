@@ -11,13 +11,14 @@ interface Area {
   texto: string[];
 }
 
-const AREAS: Area[] = [
+const AREAS: (Area & { related: string[] })[] = [
   {
     id: "culturas",
     titulo: "Culturas, Desarrollo y Paz",
     short: "Culturas,\ndesarrollo y paz",
     color: "hsl(var(--halu-blue))",
     colorSoft: "hsl(var(--halu-blue-light))",
+    related: ["Protección", "Participación", "Incidencia", "Cooperación al desarrollo"],
     texto: [
       "La diversidad étnica y cultural que caracteriza a nuestro país, constituye la base primordial de su desarrollo; la preservación de las culturas, los saberes y tradiciones en diálogo con los avances científicos y tecnológicos del mundo en un contexto global, exigen de actuaciones cada vez más conscientes del potencial que representan las capacidades locales en la transformación de los vínculos, las relaciones sociales y las interacciones con los ecosistemas. Desde esta área programática, en la Fundación fortalecemos…",
     ],
@@ -28,6 +29,7 @@ const AREAS: Area[] = [
     short: "Respuesta rápida\na emergencias",
     color: "hsl(25, 90%, 50%)",
     colorSoft: "hsl(25, 90%, 92%)",
+    related: ["Agua, saneamiento e higiene", "Salud", "Organización", "Cooperación humanitaria"],
     texto: [
       "Todos los desastres que ocurren en el mundo han dejado grandes pérdidas de vidas humanas, desplazamiento y migración forzada; impactos en la economía y los medios de producción, daños ambientales y sobre los ecosistemas, daños en la infraestructura y también han dejado aprendizajes para su prevención y manejo.",
       "Desde esta área programática, en la Fundación diseñamos e implementamos respuestas humanitarias centradas en salvar vidas, generando la participación de la comunidad en la construcción de acciones efectivas y pertinentes, que reconozcan la dignidad humana y en coherencia con los principios humanitarios.",
@@ -39,6 +41,7 @@ const AREAS: Area[] = [
     short: "Vejez y\nenvejecimiento digno",
     color: "hsl(200, 70%, 40%)",
     colorSoft: "hsl(200, 70%, 92%)",
+    related: ["Salud", "Medios de vida", "Transferencias monetarias", "Participación"],
     texto: [
       "Envejecer es una condición inherente a la vida; envejecer con dignidad debería convertirse en un derecho fundamental, que brinde oportunidades para desarrollar el máximo potencial con que nace cada persona, que fomente entornos protectores y redes de cuidado mutuo con enfoque solidario y comunitario.",
       "Desde esta área programática, la Fundación apuesta por el reconocimiento de los saberes y las trayectorias vitales de las personas, por la promoción de su bienestar físico, emocional y mental; y por el fomento de relaciones intergeneracionales de calidad respaldadas en políticas sensibles a la vejez y el envejecimiento.",
@@ -50,6 +53,7 @@ const AREAS: Area[] = [
     short: "Gestión de saberes\ny conocimientos",
     color: "hsl(35, 85%, 45%)",
     colorSoft: "hsl(35, 85%, 92%)",
+    related: ["Soberanía alimentaria y nutricional", "Incidencia", "Cooperación", "Cooperación al desarrollo"],
     texto: [
       "El conocimiento que emerge desde las vivencias y experiencias colectivas permite la comprensión de los contextos, la pertinencia de la acción y la apertura hacia otras formas de entender la vida en los territorios.",
       "En la Fundación Halü se reivindica el saber popular y se apuesta a la gestión de conocimientos situados en las realidades donde transcurre la vida de las personas y comunidades que hacen posible nuestra misión social.",
@@ -105,6 +109,7 @@ const AreasProgramaticasInteractivo = () => {
 
   const activeIndex = AREAS.findIndex((a) => a.id === active);
   const activeArea = AREAS[activeIndex];
+  const isRelated = (label: string) => activeArea.related.includes(label);
 
   const handleKeyNav = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
@@ -134,6 +139,13 @@ const AreasProgramaticasInteractivo = () => {
                 <stop offset="100%" stopColor={a.color} />
               </radialGradient>
             ))}
+            <filter id="pilar-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
           </defs>
 
           {/* Anillo central sutil */}
@@ -143,82 +155,145 @@ const AreasProgramaticasInteractivo = () => {
             rx="290"
             ry="185"
             fill="none"
-            stroke="hsl(var(--halu-blue) / 0.12)"
+            stroke="hsl(var(--halu-blue) / 0.10)"
             strokeWidth="1"
             strokeDasharray="4 6"
           />
 
-          {/* Líneas de conexión sutiles */}
-          <g stroke="hsl(var(--halu-blue) / 0.28)" strokeWidth="1" strokeDasharray="2 4" fill="none">
-            {LINEAS_ESTRATEGICAS.map((t, i) => (
-              <line key={`ls-${i}`} x1={t.x + 250} y1={t.y - 4} x2="460" y2={t.y < 400 ? 300 : 470} />
-            ))}
-            {PILARES.map((t, i) => (
-              <line key={`pi-${i}`} x1={t.x - 250} y1={t.y - 4} x2="740" y2={t.y < 400 ? 300 : 470} />
-            ))}
-            <line x1="600" y1={COOPERACION[0].y + 12} x2="600" y2="190" />
-            <line x1="600" y1={COOPERACION[1].y - 12} x2="600" y2="580" />
+          {/* Líneas de conexión — resalta las relacionadas al área activa */}
+          <g fill="none" style={{ transition: "all 400ms ease" }}>
+            {LINEAS_ESTRATEGICAS.map((t, i) => {
+              const rel = isRelated(t.text);
+              return (
+                <line
+                  key={`ls-${i}`}
+                  x1={t.x + 250}
+                  y1={t.y - 4}
+                  x2="460"
+                  y2={t.y < 400 ? 300 : 470}
+                  stroke={rel ? activeArea.color : "hsl(var(--halu-blue))"}
+                  strokeWidth={rel ? 2.5 : 1}
+                  strokeDasharray={rel ? "0" : "2 4"}
+                  opacity={rel ? 1 : 0.15}
+                  style={{ transition: "all 400ms ease" }}
+                />
+              );
+            })}
+            {PILARES.map((t, i) => {
+              const rel = isRelated(t.text);
+              return (
+                <line
+                  key={`pi-${i}`}
+                  x1={t.x - 250}
+                  y1={t.y - 4}
+                  x2="740"
+                  y2={t.y < 400 ? 300 : 470}
+                  stroke={rel ? activeArea.color : "hsl(var(--halu-blue))"}
+                  strokeWidth={rel ? 2.5 : 1}
+                  strokeDasharray={rel ? "0" : "2 4"}
+                  opacity={rel ? 1 : 0.15}
+                  style={{ transition: "all 400ms ease" }}
+                />
+              );
+            })}
+            {(() => {
+              const relH = isRelated("Cooperación humanitaria");
+              const relD = isRelated("Cooperación al desarrollo");
+              return (
+                <>
+                  <line
+                    x1="600"
+                    y1={COOPERACION[0].y + 12}
+                    x2="600"
+                    y2="190"
+                    stroke={relH ? activeArea.color : "hsl(var(--halu-blue))"}
+                    strokeWidth={relH ? 2.5 : 1}
+                    strokeDasharray={relH ? "0" : "2 4"}
+                    opacity={relH ? 1 : 0.15}
+                    style={{ transition: "all 400ms ease" }}
+                  />
+                  <line
+                    x1="600"
+                    y1={COOPERACION[1].y - 12}
+                    x2="600"
+                    y2="580"
+                    stroke={relD ? activeArea.color : "hsl(var(--halu-blue))"}
+                    strokeWidth={relD ? 2.5 : 1}
+                    strokeDasharray={relD ? "0" : "2 4"}
+                    opacity={relD ? 1 : 0.15}
+                    style={{ transition: "all 400ms ease" }}
+                  />
+                </>
+              );
+            })()}
           </g>
 
           {/* Textos perimetrales */}
-          <g fontFamily="inherit" fontSize="15" fill="hsl(var(--muted-foreground))" fontWeight="500">
+          <g fontFamily="inherit" fontSize="15" fontWeight="500">
             <text x="60" y="80" fontSize="13" fontWeight="700" fill="hsl(var(--halu-blue))" letterSpacing="1.5">
               LÍNEAS ESTRATÉGICAS
             </text>
-            {LINEAS_ESTRATEGICAS.map((t) => (
-              <text key={t.text} x={t.x} y={t.y}>
-                • {t.text}
-              </text>
-            ))}
+            {LINEAS_ESTRATEGICAS.map((t) => {
+              const rel = isRelated(t.text);
+              return (
+                <text
+                  key={t.text}
+                  x={t.x}
+                  y={t.y}
+                  fill={rel ? activeArea.color : "hsl(var(--muted-foreground))"}
+                  fontWeight={rel ? 700 : 500}
+                  opacity={rel ? 1 : 0.7}
+                  style={{ transition: "all 400ms ease" }}
+                >
+                  • {t.text}
+                </text>
+              );
+            })}
 
             <text x="1140" y="80" textAnchor="end" fontSize="13" fontWeight="700" fill="hsl(var(--halu-blue))" letterSpacing="1.5">
               PILARES TRANSVERSALES
             </text>
-            {PILARES.map((t) => (
-              <text key={t.text} x={t.x} y={t.y} textAnchor="end">
-                {t.text} •
-              </text>
-            ))}
+            {PILARES.map((t) => {
+              const rel = isRelated(t.text);
+              return (
+                <text
+                  key={t.text}
+                  x={t.x}
+                  y={t.y}
+                  textAnchor="end"
+                  fill={rel ? activeArea.color : "hsl(var(--muted-foreground))"}
+                  fontWeight={rel ? 800 : 500}
+                  fontSize={rel ? 17 : 15}
+                  opacity={rel ? 1 : 0.55}
+                  filter={rel ? "url(#pilar-glow)" : undefined}
+                  style={{ transition: "all 400ms ease" }}
+                >
+                  {t.text} •
+                </text>
+              );
+            })}
 
-            {COOPERACION.map((t) => (
-              <text
-                key={t.text}
-                x={t.x}
-                y={t.y}
-                textAnchor="middle"
-                fontWeight="700"
-                fill="hsl(var(--halu-blue))"
-                fontSize="14"
-                letterSpacing="1.5"
-              >
-                {t.text.toUpperCase()}
-              </text>
-            ))}
+            {COOPERACION.map((t) => {
+              const rel = isRelated(t.text);
+              return (
+                <text
+                  key={t.text}
+                  x={t.x}
+                  y={t.y}
+                  textAnchor="middle"
+                  fontWeight="700"
+                  fill={rel ? activeArea.color : "hsl(var(--halu-blue))"}
+                  fontSize={rel ? 15 : 14}
+                  letterSpacing="1.5"
+                  opacity={rel ? 1 : 0.75}
+                  style={{ transition: "all 400ms ease" }}
+                >
+                  {t.text.toUpperCase()}
+                </text>
+              );
+            })}
           </g>
 
-          {/* Etiqueta central */}
-          <text
-            x="600"
-            y="382"
-            textAnchor="middle"
-            fontSize="13"
-            fontWeight="700"
-            fill="hsl(var(--halu-blue))"
-            letterSpacing="2.5"
-          >
-            ÁREAS
-          </text>
-          <text
-            x="600"
-            y="400"
-            textAnchor="middle"
-            fontSize="13"
-            fontWeight="700"
-            fill="hsl(var(--halu-blue))"
-            letterSpacing="2.5"
-          >
-            PROGRAMÁTICAS
-          </text>
 
           {/* 4 áreas programáticas */}
           {AREAS.map((area) => {
