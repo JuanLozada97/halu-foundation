@@ -144,11 +144,22 @@ const EnfoquesInteractivo = () => {
   const size = 500;
   const cx = size / 2;
   const cy = size / 2;
-  const rOut = 235;
+  const rOut = 240;
   const rIn = 95;
   const gap = 0.018;
   const total = enfoques.length;
   const step = (Math.PI * 2) / total;
+
+  // Etiquetas partidas en varias líneas para que quepan bien en el sector.
+  const labelLines: Record<string, string[]> = {
+    derechos: ["DERECHOS"],
+    etnico: ["ÉTNICO", "TERRITORIAL"],
+    genero: ["GÉNERO"],
+    inclusion: ["INCLUSIÓN", "SOCIAL"],
+    "sin-dano": ["ACCIÓN", "SIN DAÑO"],
+    ambiental: ["AMBIENTAL"],
+    ocupacion: ["OCUPACIÓN", "HUMANA"],
+  };
 
   return (
     <div className="relative isolate rounded-3xl border border-border bg-gradient-to-br from-halu-blue-light/10 via-background to-halu-blue-light/5 px-4 py-10 md:px-8 md:py-14 overflow-hidden text-primary">
@@ -161,8 +172,8 @@ const EnfoquesInteractivo = () => {
 
       <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
         {/* Gráfico */}
-        <div className="lg:col-span-5 flex flex-col items-center">
-          <div className="relative w-full max-w-[440px]">
+        <div className="lg:col-span-6 flex flex-col items-center">
+          <div className="relative w-full max-w-[560px] lg:max-w-[620px]">
             {/* Anillo giratorio decorativo */}
             <div
               aria-hidden="true"
