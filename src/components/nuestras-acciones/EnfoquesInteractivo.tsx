@@ -272,13 +272,13 @@ const EnfoquesInteractivo = () => {
                       className="pointer-events-none select-none font-heading font-bold"
                       style={{
                         fill: "#fff",
-                        fontSize: 15,
-                        textShadow: "0 1px 3px rgba(0,0,0,0.5)",
+                        fontSize: 13.5,
+                        textShadow: "0 1px 3px rgba(0,0,0,0.55)",
                       }}
                     >
-                      {e.short.split(" ").map((w, wi, arr) => (
-                        <tspan key={wi} x={lx} dy={wi === 0 ? -((arr.length - 1) * 8) : 16}>
-                          {w.toUpperCase()}
+                      {(labelLines[e.id] ?? [e.short.toUpperCase()]).map((w, wi, arr) => (
+                        <tspan key={wi} x={lx} dy={wi === 0 ? -((arr.length - 1) * 7.5) : 15}>
+                          {w}
                         </tspan>
                       ))}
                     </text>
