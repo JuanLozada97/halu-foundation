@@ -343,25 +343,10 @@ const NuestrasAcciones = () => {
               </p>
             </header>
 
-            <div className="acc-areas-diagram rounded-3xl bg-card border border-border shadow-sm p-4 md:p-8 mb-12">
-              <AreasProgramaticasDiagram />
+            <div className="acc-areas-diagram">
+              <AreasProgramaticasInteractivo />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
-              {areasTextos.map((a) => (
-                <article
-                  key={a.titulo}
-                  className="acc-area-card rounded-2xl bg-card border border-border p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow"
-                >
-                  <h3 className="font-heading text-xl font-bold text-primary mb-3 uppercase tracking-wide">
-                    {a.titulo}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    {a.texto}
-                  </p>
-                </article>
-              ))}
-            </div>
 
           </div>
         </section>
