@@ -58,34 +58,36 @@ const AREAS: Area[] = [
   },
 ];
 
-// Posiciones (cx, cy) de cada área en el viewBox 900x700
+// Posiciones (cx, cy) en viewBox 1200x760 — más espacio y más grandes
 const AREA_POSITIONS: Record<AreaId, { cx: number; cy: number }> = {
-  culturas: { cx: 340, cy: 290 },
-  emergencias: { cx: 560, cy: 290 },
-  vejez: { cx: 340, cy: 430 },
-  saberes: { cx: 560, cy: 430 },
+  culturas: { cx: 460, cy: 300 },
+  emergencias: { cx: 740, cy: 300 },
+  vejez: { cx: 460, cy: 470 },
+  saberes: { cx: 740, cy: 470 },
 };
 
-// Textos perimetrales (contexto no interactivo)
+const RX = 170;
+const RY = 110;
+
 const LINEAS_ESTRATEGICAS = [
-  { x: 80, y: 90, text: "Agua, saneamiento e higiene" },
-  { x: 80, y: 160, text: "Salud" },
-  { x: 80, y: 210, text: "Protección" },
-  { x: 80, y: 570, text: "Medios de vida" },
-  { x: 80, y: 620, text: "Transferencias monetarias" },
-  { x: 80, y: 670, text: "Soberanía alimentaria y nutricional" },
+  { x: 60, y: 110, text: "Agua, saneamiento e higiene" },
+  { x: 60, y: 165, text: "Salud" },
+  { x: 60, y: 215, text: "Protección" },
+  { x: 60, y: 605, text: "Medios de vida" },
+  { x: 60, y: 655, text: "Transferencias monetarias" },
+  { x: 60, y: 705, text: "Soberanía alimentaria y nutricional" },
 ];
 
 const PILARES = [
-  { x: 820, y: 90, text: "Participación", anchor: "end" as const },
-  { x: 820, y: 140, text: "Incidencia", anchor: "end" as const },
-  { x: 820, y: 570, text: "Organización", anchor: "end" as const },
-  { x: 820, y: 620, text: "Cooperación", anchor: "end" as const },
+  { x: 1140, y: 110, text: "Participación" },
+  { x: 1140, y: 165, text: "Incidencia" },
+  { x: 1140, y: 605, text: "Organización" },
+  { x: 1140, y: 655, text: "Cooperación" },
 ];
 
 const COOPERACION = [
-  { x: 450, y: 40, text: "Cooperación humanitaria" },
-  { x: 450, y: 680, text: "Cooperación al desarrollo" },
+  { x: 600, y: 55, text: "Cooperación humanitaria" },
+  { x: 600, y: 725, text: "Cooperación al desarrollo" },
 ];
 
 const AreasProgramaticasInteractivo = () => {
@@ -115,240 +117,243 @@ const AreasProgramaticasInteractivo = () => {
   };
 
   return (
-    <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-      {/* DIAGRAMA */}
-      <div className="lg:col-span-7">
-        <div className="rounded-3xl bg-card border border-border shadow-sm p-3 md:p-6">
-          <svg
-            viewBox="0 0 900 700"
-            className="w-full h-auto"
-            role="group"
-            aria-label="Diagrama interactivo de áreas programáticas"
-            onKeyDown={handleKeyNav}
+    <div className="max-w-6xl mx-auto space-y-8">
+      {/* DIAGRAMA — ancho completo */}
+      <div className="rounded-3xl bg-gradient-to-br from-card via-card to-primary/[0.03] border border-border shadow-sm p-4 md:p-8 min-h-[560px] md:min-h-[680px]">
+        <svg
+          viewBox="0 0 1200 760"
+          className="w-full h-auto"
+          role="group"
+          aria-label="Diagrama interactivo de áreas programáticas"
+          onKeyDown={handleKeyNav}
+        >
+          <defs>
+            {AREAS.map((a) => (
+              <radialGradient key={a.id} id={`grad-${a.id}`} cx="50%" cy="45%" r="60%">
+                <stop offset="0%" stopColor={a.colorSoft} />
+                <stop offset="100%" stopColor={a.color} />
+              </radialGradient>
+            ))}
+          </defs>
+
+          {/* Anillo central sutil */}
+          <ellipse
+            cx="600"
+            cy="385"
+            rx="290"
+            ry="185"
+            fill="none"
+            stroke="hsl(var(--halu-blue) / 0.12)"
+            strokeWidth="1"
+            strokeDasharray="4 6"
+          />
+
+          {/* Líneas de conexión sutiles */}
+          <g stroke="hsl(var(--halu-blue) / 0.28)" strokeWidth="1" strokeDasharray="2 4" fill="none">
+            {LINEAS_ESTRATEGICAS.map((t, i) => (
+              <line key={`ls-${i}`} x1={t.x + 250} y1={t.y - 4} x2="460" y2={t.y < 400 ? 300 : 470} />
+            ))}
+            {PILARES.map((t, i) => (
+              <line key={`pi-${i}`} x1={t.x - 250} y1={t.y - 4} x2="740" y2={t.y < 400 ? 300 : 470} />
+            ))}
+            <line x1="600" y1={COOPERACION[0].y + 12} x2="600" y2="190" />
+            <line x1="600" y1={COOPERACION[1].y - 12} x2="600" y2="580" />
+          </g>
+
+          {/* Textos perimetrales */}
+          <g fontFamily="inherit" fontSize="15" fill="hsl(var(--muted-foreground))" fontWeight="500">
+            <text x="60" y="80" fontSize="13" fontWeight="700" fill="hsl(var(--halu-blue))" letterSpacing="1.5">
+              LÍNEAS ESTRATÉGICAS
+            </text>
+            {LINEAS_ESTRATEGICAS.map((t) => (
+              <text key={t.text} x={t.x} y={t.y}>
+                • {t.text}
+              </text>
+            ))}
+
+            <text x="1140" y="80" textAnchor="end" fontSize="13" fontWeight="700" fill="hsl(var(--halu-blue))" letterSpacing="1.5">
+              PILARES TRANSVERSALES
+            </text>
+            {PILARES.map((t) => (
+              <text key={t.text} x={t.x} y={t.y} textAnchor="end">
+                {t.text} •
+              </text>
+            ))}
+
+            {COOPERACION.map((t) => (
+              <text
+                key={t.text}
+                x={t.x}
+                y={t.y}
+                textAnchor="middle"
+                fontWeight="700"
+                fill="hsl(var(--halu-blue))"
+                fontSize="14"
+                letterSpacing="1.5"
+              >
+                {t.text.toUpperCase()}
+              </text>
+            ))}
+          </g>
+
+          {/* Etiqueta central */}
+          <text
+            x="600"
+            y="382"
+            textAnchor="middle"
+            fontSize="13"
+            fontWeight="700"
+            fill="hsl(var(--halu-blue))"
+            letterSpacing="2.5"
           >
-            <defs>
-              {AREAS.map((a) => (
-                <radialGradient key={a.id} id={`grad-${a.id}`} cx="50%" cy="45%" r="60%">
-                  <stop offset="0%" stopColor={a.colorSoft} />
-                  <stop offset="100%" stopColor={a.color} />
-                </radialGradient>
-              ))}
-            </defs>
+            ÁREAS
+          </text>
+          <text
+            x="600"
+            y="400"
+            textAnchor="middle"
+            fontSize="13"
+            fontWeight="700"
+            fill="hsl(var(--halu-blue))"
+            letterSpacing="2.5"
+          >
+            PROGRAMÁTICAS
+          </text>
 
-            {/* Anillo central sutil */}
-            <ellipse
-              cx="450"
-              cy="360"
-              rx="220"
-              ry="145"
-              fill="none"
-              stroke="hsl(var(--halu-blue) / 0.12)"
-              strokeWidth="1"
-              strokeDasharray="4 6"
-            />
-
-            {/* Líneas de conexión sutiles a textos perimetrales */}
-            <g stroke="hsl(var(--halu-blue) / 0.18)" strokeWidth="1" strokeDasharray="2 4" fill="none">
-              {[...LINEAS_ESTRATEGICAS, ...PILARES].map((t, i) => (
-                <line
-                  key={i}
-                  x1={t.x < 450 ? t.x + 180 : t.x - 180}
-                  y1={t.y - 4}
-                  x2="450"
-                  y2="360"
-                />
-              ))}
-              <line x1="450" y1={COOPERACION[0].y + 8} x2="450" y2="215" />
-              <line x1="450" y1={COOPERACION[1].y - 8} x2="450" y2="505" />
-            </g>
-
-            {/* Textos perimetrales */}
-            <g
-              fontFamily="inherit"
-              fontSize="13"
-              fill="hsl(var(--muted-foreground))"
-              fontWeight="500"
-            >
-              <text x="80" y="65" fontSize="11" fontWeight="700" fill="hsl(var(--halu-blue))" letterSpacing="1">
-                LÍNEAS ESTRATÉGICAS
-              </text>
-              {LINEAS_ESTRATEGICAS.map((t) => (
-                <text key={t.text} x={t.x} y={t.y}>
-                  • {t.text}
-                </text>
-              ))}
-
-              <text x="820" y="65" textAnchor="end" fontSize="11" fontWeight="700" fill="hsl(var(--halu-blue))" letterSpacing="1">
-                PILARES TRANSVERSALES
-              </text>
-              {PILARES.map((t) => (
-                <text key={t.text} x={t.x} y={t.y} textAnchor={t.anchor}>
-                  {t.text} •
-                </text>
-              ))}
-
-              {COOPERACION.map((t) => (
-                <text
-                  key={t.text}
-                  x={t.x}
-                  y={t.y}
-                  textAnchor="middle"
-                  fontWeight="700"
-                  fill="hsl(var(--halu-blue))"
-                  fontSize="12"
-                  letterSpacing="1"
-                >
-                  {t.text.toUpperCase()}
-                </text>
-              ))}
-            </g>
-
-            {/* Etiqueta central */}
-            <text
-              x="450"
-              y="365"
-              textAnchor="middle"
-              fontSize="11"
-              fontWeight="700"
-              fill="hsl(var(--halu-blue))"
-              letterSpacing="2"
-            >
-              ÁREAS
-            </text>
-            <text
-              x="450"
-              y="380"
-              textAnchor="middle"
-              fontSize="11"
-              fontWeight="700"
-              fill="hsl(var(--halu-blue))"
-              letterSpacing="2"
-            >
-              PROGRAMÁTICAS
-            </text>
-
-            {/* 4 áreas programáticas interactivas */}
-            {AREAS.map((area) => {
-              const pos = AREA_POSITIONS[area.id];
-              const isActive = area.id === active;
-              const scale = isActive && !reduceMotion ? 1.06 : 1;
-              const opacity = isActive || !active ? 1 : 0.55;
-              return (
-                <g
-                  key={area.id}
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={isActive}
-                  aria-label={`Área programática: ${area.titulo}`}
-                  onClick={() => setActive(area.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActive(area.id);
-                    } else {
-                      handleKeyNav(e);
-                    }
-                  }}
-                  style={{
-                    cursor: "pointer",
-                    transformOrigin: `${pos.cx}px ${pos.cy}px`,
-                    transform: `scale(${scale})`,
-                    transition: reduceMotion
-                      ? "none"
-                      : "transform 300ms cubic-bezier(0.22,1,0.36,1), opacity 300ms ease",
-                    opacity,
-                  }}
-                  className="focus:outline-none focus-visible:[&>ellipse]:stroke-halu-yellow"
-                >
+          {/* 4 áreas programáticas */}
+          {AREAS.map((area) => {
+            const pos = AREA_POSITIONS[area.id];
+            const isActive = area.id === active;
+            const scale = isActive && !reduceMotion ? 1.05 : 1;
+            const opacity = isActive ? 1 : 0.65;
+            return (
+              <g
+                key={area.id}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isActive}
+                aria-label={`Área programática: ${area.titulo}`}
+                onClick={() => setActive(area.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActive(area.id);
+                  } else {
+                    handleKeyNav(e);
+                  }
+                }}
+                style={{
+                  cursor: "pointer",
+                  transformOrigin: `${pos.cx}px ${pos.cy}px`,
+                  transform: `scale(${scale})`,
+                  transition: reduceMotion
+                    ? "none"
+                    : "transform 300ms cubic-bezier(0.22,1,0.36,1), opacity 300ms ease",
+                  opacity,
+                }}
+                className="focus:outline-none"
+              >
+                {/* Halo del activo */}
+                {isActive && (
                   <ellipse
                     cx={pos.cx}
                     cy={pos.cy}
-                    rx="145"
-                    ry="95"
-                    fill={`url(#grad-${area.id})`}
-                    stroke={isActive ? "white" : "hsl(var(--halu-blue) / 0.2)"}
-                    strokeWidth={isActive ? 4 : 1.5}
-                    style={{
-                      filter: isActive
-                        ? "drop-shadow(0 8px 20px rgba(0,0,0,0.18))"
-                        : "none",
-                    }}
+                    rx={RX + 14}
+                    ry={RY + 14}
+                    fill={area.color}
+                    opacity="0.18"
                   />
-                  {area.short.split("\n").map((line, i) => (
-                    <text
-                      key={i}
-                      x={pos.cx}
-                      y={pos.cy + (i - 0.5) * 18 + 4}
-                      textAnchor="middle"
-                      fontSize="14"
-                      fontWeight="700"
-                      fill="white"
-                      style={{ pointerEvents: "none", textTransform: "uppercase", letterSpacing: "0.5px" }}
-                    >
-                      {line}
-                    </text>
-                  ))}
-                </g>
-              );
-            })}
-          </svg>
-        </div>
-
-        {/* Fila de botones sincronizada */}
-        <div
-          className="mt-5 flex flex-wrap gap-2"
-          role="tablist"
-          aria-label="Selección de área programática"
-        >
-          {AREAS.map((area, i) => {
-            const isActive = area.id === active;
-            return (
-              <button
-                key={area.id}
-                role="tab"
-                aria-selected={isActive}
-                aria-controls="area-panel"
-                onClick={() => setActive(area.id)}
-                onKeyDown={handleKeyNav}
-                className={`flex-1 min-w-[160px] rounded-xl px-3 py-3 text-xs md:text-sm font-semibold uppercase tracking-wide transition-all duration-300 border-2 text-left ${
-                  isActive
-                    ? "text-white shadow-md scale-[1.02]"
-                    : "bg-card text-muted-foreground border-border hover:border-primary/40 hover:text-primary"
-                }`}
-                style={
-                  isActive
-                    ? { backgroundColor: area.color, borderColor: area.color }
-                    : undefined
-                }
-              >
-                <span className="block text-[10px] opacity-70 mb-1">
-                  0{i + 1} / 04
-                </span>
-                {area.titulo}
-              </button>
+                )}
+                <ellipse
+                  cx={pos.cx}
+                  cy={pos.cy}
+                  rx={RX}
+                  ry={RY}
+                  fill={`url(#grad-${area.id})`}
+                  stroke={isActive ? "white" : "hsl(var(--halu-blue) / 0.2)"}
+                  strokeWidth={isActive ? 4 : 1.5}
+                  style={{
+                    filter: isActive
+                      ? "drop-shadow(0 10px 24px rgba(0,0,0,0.22))"
+                      : "none",
+                  }}
+                />
+                {area.short.split("\n").map((line, i) => (
+                  <text
+                    key={i}
+                    x={pos.cx}
+                    y={pos.cy + (i - 0.5) * 24 + 6}
+                    textAnchor="middle"
+                    fontSize="18"
+                    fontWeight="700"
+                    fill="white"
+                    style={{ pointerEvents: "none", textTransform: "uppercase", letterSpacing: "0.6px" }}
+                  >
+                    {line}
+                  </text>
+                ))}
+              </g>
             );
           })}
-        </div>
+        </svg>
       </div>
 
-      {/* PANEL INFORMATIVO */}
-      <div className="lg:col-span-5 lg:sticky lg:top-40">
+      {/* Fila de 4 tabs simétricas */}
+      <div
+        className="grid grid-cols-2 md:grid-cols-4 gap-3"
+        role="tablist"
+        aria-label="Selección de área programática"
+      >
+        {AREAS.map((area, i) => {
+          const isActive = area.id === active;
+          return (
+            <button
+              key={area.id}
+              role="tab"
+              aria-selected={isActive}
+              aria-controls="area-panel"
+              onClick={() => setActive(area.id)}
+              onKeyDown={handleKeyNav}
+              className={`min-h-[110px] rounded-xl px-4 py-3 text-sm font-semibold uppercase tracking-wide transition-all duration-300 border-2 text-left flex flex-col justify-between gap-2 ${
+                isActive
+                  ? "text-white shadow-md scale-[1.02]"
+                  : "bg-card text-muted-foreground border-border hover:border-primary/40 hover:text-primary"
+              }`}
+              style={
+                isActive
+                  ? { backgroundColor: area.color, borderColor: area.color }
+                  : undefined
+              }
+            >
+              <span className="text-[10px] opacity-70 tracking-widest">
+                0{i + 1} / 04
+              </span>
+              <span className="leading-tight line-clamp-3">
+                {area.titulo}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* PANEL INFORMATIVO — ancho */}
+      <div
+        id="area-panel"
+        ref={panelRef}
+        aria-live="polite"
+        className="relative rounded-2xl bg-card border border-border shadow-sm overflow-hidden"
+      >
+        {/* Barra de acento */}
         <div
-          id="area-panel"
-          ref={panelRef}
-          aria-live="polite"
-          className="relative rounded-2xl bg-card border border-border shadow-sm p-6 md:p-8 overflow-hidden min-h-[420px]"
+          className="absolute left-0 top-0 bottom-0 w-1.5 transition-colors duration-500"
+          style={{ backgroundColor: activeArea.color }}
+          aria-hidden
+        />
+        <div
+          key={activeArea.id}
+          className={`${reduceMotion ? "" : "animate-fade-in"} grid md:grid-cols-[1fr_2fr] gap-8 p-6 md:p-10`}
         >
-          {/* Barra de acento */}
-          <div
-            className="absolute left-0 top-0 bottom-0 w-1.5 transition-colors duration-500"
-            style={{ backgroundColor: activeArea.color }}
-            aria-hidden
-          />
-          <div
-            key={activeArea.id}
-            className={reduceMotion ? "" : "animate-fade-in"}
-          >
+          <div>
             <div className="flex items-center gap-3 mb-4">
               <span
                 className="text-xs font-bold tracking-widest"
@@ -358,14 +363,14 @@ const AreasProgramaticasInteractivo = () => {
               </span>
               <span className="h-px flex-1 bg-border" aria-hidden />
             </div>
-            <h3 className="font-heading text-2xl md:text-3xl font-bold text-primary mb-4 uppercase leading-tight">
+            <h3 className="font-heading text-2xl md:text-3xl font-bold text-primary uppercase leading-tight">
               {activeArea.titulo}
             </h3>
-            <div className="space-y-4 text-muted-foreground leading-relaxed text-sm md:text-base">
-              {activeArea.texto.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
+          </div>
+          <div className="space-y-4 text-muted-foreground leading-relaxed text-sm md:text-base">
+            {activeArea.texto.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
           </div>
         </div>
       </div>
