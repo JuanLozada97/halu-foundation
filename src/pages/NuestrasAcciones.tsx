@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Image as ImageIcon, Sparkles } from "lucide-react";
-import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EnfoquesInteractivo from "@/components/nuestras-acciones/EnfoquesInteractivo";
@@ -78,7 +77,7 @@ const lineasEstrategicas = [
     titulo: "Respuestas Lideradas por la Comunidad",
     texto:
       "En esta línea se trabaja con: experiencias de micro-subvenciones para el desarrollo comunitario; procesos formativos y de asistencia técnica a la comunidad en el ciclo de los proyectos; experiencias de innovación social, autogestión e inclusión, de iniciativas con resultados sociales y ambientales; producción de guías metodológicas orientadas al acompañamiento técnico comunitario; iniciativas de respuesta a crisis humanitarias diseñadas e implementadas por la comunidad con apoyo técnico de la Fundación.",
-    color: "hsl(var(--halu-blue))",
+    color: "var(--halu-blue)",
   },
 ];
 
@@ -144,7 +143,7 @@ const NuestrasAcciones = () => {
         { x: -180, y: -120, ease: "power4.out" },    // diagonal superior izquierda
       ];
       gsap.utils.toArray<HTMLElement>(".acc-area-card").forEach((el, i) => {
-        const { ease, ...fromVars } = areaCardVariants[i % areaCardVariants.length];
+        const { ease, ...fromVars } = areaCardVariants[i % areaCardVariants.length]!;
         gsap.fromTo(
           el,
           { ...fromVars, opacity: 1 },
@@ -175,7 +174,7 @@ const NuestrasAcciones = () => {
         { rotation: -6, x: 60, opacity: 0, ease: "power3.out" },   // 5 — entra girando
       ];
       gsap.utils.toArray<HTMLElement>(".acc-linea-card").forEach((el, i) => {
-        const { ease, ...fromVars } = lineaVariants[i % lineaVariants.length];
+        const { ease, ...fromVars } = lineaVariants[i % lineaVariants.length]!;
         gsap.fromTo(
           el,
           fromVars,
@@ -207,11 +206,6 @@ const NuestrasAcciones = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <SEO
-        title="Nuestras Acciones | Fundación Halü"
-        description="Áreas programáticas y líneas estratégicas de la Fundación Halü: agua, salud, protección, educación, medios de vida y respuesta a emergencias."
-        path="/nuestras-acciones"
-      />
       <Navbar />
 
       <main ref={mainRef} className="flex-1">
@@ -221,7 +215,7 @@ const NuestrasAcciones = () => {
             className="absolute inset-0 -z-10"
             style={{
               background:
-                "linear-gradient(120deg, hsl(var(--halu-blue-light) / 0.35), hsl(var(--background)) 40%, hsl(var(--halu-blue) / 0.18))",
+                "linear-gradient(120deg, color-mix(in srgb, var(--halu-blue-light) 35%, transparent), var(--background) 40%, color-mix(in srgb, var(--halu-blue) 18%, transparent))",
               backgroundSize: "200% 200%",
               animation: "gradient-shift 18s ease-in-out infinite",
             }}
@@ -230,7 +224,7 @@ const NuestrasAcciones = () => {
             aria-hidden
             className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full -z-10 opacity-50"
             style={{
-              background: "hsl(var(--halu-blue) / 0.45)",
+              background: "color-mix(in srgb, var(--halu-blue) 45%, transparent)",
               filter: "blur(90px)",
               animation: "blob-float 22s ease-in-out infinite",
             }}
@@ -239,7 +233,7 @@ const NuestrasAcciones = () => {
             aria-hidden
             className="absolute -bottom-32 -right-20 w-[380px] h-[380px] rounded-full -z-10 opacity-40"
             style={{
-              background: "hsl(var(--halu-yellow) / 0.5)",
+              background: "color-mix(in srgb, var(--halu-yellow) 50%, transparent)",
               filter: "blur(100px)",
               animation: "blob-float 26s ease-in-out infinite reverse",
             }}
@@ -311,7 +305,7 @@ const NuestrasAcciones = () => {
                 Enfoque pedagógico
               </h2>
             </div>
-            <div className="acc-block mt-6 rounded-2xl bg-card border border-border p-6 md:p-10 shadow-sm transition-shadow duration-500 hover:shadow-lg">
+            <div className="acc-block mt-6 rounded-2xl bg-card border border-border p-6 md:p-10 shadow-xs transition-shadow duration-500 hover:shadow-lg">
               <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
                 En la Fundación Halü, los procesos de formación están situados en el
                 desarrollo de capacidades que buscan integrar las formas del pensar,
@@ -420,7 +414,7 @@ const NuestrasAcciones = () => {
                   <article
                     key={l.titulo}
                     tabIndex={0}
-                    className="acc-linea-card group relative min-h-[380px] rounded-2xl overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-sm hover:shadow-xl transition-shadow duration-500"
+                    className="acc-linea-card group relative min-h-[380px] rounded-2xl overflow-hidden outline-hidden focus-visible:ring-2 focus-visible:ring-primary shadow-xs hover:shadow-xl transition-shadow duration-500"
                   >
                     {/* Fondo / portada */}
                     <div

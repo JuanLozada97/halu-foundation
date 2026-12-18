@@ -5,7 +5,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -32,11 +31,6 @@ const yearBlock = (year: string, docs: string[]) => (
 const Transparencia = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <SEO
-        title="Transparencia | Fundación Halü"
-        description="Documentos públicos de la Fundación Halü: actas, certificados legales, estados financieros e informes de gestión disponibles para consulta."
-        path="/transparencia"
-      />
       <Navbar />
 
       {/* Contenido */}
@@ -50,7 +44,7 @@ const Transparencia = () => {
 
         <Accordion type="multiple" className="space-y-3">
           {/* Actas */}
-          <AccordionItem value="actas" className="border rounded-xl px-4 bg-card shadow-sm">
+          <AccordionItem value="actas" className="border rounded-xl px-4 bg-card shadow-xs">
             <AccordionTrigger className="font-heading font-semibold text-lg hover:no-underline">
               Actas
             </AccordionTrigger>
@@ -60,7 +54,7 @@ const Transparencia = () => {
           </AccordionItem>
 
           {/* Documentos Legales */}
-          <AccordionItem value="legales" className="border rounded-xl px-4 bg-card shadow-sm">
+          <AccordionItem value="legales" className="border rounded-xl px-4 bg-card shadow-xs">
             <AccordionTrigger className="font-heading font-semibold text-lg hover:no-underline">
               Documentos Legales
             </AccordionTrigger>
@@ -71,7 +65,7 @@ const Transparencia = () => {
           </AccordionItem>
 
           {/* Informes Anuales */}
-          <AccordionItem value="informes" className="border rounded-xl px-4 bg-card shadow-sm">
+          <AccordionItem value="informes" className="border rounded-xl px-4 bg-card shadow-xs">
             <AccordionTrigger className="font-heading font-semibold text-lg hover:no-underline">
               Informes Anuales
             </AccordionTrigger>
@@ -85,7 +79,7 @@ const Transparencia = () => {
           </AccordionItem>
 
           {/* Estados Financieros */}
-          <AccordionItem value="financieros" className="border rounded-xl px-4 bg-card shadow-sm">
+          <AccordionItem value="financieros" className="border rounded-xl px-4 bg-card shadow-xs">
             <AccordionTrigger className="font-heading font-semibold text-lg hover:no-underline">
               Estados Financieros
             </AccordionTrigger>
@@ -99,7 +93,7 @@ const Transparencia = () => {
           </AccordionItem>
 
           {/* Dictámenes */}
-          <AccordionItem value="dictamenes" className="border rounded-xl px-4 bg-card shadow-sm">
+          <AccordionItem value="dictamenes" className="border rounded-xl px-4 bg-card shadow-xs">
             <AccordionTrigger className="font-heading font-semibold text-lg hover:no-underline">
               Dictámenes
             </AccordionTrigger>
@@ -113,7 +107,7 @@ const Transparencia = () => {
           </AccordionItem>
 
           {/* Declaraciones de Renta */}
-          <AccordionItem value="renta" className="border rounded-xl px-4 bg-card shadow-sm">
+          <AccordionItem value="renta" className="border rounded-xl px-4 bg-card shadow-xs">
             <AccordionTrigger className="font-heading font-semibold text-lg hover:no-underline">
               Declaraciones de Renta
             </AccordionTrigger>
@@ -127,7 +121,7 @@ const Transparencia = () => {
           </AccordionItem>
 
           {/* Certificaciones de Cumplimiento */}
-          <AccordionItem value="certificaciones" className="border rounded-xl px-4 bg-card shadow-sm">
+          <AccordionItem value="certificaciones" className="border rounded-xl px-4 bg-card shadow-xs">
             <AccordionTrigger className="font-heading font-semibold text-lg hover:no-underline">
               Certificaciones de Cumplimiento
             </AccordionTrigger>

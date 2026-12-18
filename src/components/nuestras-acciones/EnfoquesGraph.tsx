@@ -55,7 +55,7 @@ const EnfoquesGraph = () => {
   return (
     <div className="relative">
       {/* Imagen ilustrativa de los enfoques */}
-      <div className="rounded-3xl overflow-hidden border border-border shadow-sm bg-card">
+      <div className="rounded-3xl overflow-hidden border border-border shadow-xs bg-card">
         <img
           src={enfoquesImage}
           alt="Diagrama de los enfoques de la Fundación Halü"
@@ -69,7 +69,7 @@ const EnfoquesGraph = () => {
         {enfoques.map((e) => (
           <article
             key={e.id}
-            className="rounded-2xl bg-card border border-border shadow-sm hover:shadow-md transition-shadow p-6 md:p-7"
+            className="rounded-2xl bg-card border border-border shadow-xs hover:shadow-md transition-shadow p-6 md:p-7"
           >
             <h3 className="font-heading text-lg md:text-xl font-bold text-primary mb-3">
               Enfoque de {e.label}

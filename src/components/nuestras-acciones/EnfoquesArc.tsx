@@ -74,7 +74,7 @@ const EnfoqueCard = ({
     type="button"
     onClick={onClick}
     aria-pressed={isActive}
-    className={`group relative w-full h-full text-left rounded-2xl border bg-background p-5 flex flex-col transition-[box-shadow,border-color,transform] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+    className={`group relative w-full h-full text-left rounded-2xl border bg-background p-5 flex flex-col transition-[box-shadow,border-color,transform] duration-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary ${
       isActive
         ? "border-secondary shadow-2xl ring-2 ring-secondary"
         : "border-primary/10 shadow-md hover:shadow-xl hover:border-primary/30"
@@ -174,7 +174,7 @@ const BackgroundDecor = () => (
 
 const EnfoquesArc = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const active = enfoques[activeIndex];
+  const active = enfoques[activeIndex]!;
   const isMobile = useIsMobile();
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -292,7 +292,7 @@ const EnfoquesArc = () => {
             ))}
           </div>
         </div>
-        <div className="mt-8 rounded-3xl bg-card border border-border shadow-sm p-6 md:p-8">
+        <div className="mt-8 rounded-3xl bg-card border border-border shadow-xs p-6 md:p-8">
           <span className="inline-block text-[10px] font-heading font-semibold tracking-[0.18em] uppercase text-secondary-foreground bg-secondary px-2.5 py-1 rounded-full">
             Enfoque {String(activeIndex + 1).padStart(2, "0")}
           </span>

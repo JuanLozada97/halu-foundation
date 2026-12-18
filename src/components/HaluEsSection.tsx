@@ -138,7 +138,7 @@ const PilarCard = ({
       type="button"
       onClick={onClick}
       aria-pressed={isActive}
-      className={`group relative w-full h-full text-left rounded-2xl border bg-background p-5 flex flex-col transition-[box-shadow,border-color,transform] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+      className={`group relative w-full h-full text-left rounded-2xl border bg-background p-5 flex flex-col transition-[box-shadow,border-color,transform] duration-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary ${
         isActive
           ? "border-secondary shadow-2xl ring-2 ring-secondary"
           : "border-primary/10 shadow-md hover:shadow-xl hover:border-primary/30"
@@ -255,7 +255,7 @@ const BackgroundDecor = () => (
           <path
             d="M 32 0 L 0 0 0 32"
             fill="none"
-            stroke="hsl(var(--primary))"
+            stroke="var(--primary)"
             strokeWidth="1"
           />
         </pattern>
@@ -339,7 +339,7 @@ const Identity = ({
 
 const HaluEsSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const active = items[activeIndex];
+  const active = items[activeIndex]!;
   const isMobile = useIsMobile();
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -508,7 +508,7 @@ const HaluEsSection = () => {
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 w-[min(92vw,720px)] px-4">
         <div
           key={`compact-${activeIndex}`}
-          className="flex items-center gap-4 bg-background/95 backdrop-blur-sm border border-primary/10 shadow-xl rounded-2xl p-3 md:p-4 animate-fade-in"
+          className="flex items-center gap-4 bg-background/95 backdrop-blur-xs border border-primary/10 shadow-xl rounded-2xl p-3 md:p-4 animate-fade-in"
         >
           <div className="relative w-20 h-20 md:w-24 md:h-24 shrink-0 rounded-xl overflow-hidden">
             <img

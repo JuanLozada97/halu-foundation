@@ -16,8 +16,8 @@ const AREAS: (Area & { related: string[] })[] = [
     id: "culturas",
     titulo: "Culturas, Desarrollo y Paz",
     short: "Culturas,\ndesarrollo y paz",
-    color: "hsl(var(--halu-blue))",
-    colorSoft: "hsl(var(--halu-blue-light))",
+    color: "var(--halu-blue)",
+    colorSoft: "var(--halu-blue-light)",
     related: ["Protección", "Participación", "Incidencia", "Cooperación al desarrollo"],
     texto: [
       "La diversidad étnica y cultural que caracteriza a nuestro país, constituye la base primordial de su desarrollo; la preservación de las culturas, los saberes y tradiciones en diálogo con los avances científicos y tecnológicos del mundo en un contexto global, exigen de actuaciones cada vez más conscientes del potencial que representan las capacidades locales en la transformación de los vínculos, las relaciones sociales y las interacciones con los ecosistemas. Desde esta área programática, en la Fundación fortalecemos…",
@@ -108,23 +108,23 @@ const AreasProgramaticasInteractivo = () => {
   }, []);
 
   const activeIndex = AREAS.findIndex((a) => a.id === active);
-  const activeArea = AREAS[activeIndex];
+  const activeArea = AREAS[activeIndex]!;
   const isRelated = (label: string) => activeArea.related.includes(label);
 
   const handleKeyNav = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       e.preventDefault();
-      setActive(AREAS[(activeIndex + 1) % AREAS.length].id);
+      setActive(AREAS[(activeIndex + 1) % AREAS.length]!.id);
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       e.preventDefault();
-      setActive(AREAS[(activeIndex - 1 + AREAS.length) % AREAS.length].id);
+      setActive(AREAS[(activeIndex - 1 + AREAS.length) % AREAS.length]!.id);
     }
   };
 
   return (
     <div className="max-w-6xl mx-auto space-y-8">
       {/* DIAGRAMA — ancho completo */}
-      <div className="rounded-3xl bg-gradient-to-br from-card via-card to-primary/[0.03] border border-border shadow-sm p-4 md:p-8 min-h-[560px] md:min-h-[680px]">
+      <div className="rounded-3xl bg-gradient-to-br from-card via-card to-primary/[0.03] border border-border shadow-xs p-4 md:p-8 min-h-[560px] md:min-h-[680px]">
         <svg
           viewBox="0 0 1200 760"
           className="w-full h-auto"
@@ -155,7 +155,7 @@ const AreasProgramaticasInteractivo = () => {
             rx="290"
             ry="185"
             fill="none"
-            stroke="hsl(var(--halu-blue) / 0.10)"
+            stroke="color-mix(in srgb, var(--halu-blue) 10%, transparent)"
             strokeWidth="1"
             strokeDasharray="4 6"
           />
@@ -171,7 +171,7 @@ const AreasProgramaticasInteractivo = () => {
                   y1={t.y - 4}
                   x2="460"
                   y2={t.y < 400 ? 300 : 470}
-                  stroke={rel ? activeArea.color : "hsl(var(--halu-blue))"}
+                  stroke={rel ? activeArea.color : "var(--halu-blue)"}
                   strokeWidth={rel ? 2.5 : 1}
                   strokeDasharray={rel ? "0" : "2 4"}
                   opacity={rel ? 1 : 0.15}
@@ -188,7 +188,7 @@ const AreasProgramaticasInteractivo = () => {
                   y1={t.y - 4}
                   x2="740"
                   y2={t.y < 400 ? 300 : 470}
-                  stroke={rel ? activeArea.color : "hsl(var(--halu-blue))"}
+                  stroke={rel ? activeArea.color : "var(--halu-blue)"}
                   strokeWidth={rel ? 2.5 : 1}
                   strokeDasharray={rel ? "0" : "2 4"}
                   opacity={rel ? 1 : 0.15}
@@ -203,10 +203,10 @@ const AreasProgramaticasInteractivo = () => {
                 <>
                   <line
                     x1="600"
-                    y1={COOPERACION[0].y + 12}
+                    y1={COOPERACION[0]!.y + 12}
                     x2="600"
                     y2="190"
-                    stroke={relH ? activeArea.color : "hsl(var(--halu-blue))"}
+                    stroke={relH ? activeArea.color : "var(--halu-blue)"}
                     strokeWidth={relH ? 2.5 : 1}
                     strokeDasharray={relH ? "0" : "2 4"}
                     opacity={relH ? 1 : 0.15}
@@ -214,10 +214,10 @@ const AreasProgramaticasInteractivo = () => {
                   />
                   <line
                     x1="600"
-                    y1={COOPERACION[1].y - 12}
+                    y1={COOPERACION[1]!.y - 12}
                     x2="600"
                     y2="580"
-                    stroke={relD ? activeArea.color : "hsl(var(--halu-blue))"}
+                    stroke={relD ? activeArea.color : "var(--halu-blue)"}
                     strokeWidth={relD ? 2.5 : 1}
                     strokeDasharray={relD ? "0" : "2 4"}
                     opacity={relD ? 1 : 0.15}
@@ -230,7 +230,7 @@ const AreasProgramaticasInteractivo = () => {
 
           {/* Textos perimetrales */}
           <g fontFamily="inherit" fontSize="15" fontWeight="500">
-            <text x="60" y="80" fontSize="13" fontWeight="700" fill="hsl(var(--halu-blue))" letterSpacing="1.5">
+            <text x="60" y="80" fontSize="13" fontWeight="700" fill="var(--halu-blue)" letterSpacing="1.5">
               LÍNEAS ESTRATÉGICAS
             </text>
             {LINEAS_ESTRATEGICAS.map((t) => {
@@ -240,7 +240,7 @@ const AreasProgramaticasInteractivo = () => {
                   key={t.text}
                   x={t.x}
                   y={t.y}
-                  fill={rel ? activeArea.color : "hsl(var(--muted-foreground))"}
+                  fill={rel ? activeArea.color : "var(--muted-foreground)"}
                   fontWeight={rel ? 700 : 500}
                   opacity={rel ? 1 : 0.7}
                   style={{ transition: "all 400ms ease" }}
@@ -250,7 +250,7 @@ const AreasProgramaticasInteractivo = () => {
               );
             })}
 
-            <text x="1140" y="80" textAnchor="end" fontSize="13" fontWeight="700" fill="hsl(var(--halu-blue))" letterSpacing="1.5">
+            <text x="1140" y="80" textAnchor="end" fontSize="13" fontWeight="700" fill="var(--halu-blue)" letterSpacing="1.5">
               PILARES TRANSVERSALES
             </text>
             {PILARES.map((t) => {
@@ -261,7 +261,7 @@ const AreasProgramaticasInteractivo = () => {
                   x={t.x}
                   y={t.y}
                   textAnchor="end"
-                  fill={rel ? activeArea.color : "hsl(var(--muted-foreground))"}
+                  fill={rel ? activeArea.color : "var(--muted-foreground)"}
                   fontWeight={rel ? 800 : 500}
                   fontSize={rel ? 17 : 15}
                   opacity={rel ? 1 : 0.55}
@@ -282,7 +282,7 @@ const AreasProgramaticasInteractivo = () => {
                   y={t.y}
                   textAnchor="middle"
                   fontWeight="700"
-                  fill={rel ? activeArea.color : "hsl(var(--halu-blue))"}
+                  fill={rel ? activeArea.color : "var(--halu-blue)"}
                   fontSize={rel ? 15 : 14}
                   letterSpacing="1.5"
                   opacity={rel ? 1 : 0.75}
@@ -326,7 +326,7 @@ const AreasProgramaticasInteractivo = () => {
                     : "transform 300ms cubic-bezier(0.22,1,0.36,1), opacity 300ms ease",
                   opacity,
                 }}
-                className="focus:outline-none"
+                className="focus:outline-hidden"
               >
                 {/* Halo del activo */}
                 {isActive && (
@@ -345,7 +345,7 @@ const AreasProgramaticasInteractivo = () => {
                   rx={RX}
                   ry={RY}
                   fill={`url(#grad-${area.id})`}
-                  stroke={isActive ? "white" : "hsl(var(--halu-blue) / 0.2)"}
+                  stroke={isActive ? "white" : "color-mix(in srgb, var(--halu-blue) 20%, transparent)"}
                   strokeWidth={isActive ? 4 : 1.5}
                   style={{
                     filter: isActive
@@ -416,7 +416,7 @@ const AreasProgramaticasInteractivo = () => {
         id="area-panel"
         ref={panelRef}
         aria-live="polite"
-        className="relative rounded-2xl bg-card border border-border shadow-sm overflow-hidden"
+        className="relative rounded-2xl bg-card border border-border shadow-xs overflow-hidden"
       >
         {/* Barra de acento */}
         <div

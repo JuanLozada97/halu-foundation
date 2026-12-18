@@ -20,13 +20,13 @@ const PartnerItem = ({ p }: { p: (typeof partners)[number] }) => (
   <a
     href={p.href}
     title={p.name}
-    className="group flex items-center justify-center shrink-0 w-56 md:w-72 h-28 md:h-32 rounded-2xl bg-white/70 backdrop-blur border border-border/60 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:border-primary/40"
+    className="group flex items-center justify-center shrink-0 w-56 md:w-72 h-28 md:h-32 rounded-2xl bg-white/70 backdrop-blur border border-border/60 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:border-primary/40"
   >
     {p.logo ? (
       <img
         src={p.logo}
         alt={p.name}
-        className="h-16 md:h-20 w-auto object-contain transition-all duration-300 group-hover:drop-shadow-[0_6px_12px_hsl(var(--halu-blue)/0.35)]"
+        className="h-16 md:h-20 w-auto object-contain transition-all duration-300 group-hover:drop-shadow-[0_6px_12px_color-mix(in_srgb,var(--halu-blue)_35%,transparent)]"
       />
     ) : (
       <span className="font-heading font-bold text-base md:text-lg text-muted-foreground transition-colors px-4 py-2 border border-primary/30 bg-primary/5 rounded-md group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary text-center">

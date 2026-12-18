@@ -18,7 +18,7 @@ const programs = [
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: emergenciasImg,
-    bg: "hsl(var(--halu-blue))",
+    bg: "var(--halu-blue)",
     text: "#ffffff",
   },
   {
@@ -28,7 +28,7 @@ const programs = [
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: culturasImg,
-    bg: "hsl(var(--halu-blue-dark))",
+    bg: "var(--halu-blue-dark)",
     text: "#ffffff",
   },
   {
@@ -38,7 +38,7 @@ const programs = [
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: envejecimientoImg,
-    bg: "hsl(var(--halu-orange))",
+    bg: "var(--halu-orange)",
     text: "#ffffff",
   },
   {
@@ -48,8 +48,8 @@ const programs = [
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: conocimientoImg,
-    bg: "hsl(var(--halu-blue-dark))",
-    text: "hsl(var(--secondary))",
+    bg: "var(--halu-blue-dark)",
+    text: "var(--secondary)",
   },
   {
     id: "05",
@@ -58,7 +58,7 @@ const programs = [
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod lectus ut urna egestas, sit amet faucibus nisl sagittis. Nunc in pretium velit.",
     image: ayudaImg,
-    bg: "hsl(var(--halu-blue))",
+    bg: "var(--halu-blue)",
     text: "#ffffff",
   },
 ];

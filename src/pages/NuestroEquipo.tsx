@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Briefcase, GraduationCap, MapPin, Sparkles, Heart, Leaf, Hammer } from "lucide-react";
-import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import equipoImg from "@/assets/equipo-diversidad.png";
@@ -58,11 +57,6 @@ const NuestroEquipo = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-halu-gray-light">
-      <SEO
-        title="Nuestro Equipo | Fundación Halü"
-        description="Conoce al equipo de la Fundación Halü: profesionales y comunidades con saberes diversos desde más de 25 territorios de Colombia."
-        path="/nuestro-equipo"
-      />
       <Navbar />
 
       {/* Hero animado */}
@@ -71,7 +65,7 @@ const NuestroEquipo = () => {
           className="absolute inset-0 -z-10"
           style={{
             background:
-              "linear-gradient(120deg, hsl(var(--halu-blue-light) / 0.45), hsl(var(--background)) 40%, hsl(var(--halu-blue) / 0.22))",
+              "linear-gradient(120deg, color-mix(in srgb, var(--halu-blue-light) 45%, transparent), var(--background) 40%, color-mix(in srgb, var(--halu-blue) 22%, transparent))",
             backgroundSize: "200% 200%",
             animation: "gradient-shift 18s ease-in-out infinite",
           }}
@@ -80,7 +74,7 @@ const NuestroEquipo = () => {
           aria-hidden
           className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full -z-10 opacity-50"
           style={{
-            background: "hsl(var(--halu-blue) / 0.45)",
+            background: "color-mix(in srgb, var(--halu-blue) 45%, transparent)",
             filter: "blur(90px)",
             animation: "blob-float 22s ease-in-out infinite",
           }}
@@ -89,7 +83,7 @@ const NuestroEquipo = () => {
           aria-hidden
           className="absolute -bottom-32 -right-20 w-[380px] h-[380px] rounded-full -z-10 opacity-40"
           style={{
-            background: "hsl(var(--halu-yellow) / 0.5)",
+            background: "color-mix(in srgb, var(--halu-yellow) 50%, transparent)",
             filter: "blur(100px)",
             animation: "blob-float 26s ease-in-out infinite reverse",
           }}
@@ -118,7 +112,7 @@ const NuestroEquipo = () => {
         className="h-px w-full"
         style={{
           background:
-            "linear-gradient(90deg, transparent, hsl(var(--border)), transparent)",
+            "linear-gradient(90deg, transparent, var(--border), transparent)",
         }}
       />
 
@@ -128,7 +122,7 @@ const NuestroEquipo = () => {
       >
         {/* Texto introductorio */}
         <section className="eq-block max-w-3xl mx-auto">
-          <article className="relative bg-card border border-border rounded-3xl shadow-sm p-8 md:p-12 text-center overflow-hidden">
+          <article className="relative bg-card border border-border rounded-3xl shadow-xs p-8 md:p-12 text-center overflow-hidden">
             <div
               aria-hidden
               className="absolute top-0 left-0 right-0 h-1.5 bg-secondary"

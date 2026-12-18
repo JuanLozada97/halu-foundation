@@ -178,7 +178,7 @@ const HaluEsSectionLegacy = () => {
                   y1={centerY}
                   x2={p.x}
                   y2={p.y}
-                  stroke="hsl(var(--primary))"
+                  stroke="var(--primary)"
                   strokeWidth={activeIndex === i ? 0.4 : 0.15}
                   strokeOpacity={activeIndex === i ? 0.8 : 0.15}
                   strokeDasharray={activeIndex === i ? "0" : "1 1"}
@@ -196,7 +196,7 @@ const HaluEsSectionLegacy = () => {
               <div
                 className={`rounded-full bg-background p-3 transition-all duration-500 ${
                   active
-                    ? "shadow-[0_0_60px_-10px_hsl(var(--secondary))] scale-105"
+                    ? "shadow-[0_0_60px_-10px_var(--secondary)] scale-105"
                     : "shadow-xl"
                 }`}
               >
@@ -221,7 +221,7 @@ const HaluEsSectionLegacy = () => {
 
             {/* tarjetas (flip) */}
             {items.map((item, i) => {
-              const { x, y } = positions[i];
+              const { x, y } = positions[i]!;
               const Icon = item.icon;
               const isActive = activeIndex === i;
               return (
@@ -242,7 +242,7 @@ const HaluEsSectionLegacy = () => {
                     onClick={() => toggle(i)}
                     aria-pressed={isActive}
                     aria-label={item.text}
-                    className="group relative block w-full h-[160px] lg:h-[180px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
+                    className="group relative block w-full h-[160px] lg:h-[180px] text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
                     style={{ transformStyle: "preserve-3d" }}
                   >
                     <div
@@ -373,7 +373,7 @@ const HaluEsSectionLegacy = () => {
             <div
               className={`rounded-full bg-background p-2 transition-all duration-500 ${
                 active
-                  ? "shadow-[0_0_40px_-8px_hsl(var(--secondary))] scale-105"
+                  ? "shadow-[0_0_40px_-8px_var(--secondary)] scale-105"
                   : "shadow-xl"
               }`}
             >

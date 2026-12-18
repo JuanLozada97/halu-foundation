@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Target, Eye } from "lucide-react";
@@ -77,11 +76,6 @@ const MisionVision = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <SEO
-        title="Misión y Visión | Fundación Halü"
-        description="Misión y visión de la Fundación Halü: promover el bienestar humano, la dignidad y el desarrollo comunitario con enfoque intercultural en Colombia."
-        path="/mision-vision"
-      />
       <Navbar />
 
       <main className="flex-1">
@@ -91,7 +85,7 @@ const MisionVision = () => {
             className="absolute inset-0 -z-10"
             style={{
               background:
-                "linear-gradient(120deg, hsl(var(--halu-blue-light) / 0.35), hsl(var(--background)) 40%, hsl(var(--halu-blue) / 0.18))",
+                "linear-gradient(120deg, color-mix(in srgb, var(--halu-blue-light) 35%, transparent), var(--background) 40%, color-mix(in srgb, var(--halu-blue) 18%, transparent))",
               backgroundSize: "200% 200%",
               animation: "gradient-shift 18s ease-in-out infinite",
             }}
@@ -101,7 +95,7 @@ const MisionVision = () => {
             aria-hidden
             className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full -z-10 opacity-50"
             style={{
-              background: "hsl(var(--halu-blue) / 0.45)",
+              background: "color-mix(in srgb, var(--halu-blue) 45%, transparent)",
               filter: "blur(90px)",
               animation: "blob-float 22s ease-in-out infinite",
             }}
@@ -110,7 +104,7 @@ const MisionVision = () => {
             aria-hidden
             className="absolute -bottom-32 -right-20 w-[380px] h-[380px] rounded-full -z-10 opacity-40"
             style={{
-              background: "hsl(var(--halu-yellow) / 0.5)",
+              background: "color-mix(in srgb, var(--halu-yellow) 50%, transparent)",
               filter: "blur(100px)",
               animation: "blob-float 26s ease-in-out infinite reverse",
             }}
@@ -142,7 +136,7 @@ const MisionVision = () => {
             aria-hidden
             className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full -z-10 opacity-25"
             style={{
-              background: "hsl(var(--halu-blue) / 0.35)",
+              background: "color-mix(in srgb, var(--halu-blue) 35%, transparent)",
               filter: "blur(120px)",
               animation: "blob-float 28s ease-in-out infinite",
             }}
@@ -208,7 +202,7 @@ const MisionVision = () => {
               {collage.map((img, i) => (
                 <div
                   key={i}
-                  className={`mv-collage-item relative overflow-hidden rounded-2xl shadow-sm group ${
+                  className={`mv-collage-item relative overflow-hidden rounded-2xl shadow-xs group ${
                     i === 0 ? "col-span-2 md:col-span-2 md:row-span-2" : ""
                   }`}
                 >

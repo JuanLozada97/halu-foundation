@@ -119,7 +119,7 @@ const EnfoquesInteractivo = () => {
     () => Math.max(0, enfoques.findIndex((e) => e.id === activeId)),
     [activeId],
   );
-  const active = enfoques[activeIndex];
+  const active = enfoques[activeIndex]!;
 
   const select = (id: string) => {
     setActiveId(id);
@@ -129,12 +129,12 @@ const EnfoquesInteractivo = () => {
   const onKeyNav = (e: KeyboardEvent, idx: number) => {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       e.preventDefault();
-      const next = enfoques[(idx + 1) % enfoques.length];
+      const next = enfoques[(idx + 1) % enfoques.length]!;
       select(next.id);
       document.getElementById(`enfoque-btn-${next.id}`)?.focus();
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       e.preventDefault();
-      const prev = enfoques[(idx - 1 + enfoques.length) % enfoques.length];
+      const prev = enfoques[(idx - 1 + enfoques.length) % enfoques.length]!;
       select(prev.id);
       document.getElementById(`enfoque-btn-${prev.id}`)?.focus();
     }
@@ -187,7 +187,7 @@ const EnfoquesInteractivo = () => {
 
             <svg
               viewBox={`0 0 ${size} ${size}`}
-              className="relative w-full h-auto drop-shadow-[0_10px_30px_hsl(var(--halu-blue)/0.15)]"
+              className="relative w-full h-auto drop-shadow-[0_10px_30px_color-mix(in_srgb,var(--halu-blue)_15%,transparent)]"
               role="group"
               aria-label="Gráfico de los siete enfoques de la Fundación Halü. Selecciona un sector para ver su contenido."
             >
@@ -203,8 +203,8 @@ const EnfoquesInteractivo = () => {
                   );
                 })}
                 <radialGradient id="center-grad" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="hsl(var(--halu-yellow))" />
-                  <stop offset="100%" stopColor="hsl(var(--halu-yellow) / 0.85)" />
+                  <stop offset="0%" stopColor="var(--halu-yellow)" />
+                  <stop offset="100%" stopColor="color-mix(in srgb, var(--halu-yellow) 85%, transparent)" />
                 </radialGradient>
               </defs>
 
@@ -259,7 +259,7 @@ const EnfoquesInteractivo = () => {
                     <path
                       d={path}
                       fill="none"
-                      stroke="hsl(var(--background))"
+                      stroke="var(--background)"
                       strokeWidth={3}
                       pointerEvents="none"
                     />
@@ -300,7 +300,7 @@ const EnfoquesInteractivo = () => {
                         }
                       }}
                       style={{ cursor: "pointer", outline: "none" }}
-                      className="focus-visible:[stroke:hsl(var(--halu-yellow))] focus-visible:[stroke-width:4]"
+                      className="focus-visible:[stroke:var(--halu-yellow)] focus-visible:[stroke-width:4]"
                     />
                   </g>
                 );
@@ -311,7 +311,7 @@ const EnfoquesInteractivo = () => {
                 cx={cx}
                 cy={cy}
                 r={rIn + 4}
-                fill="hsl(var(--halu-yellow) / 0.25)"
+                fill="color-mix(in srgb, var(--halu-yellow) 25%, transparent)"
                 className="motion-reduce:hidden"
               >
                 <animate
@@ -334,7 +334,7 @@ const EnfoquesInteractivo = () => {
                 textAnchor="middle"
                 dominantBaseline="middle"
                 className="font-heading font-bold"
-                style={{ fill: "hsl(var(--halu-blue-dark))", fontSize: 26, letterSpacing: 2 }}
+                style={{ fill: "var(--halu-blue-dark)", fontSize: 26, letterSpacing: 2 }}
               >
                 ENFOQUES
               </text>
@@ -358,7 +358,7 @@ const EnfoquesInteractivo = () => {
                   aria-checked={isActive}
                   onClick={() => select(e.id)}
                   onKeyDown={(ev) => onKeyNav(ev, i)}
-                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs md:text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--halu-yellow))] focus-visible:ring-offset-2 motion-reduce:transition-none ${
+                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs md:text-sm font-medium transition-all focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--halu-yellow)] focus-visible:ring-offset-2 motion-reduce:transition-none ${
                     isActive
                       ? "border-transparent text-white shadow-md scale-105"
                       : "border-primary/20 bg-background/70 text-primary hover:bg-primary/5"

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import valoresCirculo from "@/assets/valores-circulo.jpg";
@@ -73,11 +72,6 @@ const NuestrosValores = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <SEO
-        title="Nuestros Valores | Fundación Halü"
-        description="Los valores que guían a la Fundación Halü: inclusión, empatía, gratitud, excelencia, pulcritud y rendición de cuentas."
-        path="/nuestros-valores"
-      />
       <Navbar />
 
       {/* Hero con imagen del círculo */}
@@ -113,7 +107,7 @@ const NuestrosValores = () => {
             return (
               <li
                 key={valor.title}
-                className={`bg-card border border-border rounded-2xl shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md ${
+                className={`bg-card border border-border rounded-2xl shadow-xs overflow-hidden transition-all duration-300 hover:shadow-md ${
                   isOpen
                     ? "border-l-4 border-l-halu-yellow bg-halu-blue-light/20"
                     : ""
@@ -126,7 +120,7 @@ const NuestrosValores = () => {
                   aria-controls={panelId}
                   className="group w-full flex items-center gap-4 p-4 md:p-5 text-left"
                 >
-                  <span className="relative w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden ring-2 ring-halu-blue-light shrink-0 shadow-sm">
+                  <span className="relative w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden ring-2 ring-halu-blue-light shrink-0 shadow-xs">
                     <img
                       src={valor.image}
                       alt=""

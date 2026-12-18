@@ -36,10 +36,10 @@ interface TextureLayerProps {
 }
 
 const COLOR_MAP: Record<TextureColor, string> = {
-  primary: "hsl(var(--primary))",
-  secondary: "hsl(var(--secondary))",
-  muted: "hsl(var(--halu-gray-light))",
-  neutral: "hsl(var(--halu-blue-light))",
+  primary: "var(--primary)",
+  secondary: "var(--secondary)",
+  muted: "var(--halu-gray-light)",
+  neutral: "var(--halu-blue-light)",
 };
 
 const SIZE_PX: Record<TextureSize, number> = {

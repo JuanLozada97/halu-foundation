@@ -47,11 +47,11 @@ const ImpactSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const bgLayerRef = useRef<HTMLDivElement>(null);
   const [activeStat, setActiveStat] = useState(0);
-  const [count, setCount] = useState(stats[0].value);
+  const [count, setCount] = useState(stats[0]!.value);
 
   // Counter animation when active stat changes
   useEffect(() => {
-    const target = stats[activeStat].value;
+    const target = stats[activeStat]!.value;
     const duration = 800;
     const steps = 40;
     let step = 0;
@@ -140,7 +140,7 @@ const ImpactSection = () => {
         const rot = (midAngle * 180) / Math.PI + 90;
 
         const image = createSVG("image", {
-          href: segmentImages[i],
+          href: segmentImages[i]!,
           width: w,
           height: h,
           x: segX - w / 2,
@@ -210,7 +210,7 @@ const ImpactSection = () => {
     const swapBackground = (segIndex: number) => {
       if (!bgLayer) return;
       const img = document.createElement("img");
-      img.src = segmentImages[segIndex];
+      img.src = segmentImages[segIndex]!;
       img.alt = "";
       img.className =
         "absolute inset-0 w-full h-full object-cover";
@@ -222,7 +222,7 @@ const ImpactSection = () => {
       const all = bgLayer.querySelectorAll("img");
       if (all.length > 3) {
         for (let i = 0; i < all.length - 3; i++) {
-          const node = all[i];
+          const node = all[i]!;
           if (node.parentNode === bgLayer) bgLayer.removeChild(node);
         }
       }
@@ -305,20 +305,20 @@ const ImpactSection = () => {
     };
   }, []);
 
-  const ActiveIcon = stats[activeStat].icon;
+  const ActiveIcon = stats[activeStat]!.icon;
 
   return (
     <section
       ref={sectionRef}
       id="impacto"
       aria-label="Nuestro Impacto"
-      className="relative h-screen w-full overflow-hidden bg-[hsl(var(--halu-blue-dark))]"
+      className="relative h-screen w-full overflow-hidden bg-[var(--halu-blue-dark)]"
     >
       {/* Dynamic background images layer */}
       <div ref={bgLayerRef} className="absolute inset-0 z-0 pointer-events-none" />
 
       {/* Dark overlay for contrast */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-br from-[hsl(var(--halu-blue-dark))]/95 via-[#0a1e4a]/92 to-[hsl(var(--halu-blue))]/95 backdrop-blur-sm pointer-events-none" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-br from-[var(--halu-blue-dark)]/95 via-[#0a1e4a]/92 to-[var(--halu-blue)]/95 backdrop-blur-xs pointer-events-none" />
 
       {/* Header */}
       <div className="absolute top-0 left-0 right-0 z-20 pt-10 md:pt-14 text-center px-6 pointer-events-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
@@ -346,7 +346,7 @@ const ImpactSection = () => {
             {count.toLocaleString("es-CO")}
           </span>
           <span className="mt-2 md:mt-3 text-xs md:text-sm uppercase tracking-widest text-white/80 max-w-[80%]">
-            {stats[activeStat].label}
+            {stats[activeStat]!.label}
           </span>
           <span className="mt-3 md:mt-4 text-[10px] md:text-xs font-mono text-white/50">
             0{activeStat + 1} / 0{stats.length}

@@ -20,7 +20,7 @@ const BackgroundDecor = () => (
     >
       <defs>
         <pattern id="halu-grid-2" width="32" height="32" patternUnits="userSpaceOnUse">
-          <path d="M 32 0 L 0 0 0 32" fill="none" stroke="hsl(var(--primary))" strokeWidth="1" />
+          <path d="M 32 0 L 0 0 0 32" fill="none" stroke="var(--primary)" strokeWidth="1" />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill="url(#halu-grid-2)" />
@@ -96,7 +96,7 @@ const HaluEsSectionGrid = () => {
                     y1="50"
                     x2={left}
                     y2={top}
-                    stroke="hsl(var(--primary))"
+                    stroke="var(--primary)"
                     strokeOpacity="0.12"
                     strokeWidth="0.3"
                     strokeDasharray="1 1.2"
@@ -113,7 +113,7 @@ const HaluEsSectionGrid = () => {
             {/* Bullets */}
             <ul className="contents">
               {concepts.map((text, i) => {
-                const { left, top } = polarToXY(angles[i], RADIUS);
+                const { left, top } = polarToXY(angles[i]!, RADIUS);
                 return (
                   <li
                     key={i}

@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Mail, Facebook, Instagram, Youtube } from "lucide-react";
-import SEO from "@/components/SEO";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -14,11 +13,6 @@ const Contacto = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <SEO
-        title="Contacto | Fundación Halü"
-        description="Contáctanos: correo y redes sociales de la Fundación Halü Bienestar Humano."
-        path="/contacto"
-      />
       <Navbar />
       <main className="flex-1">
         {/* Hero - alto contraste */}
@@ -88,7 +82,7 @@ const Contacto = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm text-white flex items-center justify-center hover:bg-halu-yellow hover:text-halu-blue-dark transition-all duration-300 hover:scale-110"
+                className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-xs text-white flex items-center justify-center hover:bg-halu-yellow hover:text-halu-blue-dark transition-all duration-300 hover:scale-110"
               >
                 <Instagram size={28} />
               </a>
@@ -97,7 +91,7 @@ const Contacto = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm text-white flex items-center justify-center hover:bg-halu-yellow hover:text-halu-blue-dark transition-all duration-300 hover:scale-110"
+                className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-xs text-white flex items-center justify-center hover:bg-halu-yellow hover:text-halu-blue-dark transition-all duration-300 hover:scale-110"
               >
                 <Facebook size={28} />
               </a>
@@ -106,7 +100,7 @@ const Contacto = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm text-white flex items-center justify-center hover:bg-halu-yellow hover:text-halu-blue-dark transition-all duration-300 hover:scale-110"
+                className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-xs text-white flex items-center justify-center hover:bg-halu-yellow hover:text-halu-blue-dark transition-all duration-300 hover:scale-110"
               >
                 <Youtube size={28} />
               </a>

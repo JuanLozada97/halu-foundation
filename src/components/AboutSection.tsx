@@ -70,7 +70,7 @@ const AboutSection = () => {
     };
 
     for (let i = 0; i < STACK_SIZE; i++) {
-      const data = blocks[i % blocks.length];
+      const data = blocks[i % blocks.length]!;
       const slide = buildSlide(data);
       slider.appendChild(slide);
       gsap.set(slide, {
@@ -102,7 +102,7 @@ const AboutSection = () => {
       animateText();
 
       const newBackIndex = (frontIndexRef.current + STACK_SIZE - 1) % blocks.length;
-      const newSlide = buildSlide(blocks[newBackIndex]);
+      const newSlide = buildSlide(blocks[newBackIndex]!);
       slider.appendChild(newSlide);
       gsap.set(newSlide, {
         yPercent: -50 + (-15 + 15 * STACK_SIZE),
@@ -121,7 +121,7 @@ const AboutSection = () => {
           ease: "power3.inOut",
           onComplete: () => {
             if (i === 0) {
-              firstSlide.remove();
+              firstSlide?.remove();
               animatingRef.current = false;
             }
           },
@@ -138,7 +138,7 @@ const AboutSection = () => {
       setActiveIndex(frontIndexRef.current);
       animateText();
 
-      const newSlide = buildSlide(blocks[frontIndexRef.current]);
+      const newSlide = buildSlide(blocks[frontIndexRef.current]!);
       slider.prepend(newSlide);
       gsap.set(newSlide, {
         yPercent: -50 + (-15 + 15 * -1),
@@ -157,7 +157,7 @@ const AboutSection = () => {
           ease: "power3.inOut",
           onComplete: () => {
             if (i === queue.length - 1) {
-              lastSlide.remove();
+              lastSlide?.remove();
               animatingRef.current = false;
             }
           },
@@ -243,15 +243,15 @@ const AboutSection = () => {
 
     const onTouchStart = (e: TouchEvent) => {
       if (animatingRef.current || isTouchActive) return;
-      touchStartY = e.touches[0].clientY;
-      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0]!.clientY;
+      touchStartX = e.touches[0]!.clientX;
     };
     const onTouchEnd = (e: TouchEvent) => {
       if (animatingRef.current || isTouchActive) return;
       if (!isPinnedOrHover()) return;
 
-      const endY = e.changedTouches[0].clientY;
-      const endX = e.changedTouches[0].clientX;
+      const endY = e.changedTouches[0]!.clientY;
+      const endX = e.changedTouches[0]!.clientX;
       const dY = touchStartY - endY;
       const dX = Math.abs(touchStartX - endX);
       if (Math.abs(dY) > dX && Math.abs(dY) > touchThreshold) {
@@ -288,7 +288,7 @@ const AboutSection = () => {
     };
   }, []);
 
-  const active = blocks[activeIndex];
+  const active = blocks[activeIndex]!;
 
   return (
     <section id="nosotros" className="bg-background">
@@ -362,7 +362,7 @@ const AboutSection = () => {
                       }}
                       aria-label={`Ir al bloque ${i + 1}`}
                       aria-current={isActive ? "true" : undefined}
-                      className={`h-1.5 rounded-full transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-halu-orange ${
+                      className={`h-1.5 rounded-full transition-all duration-500 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-halu-orange ${
                         isActive
                           ? "w-8 bg-halu-orange cursor-default"
                           : "w-3 bg-muted-foreground/30 hover:bg-muted-foreground/60 cursor-pointer"
