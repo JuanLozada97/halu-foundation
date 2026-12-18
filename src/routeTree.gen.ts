@@ -17,6 +17,7 @@ import { Route as NuestrasAccionesRouteImport } from './routes/nuestras-acciones
 import { Route as NuestroEquipoRouteImport } from './routes/nuestro-equipo'
 import { Route as NuestrosValoresRouteImport } from './routes/nuestros-valores'
 import { Route as TransparenciaRouteImport } from './routes/transparencia'
+import { Route as IndexIndexRouteImport } from './routes/index/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const TransparenciaRoute = TransparenciaRouteImport.update({
   path: '/transparencia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndexIndexRoute = IndexIndexRouteImport.update({
+  id: '/index/',
+  path: '/index/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/nuestro-equipo': typeof NuestroEquipoRoute
   '/nuestros-valores': typeof NuestrosValoresRoute
   '/transparencia': typeof TransparenciaRoute
+  '/index/': typeof IndexIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/nuestro-equipo': typeof NuestroEquipoRoute
   '/nuestros-valores': typeof NuestrosValoresRoute
   '/transparencia': typeof TransparenciaRoute
+  '/index': typeof IndexIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/nuestro-equipo': typeof NuestroEquipoRoute
   '/nuestros-valores': typeof NuestrosValoresRoute
   '/transparencia': typeof TransparenciaRoute
+  '/index/': typeof IndexIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/nuestro-equipo'
     | '/nuestros-valores'
     | '/transparencia'
+    | '/index/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/nuestro-equipo'
     | '/nuestros-valores'
     | '/transparencia'
+    | '/index'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/nuestro-equipo'
     | '/nuestros-valores'
     | '/transparencia'
+    | '/index/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   NuestroEquipoRoute: typeof NuestroEquipoRoute
   NuestrosValoresRoute: typeof NuestrosValoresRoute
   TransparenciaRoute: typeof TransparenciaRoute
+  IndexIndexRoute: typeof IndexIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TransparenciaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/index/': {
+      id: '/index/'
+      path: '/index'
+      fullPath: '/index/'
+      preLoaderRoute: typeof IndexIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   NuestroEquipoRoute: NuestroEquipoRoute,
   NuestrosValoresRoute: NuestrosValoresRoute,
   TransparenciaRoute: TransparenciaRoute,
+  IndexIndexRoute: IndexIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

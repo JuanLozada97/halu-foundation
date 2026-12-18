@@ -14,4 +14,16 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("redirects the retained /index preview address to the home page", async () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const match = router.matchRoutes("/index").at(-1);
+
+    expect(match?.routeId).toBe("/index/");
+    const route = match ? router.routesById[match.routeId] : undefined;
+    expect(route?.options.beforeLoad).toBeTypeOf("function");
+    expect(() => route?.options.beforeLoad?.({} as never)).toThrow(
+      expect.objectContaining({ options: expect.objectContaining({ to: "/", replace: true }) }),
+    );
+  });
 });
